@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 基線對話 · Chat Templates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body data-ai-name="Assistant">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sb-head"><span class="logo">💬</span><a href="index.html">Chat Templates</a><span class="tpl">TPL-01</span></div>
+    <button class="new-chat" id="new-chat" data-silent="1"><b>＋</b> 新建對話</button>
+    <nav class="convs">
+      <div class="group">今天</div>
+      <button class="item on">AI 客服技術方案調研</button>
+      <button class="item">幫我改一段週報</button>
+      <div class="group">昨天</div>
+      <button class="item">對比 Postgres 和 MySQL 的全文檢索</button>
+      <button class="item">給孩子起個英文名</button>
+      <div class="group">前 7 天</div>
+      <button class="item">解釋一下 KV Cache</button>
+      <button class="item">日語 N2 語法整理</button>
+      <button class="item">團建去哪玩</button>
+    </nav>
+    <div class="sb-foot"><span class="ava">木</span>木魚<span class="plan">PRO</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><a href="index.html">模板庫</a> / <b>01 基線對話</b></div>
+      <span class="model-pill"><i></i>Nova-4.5 ▾</span>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn" id="theme-toggle" data-silent="1"></button>
+      <button class="tb-btn">分享</button>
+    </header>
+
+    <div class="thread-wrap" id="thread-wrap">
+      <div class="thread" id="thread">
+
+        <div class="msg user">
+          <div class="ava">你</div>
+          <div class="body">
+            <div class="who">你 <span class="t">14:02</span></div>
+            <div class="prose">幫我調研一下,2026 年做 AI 客服該選什麼技術方案?</div>
+          </div>
+        </div>
+
+        <div class="msg ai">
+          <div class="ava">AI</div>
+          <div class="body">
+            <div class="who">Assistant <span class="t">14:02</span></div>
+            <details class="think">
+              <summary>已深度思考 · 用時 6 秒</summary>
+              <div class="think-body">
+                用戶問的是"AI 客服技術方案",需要先拆解:這既可能指自建(模型 + RAG + 工單集成),也可能指採購 SaaS。考慮到用戶沒說團隊規模,我應該按"自建 vs 採購"兩條線給結論,並給出 2026 年的關鍵變量:模型價格下降、Agent 框架成熟度、多輪工單處理能力。先給結論,再給依據。
+              </div>
+            </details>
+            <div class="prose">
+              <p>可以,先給結論:<strong>2026 年做 AI 客服,方案取決於你要"答問題"還是"辦事情"</strong>。前者是 RAG 問答,已經是成熟技術;後者是 Agent 接管工單流程,今年才真正可用。</p>
+              <h4>路線 A · RAG 問答型(2~4 週上線)</h4>
+              <ul>
+                <li><strong>檢索層</strong>:知識庫向量化 + 混合檢索(BM25 + 向量),命中率是客服場景的生命線;</li>
+                <li><strong>生成層</strong>:中杯模型足夠,重點花在<strong>引用溯源</strong>上 —— 客服答錯要能查到是哪篇文檔的鍋;</li>
+                <li><strong>兜底</strong>:置信度低於閾值直接轉人工,不硬答。</li>
+              </ul>
+              <h4>路線 B · Agent 辦事型(2~3 個月)</h4>
+              <ul>
+                <li>接工單系統、訂單系統的<strong>寫接口</strong>,讓 AI 真的能退款、改地址、開發票;</li>
+                <li>必須有<strong>執行鏈路可視化</strong>和人工審批卡點,否則出事故沒法追責;</li>
+                <li>框架上 LangGraph 一類的狀態機編排已是事實標準。</li>
+              </ul>
+              <p>一個常被低估的建議:先用路線 A 上線攢真實問題分佈,三個月後再決定 B 要不要做 —— 大多數客服流量其實 80% 是問答。</p>
+            </div>
+            <div class="msg-actions">
+              <button>📋 複製</button><button>🔄 重新生成</button><button>👍</button><button>👎</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg user">
+          <div class="ava">你</div>
+          <div class="body">
+            <div class="who">你 <span class="t">14:05</span></div>
+            <div class="prose">路線 A 的混合檢索,給我一段能直接跑的偽代碼</div>
+          </div>
+        </div>
+
+        <div class="msg ai" id="live-msg">
+          <div class="ava">AI</div>
+          <div class="body">
+            <div class="who">Assistant <span class="t">14:05</span></div>
+            <details class="think" id="live-think" style="display:none">
+              <summary>已思考 · 用時 3 秒</summary>
+              <div class="think-body">用戶要偽代碼,重點是把"兩路召回 + 融合排序"的骨架寫清楚,RRF 融合是最常用且無需調參的做法,給 RRF。</div>
+            </details>
+            <div class="prose" id="live-prose"></div>
+            <div class="msg-actions" id="live-actions" style="opacity:0">
+              <button>📋 複製</button><button>🔄 重新生成</button><button>👍</button><button>👎</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="inner">
+        <div class="suggestions" id="empty-sugg" style="display:none">
+          <button>幫我調研 AI 客服技術方案</button>
+          <button>寫一份競品分析提綱</button>
+          <button>解釋一下 RAG 和微調的區別</button>
+        </div>
+        <div class="c-box">
+          <textarea rows="1" placeholder="給 Assistant 發消息…(演示環境,回覆為固定文案)"></textarea>
+          <button class="send" data-silent="1">↑</button>
+        </div>
+        <div class="c-hint"><b>Enter</b> 發送 · <b>Shift+Enter</b> 換行 · 模型可能出錯,重要信息請核驗</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="shared.js"></script>
+<script>
+CT.init();
+
+/* 入場:最後一條 AI 消息現場流式打出 */
+const LIVE_HTML = `
+<p>好,給你兩路召回 + RRF 融合的最小骨架:</p>
+<div class="codeblock">def hybrid_search(query, k=8):
+    # 兩路召回
+    hits_bm25   = bm25_index.search(query, top=30)
+    hits_vector = vec_index.search(embed(query), top=30)
+
+    # RRF 融合:1/(60+rank),無需調權重
+    score = defaultdict(float)
+    for rank, doc in enumerate(hits_bm25):
+        score[doc.id] += 1 / (60 + rank)
+    for rank, doc in enumerate(hits_vector):
+        score[doc.id] += 1 / (60 + rank)
+
+    return top_k(score, k)        # 送進重排器或直接給 LLM</div>
+<p>真實上線時補三件事:<code>查詢改寫</code>(口語 → 檢索友好)、<code>重排器</code>(bge-reranker 一類)、<code>命中日誌</code>(沒有它你永遠不知道知識庫缺什麼)。</p>`;
+
+(async function () {
+  const think = document.getElementById('live-think');
+  const prose = document.getElementById('live-prose');
+  await new Promise(r => setTimeout(r, 600));
+  think.style.display = '';
+  await CT.stream(prose, LIVE_HTML, { cps: 120 });
+  document.getElementById('live-actions').style.opacity = '';
+})();
+
+/* 新建對話 → 空態演示(三態之一) */
+document.getElementById('new-chat').addEventListener('click', () => {
+  const thread = document.getElementById('thread');
+  document.querySelectorAll('.convs .item').forEach(i => i.classList.remove('on'));
+  thread.innerHTML = `
+    <div class="empty">
+      <div class="glyph">💬</div>
+      <h3>開始新對話</h3>
+      <p>這是空態:不給用戶一張白紙,給引導。下面的建議芯片點一下就會發送。</p>
+    </div>`;
+  document.getElementById('empty-sugg').style.display = '';
+});
+document.getElementById('empty-sugg').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const ta = document.querySelector('.c-box textarea');
+  ta.value = e.target.textContent;
+  document.getElementById('empty-sugg').style.display = 'none';
+  const emptyEl = document.querySelector('.empty'); if (emptyEl) emptyEl.remove();
+  document.querySelector('.c-box .send').click();
+});
+</script>
+</body>
+</html>

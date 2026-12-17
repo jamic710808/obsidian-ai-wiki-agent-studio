@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FF - LLM Wiki 知識庫服務架構",
+    "locale": "zh-TW",
+    "output": ".archify/architecture-ff-llm-wiki-20261217-193800/ff-llm-wiki-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "使用者瀏覽器",
+      "sublabel": "Chrome / Edge",
+      "pos": [40, 180],
+      "size": [110, 60]
+    },
+    {
+      "id": "spa",
+      "type": "frontend",
+      "label": "React 前端應用",
+      "sublabel": "React 19 · Vite dist",
+      "pos": [230, 180],
+      "size": [140, 60]
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI 主服務",
+      "sublabel": "Uvicorn :8765",
+      "pos": [465, 180],
+      "size": [145, 60]
+    },
+    {
+      "id": "sqlite_db",
+      "type": "database",
+      "label": "SQLite + FTS5",
+      "sublabel": "app.db · WAL 模式",
+      "pos": [465, 50],
+      "size": [145, 60]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "背景編譯與問答引擎",
+      "sublabel": "asyncio 任務排程",
+      "pos": [465, 315],
+      "size": [145, 60]
+    },
+    {
+      "id": "source_fs",
+      "type": "database",
+      "label": "原始資料倉儲",
+      "sublabel": "data/sources/ 檔案",
+      "pos": [700, 315],
+      "size": [130, 60]
+    },
+    {
+      "id": "ai_bridge",
+      "type": "backend",
+      "label": "pi-ai 模型橋接服務",
+      "sublabel": "Node Sidecar :8766",
+      "tag": "X-Bridge-Token",
+      "pos": [870, 180],
+      "size": [145, 60]
+    },
+    {
+      "id": "ai_vault",
+      "type": "security",
+      "label": "加密憑證保險庫",
+      "sublabel": "data/ai-vault/ AES",
+      "pos": [870, 50],
+      "size": [145, 60]
+    },
+    {
+      "id": "llm_providers",
+      "type": "external",
+      "label": "LLM 模型供應商",
+      "sublabel": "OpenAI / Gemini / 自訂",
+      "pos": [1100, 180],
+      "size": [135, 60]
+    },
+    {
+      "id": "oauth_providers",
+      "type": "security",
+      "label": "訂閱 OAuth 授權",
+      "sublabel": "Codex / Ultra / Copilot",
+      "pos": [1100, 315],
+      "size": [135, 60]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Python 後端與本地儲存 (:8765)",
+      "wraps": ["fastapi", "sqlite_db", "worker", "source_fs"]
+    },
+    {
+      "kind": "security-group",
+      "label": "AI Bridge Sidecar 隔離邊界 (:8766)",
+      "wraps": ["ai_bridge", "ai_vault"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-spa",
+      "from": "user",
+      "to": "spa",
+      "label": "操作介面",
+      "variant": "emphasis"
+    },
+    {
+      "id": "spa-to-api",
+      "from": "spa",
+      "to": "fastapi",
+      "label": "REST / SSE",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-to-db",
+      "from": "fastapi",
+      "to": "sqlite_db",
+      "label": "SQL / FTS5",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "api-to-worker",
+      "from": "fastapi",
+      "to": "worker",
+      "label": "asyncio 排程",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "worker-to-fs",
+      "from": "worker",
+      "to": "source_fs",
+      "label": "寫入原始檔",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "api-to-bridge",
+      "from": "fastapi",
+      "to": "ai_bridge",
+      "label": "HTTP / NDJSON :8766",
+      "variant": "security"
+    },
+    {
+      "id": "worker-to-bridge",
+      "from": "worker",
+      "to": "ai_bridge",
+      "label": "編譯與問答呼叫",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    },
+    {
+      "id": "bridge-to-vault",
+      "from": "ai_bridge",
+      "to": "ai_vault",
+      "label": "AES-256 讀寫",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "bridge-to-llm",
+      "from": "ai_bridge",
+      "to": "llm_providers",
+      "label": "HTTPS 串流",
+      "variant": "emphasis"
+    },
+    {
+      "id": "bridge-to-oauth",
+      "from": "ai_bridge",
+      "to": "oauth_providers",
+      "label": "OAuth / 裝置碼",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "前端與即時通訊",
+      "items": [
+        "React 19 + Vite 建置為靜態資源，由 FastAPI 直接託管於 :8765",
+        "透過 /api/v1/* REST API 與 /api/v1/events SSE 接收編譯進度及問答串流"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Python 核心與資料層",
+      "items": [
+        "FastAPI lifespan 管理 Alembic 遷移並拉起本地 AI Bridge 子行程",
+        "asyncio 背景任務執行 PDF 萃取、證據切分、知識編譯與 FTS5 索引",
+        "SQLite (WAL) 保存知識快照與關係；data/sources/ 永久保存原始檔案"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Node AI Bridge 與憑證隔離",
+      "items": [
+        "獨立 Node.js Sidecar (:8766) 透過 X-Bridge-Token 驗證內部請求",
+        "統一封裝 @earendil-works/pi-ai 供應商、自訂端點與 OAuth 訂閱授權",
+        "API Key 與 OAuth Token 僅由 Bridge 加密讀寫於 data/ai-vault/"
+      ]
+    }
+  ]
+}

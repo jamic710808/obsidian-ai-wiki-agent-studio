@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-09T10:32:09.978933+00:00",
+  "environment": {
+    "python": "3.12.12",
+    "runtime": "backend uv frozen environment, local macOS"
+  },
+  "backendSourceMatchesLiveAnswerRun": true,
+  "backendSha256": "70d20493e1553e0e5961898d74e582bf004b0413f68b1f44671c15b598b00897",
+  "casesUnchangedThisTask": true,
+  "all72FrozenSourceHashesMatch": true,
+  "readmeLinksChecked": true,
+  "backendTests": "38 passed; one pre-existing Starlette/httpx deprecation warning",
+  "lint": "passed for three edited app modules, evaluator and two test files",
+  "sourcePatch": "../20261209-hypotheses/source-changes.patch",
+  "originalDatabaseReadback": {
+    "sourceCount": 66,
+    "sourceVersions": 72,
+    "snapshotId": "KS-RETAIL-SERVICE-1.1",
+    "knowledgeCount": 150,
+    "relations": 450,
+    "evalConversationsInOriginal": 0
+  },
+  "acceptedAtNotNullInCurrentSchema": true,
+  "serviceReadback": {
+    "url": "http://127.0.0.1:8000/api/v1/bootstrap",
+    "httpStatus": 200,
+    "productName": "FF - LLM Wiki知識庫",
+    "snapshotId": "KS-RETAIL-SERVICE-1.1",
+    "modelStatus": "available",
+    "reload": "new backend process started after final source revision, idle old process stopped gracefully"
+  },
+  "actualQualityEvidence": "50 real ASGI results manually reviewed by the main model against actual source evidence and prior-turn context, separately from runtime completion; no independent semantic judge on final revision.",
+  "servedModelIdentity": "unverified; configured deepseek-flash",
+  "totalQuestionsThisTask": 144,
+  "modelRequestsThisTask": 142,
+  "notVerified": [
+    "full browser UI workflow",
+    "representative enterprise PDF import/compile/review/publish/answer chain",
+    "long multi-turn histories beyond bounded context",
+    "large-corpus retrieval latency/candidate-cap recall",
+    "sustained TCP team load",
+    "real user access control",
+    "arbitrary cross-source conflicts"
+  ],
+  "supplementalOpenFindings": [
+    "Q021 source-unsupported reference recovery sequence",
+    "Q026 overstated causal explanation"
+  ],
+  "rawEpisodesSha256": "0f721a9f2e5eb559a3f4d6cb5cab19fabd2fafba05d77699a221880744120c33",
+  "judgementsSha256": "8a77bd9f901f6cf07a79bf381bdbe0ab59c0887e374d7624c8de845a27e15af4"
+}

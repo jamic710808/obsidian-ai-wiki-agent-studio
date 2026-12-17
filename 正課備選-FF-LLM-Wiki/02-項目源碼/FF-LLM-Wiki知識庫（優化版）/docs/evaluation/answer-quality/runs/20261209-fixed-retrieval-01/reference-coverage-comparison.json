@@ -1,0 +1,1104 @@
+{
+  "scope": "60 retrieval-only cases; reference set coverage is diagnostic, not semantic accuracy/complete recall; multi-turn cases here lack conversation context",
+  "better": [
+    "F-003",
+    "I-002",
+    "M-001",
+    "Q-003",
+    "Q-011",
+    "Q-012",
+    "Q-014",
+    "Q-016",
+    "Q-017",
+    "Q-018",
+    "Q-019",
+    "Q-023",
+    "Q-024",
+    "Q-029",
+    "Q-031",
+    "Q-036"
+  ],
+  "lower": [
+    "B-001",
+    "I-001",
+    "I-003",
+    "N-002",
+    "P-001",
+    "P-002",
+    "Q-008",
+    "Q-010",
+    "Q-021",
+    "Q-026",
+    "Q-030",
+    "Q-038"
+  ],
+  "rows": [
+    {
+      "caseId": "B-001",
+      "referenceCoverageBefore": 0.2,
+      "referenceCoverageAfter": 0.0,
+      "missingReferenceIdsAfter": [
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-FULFILLMENT-REVERSE-LOGISTICS",
+        "K-ORDER-REFUND",
+        "K-ORDER-REFUND-STATUS"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-ORDER",
+        "K-ORDER-ORDER-CANCEL",
+        "K-ORDER-ORDER-CREATE",
+        "K-ORDER-ORDER-EXCEPTION",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-ORDER-VALIDATION",
+        "K-SYSTEM-ORDER-SERVICE",
+        "K-ORDER-ORDER-ITEM"
+      ]
+    },
+    {
+      "caseId": "B-002",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-COMPENSATION",
+        "K-FULFILLMENT-PROMISED-TIME",
+        "K-QUALITY-MONITORING-ALERT",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-FULFILLMENT-FULFILLMENT-AFTERSALES-MANAGEMENT",
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-FULFILLMENT-STORE-PICKUP"
+      ]
+    },
+    {
+      "caseId": "F-001",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-CANCEL-WINDOW",
+        "K-ORDER-ORDER-CANCEL",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-CATALOG-INVENTORY-LOCK",
+        "K-ORDER-ORDER-STATUS",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-SERVICE-CUSTOMER-CONFIRMATION",
+        "K-ORDER-PAYMENT"
+      ]
+    },
+    {
+      "caseId": "F-002",
+      "referenceCoverageBefore": 0.6666666666666666,
+      "referenceCoverageAfter": 0.6666666666666666,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-SERVICE-TICKET-PRIORITY",
+        "K-PROJECT-ESCALATION-OWNER",
+        "K-PROJECT-SERVICE-LEVEL-OBJECTIVE",
+        "K-QUALITY-RETRIEVAL-LATENCY",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-ORDER-CANCEL-WINDOW",
+        "K-CATALOG-INVENTORY-LOCK"
+      ]
+    },
+    {
+      "caseId": "F-003",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-KNOWLEDGE-SOURCE",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-SYSTEM-SOURCE-SERVICE",
+        "K-FULFILLMENT-DELIVERY",
+        "K-FULFILLMENT-COMPENSATION",
+        "K-FULFILLMENT-PROMISED-TIME"
+      ]
+    },
+    {
+      "caseId": "F-004",
+      "referenceCoverageBefore": 0.6,
+      "referenceCoverageAfter": 0.6,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-INVENTORY-LOCK",
+        "K-CATALOG-SUBSTITUTE-PRODUCT"
+      ],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-STORE-ORDER-TRANSFER",
+        "K-SERVICE-CUSTOMER-CONFIRMATION",
+        "K-CATALOG-STOCKOUT",
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-FULFILLMENT-STORE-PICKUP",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT",
+        "K-FULFILLMENT-PROMISED-TIME",
+        "K-SERVICE-CUSTOMER-VERIFICATION"
+      ]
+    },
+    {
+      "caseId": "I-001",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-INVENTORY"
+      ],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-AVAILABLE-INVENTORY",
+        "K-PROJECT-SYSTEM-ADMIN-ROLE",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-SYSTEM-SYSTEM-INTERFACE-ARCHITECTURE",
+        "K-CATALOG-SELLABLE-RULE",
+        "K-PROJECT-CUSTOMER-ROLE",
+        "K-KNOWLEDGE-SOURCE",
+        "K-KNOWLEDGE-SOURCE-VERSION"
+      ]
+    },
+    {
+      "caseId": "I-002",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-CITED-ANSWER",
+        "K-ORDER-PAYMENT-CALLBACK",
+        "K-ORDER-IDEMPOTENCY-KEY",
+        "K-QUALITY-CITATION-ACCURACY",
+        "K-QUALITY-CITATION-OFFSET-INCIDENT",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-PAYMENT",
+        "K-ORDER-PAYMENT-METHOD"
+      ]
+    },
+    {
+      "caseId": "I-003",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-SERVICE-TICKET"
+      ],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-TICKET-PRIORITY",
+        "K-QUALITY-DOCUMENT-SANITIZATION",
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-SERVICE-TICKET-STATUS",
+        "K-KNOWLEDGE-ANSWER-GENERATION",
+        "K-QUALITY-ANSWER-GROUNDEDNESS",
+        "K-SERVICE-ANSWER-DRAFT"
+      ]
+    },
+    {
+      "caseId": "M-001",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-CANCEL-WINDOW"
+      ],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-PROJECT-RELEASE-1-1",
+        "K-PROJECT-SNAPSHOT-RELEASE",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-CATALOG-INVENTORY-LOCK",
+        "K-CATALOG-INVENTORY-SYNC",
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-KNOWLEDGE-CONNECTION-TEST"
+      ]
+    },
+    {
+      "caseId": "M-002",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 0.0,
+      "missingReferenceIdsAfter": [
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": []
+    },
+    {
+      "caseId": "N-001",
+      "referenceCoverageBefore": null,
+      "referenceCoverageAfter": null,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-COMPENSATION",
+        "K-CATALOG-STORE-ORDER-TRANSFER",
+        "K-FULFILLMENT-STORE-PICKUP",
+        "K-CATALOG-STORE",
+        "K-KNOWLEDGE-KNOWLEDGE-TYPE",
+        "K-CATALOG-PRODUCT",
+        "K-CATALOG-SKU",
+        "K-FULFILLMENT-RETURN-INSPECTION"
+      ]
+    },
+    {
+      "caseId": "N-002",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.0,
+      "missingReferenceIdsAfter": [
+        "K-QUALITY-MASKING-POLICY",
+        "K-QUALITY-PERSONAL-INFORMATION"
+      ],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-MEMBER-SENSITIVE-DATA",
+        "K-PROJECT-ACCEPTANCE-CRITERIA",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-SERVICE-CUSTOMER-CONFIRMATION",
+        "K-SERVICE-CUSTOMER-VERIFICATION",
+        "K-SERVICE-FEEDBACK",
+        "K-PROJECT-CUSTOMER-ROLE",
+        "K-SERVICE-CUSTOMER-SERVICE-MANAGEMENT"
+      ]
+    },
+    {
+      "caseId": "N-003",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-QUALITY-CHANGE-RECORD"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-PAYMENT-CALLBACK",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-ORDER-PAYMENT-METHOD",
+        "K-PROJECT-SERVICE-CHANNEL",
+        "K-ORDER-PAYMENT",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-SYSTEM-PAYMENT-SERVICE"
+      ]
+    },
+    {
+      "caseId": "P-001",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-INVENTORY"
+      ],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-AVAILABLE-INVENTORY",
+        "K-CATALOG-INVENTORY-RELEASE",
+        "K-ORDER-ORDER-CANCEL",
+        "K-ORDER-ORDER-VALIDATION",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT",
+        "K-CATALOG-INVENTORY-EXCEPTION",
+        "K-CATALOG-INVENTORY-SYNC",
+        "K-SYSTEM-INVENTORY-SERVICE"
+      ]
+    },
+    {
+      "caseId": "P-002",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.25,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-PRICE",
+        "K-CATALOG-PRODUCT-STATUS",
+        "K-CATALOG-SELLABLE-RULE"
+      ],
+      "knowledgeIdsAfter": [
+        "K-PROJECT-SERVICE-CHANNEL",
+        "K-CATALOG-INVENTORY-LOCK",
+        "K-CATALOG-AVAILABLE-INVENTORY",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT",
+        "K-CATALOG-INVENTORY-EXCEPTION",
+        "K-CATALOG-INVENTORY-RELEASE",
+        "K-CATALOG-INVENTORY-SYNC",
+        "K-SYSTEM-INVENTORY-SERVICE"
+      ]
+    },
+    {
+      "caseId": "P-003",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-PAYMENT-STATUS",
+        "K-ORDER-REFUND"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-ORDER-CANCEL",
+        "K-ORDER-CANCEL-WINDOW",
+        "K-CATALOG-INVENTORY-RELEASE",
+        "K-SYSTEM-ORDER-SERVICE",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-ORDER-ORDER-VALIDATION",
+        "K-ORDER-ORDER-CREATE"
+      ]
+    },
+    {
+      "caseId": "P-004",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-TICKET-PRIORITY",
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-PROJECT-ESCALATION-OWNER",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-SERVICE-TICKET-STATUS",
+        "K-SERVICE-TICKET",
+        "K-SERVICE-CUSTOMER-SERVICE-MANAGEMENT",
+        "K-PROJECT-BUSINESS-HOURS"
+      ]
+    },
+    {
+      "caseId": "P-005",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-CATALOG-PROMOTION",
+        "K-CATALOG-SELLABLE-RULE",
+        "K-QUALITY-MASKING-POLICY",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-CATALOG-INVENTORY-RELEASE"
+      ]
+    },
+    {
+      "caseId": "P-006",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 0.0,
+      "missingReferenceIdsAfter": [
+        "K-FULFILLMENT-COMPENSATION",
+        "K-FULFILLMENT-PROMISED-TIME"
+      ],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-FULFILLMENT-DELIVERY",
+        "K-CATALOG-PRICE",
+        "K-ORDER-INVOICE",
+        "K-ORDER-ORDER",
+        "K-ORDER-PAYMENT",
+        "K-ORDER-REFUND"
+      ]
+    },
+    {
+      "caseId": "Q-001",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-AVAILABLE-INVENTORY",
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-CATALOG-STOCKOUT",
+        "K-QUALITY-MODEL-AVAILABILITY",
+        "K-CATALOG-INVENTORY",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT",
+        "K-CATALOG-INVENTORY-EXCEPTION",
+        "K-CATALOG-INVENTORY-RELEASE"
+      ]
+    },
+    {
+      "caseId": "Q-002",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-ORDER-PAYMENT-CALLBACK",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-ORDER-IDEMPOTENCY-KEY",
+        "K-SYSTEM-PAYMENT-SERVICE",
+        "K-ORDER-PAYMENT-METHOD",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-PAYMENT-STATUS"
+      ]
+    },
+    {
+      "caseId": "Q-003",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-TICKET-STATUS",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-SERVICE-TICKET",
+        "K-SERVICE-TICKET-PRIORITY",
+        "K-FULFILLMENT-LOGISTICS-STATUS",
+        "K-ORDER-ORDER-STATUS",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-CATALOG-PRODUCT-STATUS"
+      ]
+    },
+    {
+      "caseId": "Q-004",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-PROJECT-SNAPSHOT-RELEASE",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-KNOWLEDGE-RETRIEVAL",
+        "K-SYSTEM-KNOWLEDGE-SERVICE",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-PROJECT-RELEASE-1-1",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-PROJECT-HISTORICAL-RESULT"
+      ]
+    },
+    {
+      "caseId": "Q-005",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-CITED-ANSWER",
+        "K-PROJECT-ACCEPTANCE-CRITERIA",
+        "K-KNOWLEDGE-ANSWER-GENERATION",
+        "K-SERVICE-CUSTOMER-SERVICE-MANAGEMENT",
+        "K-SERVICE-CITATION",
+        "K-SERVICE-ANSWER-DRAFT",
+        "K-QUALITY-ANSWER-GROUNDEDNESS",
+        "K-QUALITY-CITATION-ACCURACY"
+      ]
+    },
+    {
+      "caseId": "Q-006",
+      "referenceCoverageBefore": 0.75,
+      "referenceCoverageAfter": 0.75,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-AVAILABLE-INVENTORY"
+      ],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-SELLABLE-RULE",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT",
+        "K-CATALOG-PRODUCT-STATUS",
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-QUALITY-MODEL-AVAILABILITY",
+        "K-CATALOG-PRICE",
+        "K-CATALOG-PRODUCT",
+        "K-CATALOG-PRODUCT-CORRECTION"
+      ]
+    },
+    {
+      "caseId": "Q-007",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-SYSTEM-COMPILE-SERVICE",
+        "K-FULFILLMENT-REVERSE-LOGISTICS",
+        "K-QUALITY-SOURCE-INTEGRITY",
+        "K-CATALOG-INVENTORY-LOCK",
+        "K-FULFILLMENT-PICKUP-CODE"
+      ]
+    },
+    {
+      "caseId": "Q-008",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-CONNECTION-TEST"
+      ],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-MODEL-PROFILE",
+        "K-QUALITY-AUDIT-LOG",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-QUALITY-MODEL-AVAILABILITY",
+        "K-SYSTEM-QA-SERVICE",
+        "K-QUALITY-PROMPT-INJECTION",
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-QUALITY-ANSWER-GROUNDEDNESS"
+      ]
+    },
+    {
+      "caseId": "Q-009",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT"
+      ],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-GRAPH-CONSISTENCY",
+        "K-QUALITY-COMPILE-SUCCESS-RATE",
+        "K-SYSTEM-GRAPH-SERVICE",
+        "K-SYSTEM-COMPILE-SERVICE",
+        "K-ORDER-ORDER-EXCEPTION",
+        "K-PROJECT-ACCEPTANCE-CRITERIA",
+        "K-SYSTEM-CUSTOMER-SERVICE-UI",
+        "K-SYSTEM-SYSTEM-INTERFACE-ARCHITECTURE"
+      ]
+    },
+    {
+      "caseId": "Q-010",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-SERVICE-COLLABORATION-TASK"
+      ],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-SERVICE-CLOSURE",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-CATALOG-SUBSTITUTE-PRODUCT",
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-PROJECT-BUSINESS-HOURS",
+        "K-PROJECT-SERVICE-CHANNEL",
+        "K-PROJECT-SERVICE-LEVEL-OBJECTIVE"
+      ]
+    },
+    {
+      "caseId": "Q-011",
+      "referenceCoverageBefore": 0.25,
+      "referenceCoverageAfter": 0.75,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-REFUND"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-CANCEL-WINDOW",
+        "K-ORDER-PAYMENT",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-ORDER-CANCEL",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-CATALOG-RESERVED-INVENTORY",
+        "K-CATALOG-INVENTORY-RELEASE",
+        "K-ORDER-ORDER-STATUS"
+      ]
+    },
+    {
+      "caseId": "Q-012",
+      "referenceCoverageBefore": 0.4,
+      "referenceCoverageAfter": 0.6,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-IDEMPOTENCY-KEY",
+        "K-ORDER-PAYMENT-CALLBACK"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-ORDER-EXCEPTION",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-QUALITY-COMPILE-SUCCESS-RATE",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-ORDER-STATUS",
+        "K-ORDER-PAYMENT",
+        "K-ORDER-PAYMENT-METHOD",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG"
+      ]
+    },
+    {
+      "caseId": "Q-013",
+      "referenceCoverageBefore": 0.8,
+      "referenceCoverageAfter": 0.8,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-INVENTORY-LOCK"
+      ],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-STORE-ORDER-TRANSFER",
+        "K-CATALOG-SUBSTITUTE-PRODUCT",
+        "K-CATALOG-STOCKOUT",
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-SERVICE-CUSTOMER-CONFIRMATION",
+        "K-CATALOG-PRODUCT-STATUS",
+        "K-FULFILLMENT-STORE-PICKUP",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT"
+      ]
+    },
+    {
+      "caseId": "Q-014",
+      "referenceCoverageBefore": 0.4,
+      "referenceCoverageAfter": 0.8,
+      "missingReferenceIdsAfter": [
+        "K-FULFILLMENT-REVERSE-LOGISTICS"
+      ],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-FULFILLMENT-EXCHANGE-REQUEST",
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-ORDER-REFUND",
+        "K-ORDER-REFUND-STATUS",
+        "K-FULFILLMENT-STORE-PICKUP",
+        "K-ORDER-PAYMENT"
+      ]
+    },
+    {
+      "caseId": "Q-015",
+      "referenceCoverageBefore": 0.2,
+      "referenceCoverageAfter": 0.2,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-KNOWLEDGE-REVIEW",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-PROJECT-HISTORICAL-RESULT"
+      ],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-STALE-ANSWER-GUARD",
+        "K-SERVICE-ANSWER-DRAFT",
+        "K-QUALITY-ANSWER-GROUNDEDNESS",
+        "K-SERVICE-CITED-ANSWER",
+        "K-KNOWLEDGE-EVIDENCE-FRAGMENT",
+        "K-KNOWLEDGE-ANSWER-GENERATION",
+        "K-PROJECT-SOURCE-GOVERNANCE",
+        "K-QUALITY-SOURCE-INTEGRITY"
+      ]
+    },
+    {
+      "caseId": "Q-016",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.75,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-SOURCE-VERSION"
+      ],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-CITATION-OFFSET-INCIDENT",
+        "K-SERVICE-CITATION",
+        "K-QUALITY-ANSWER-GROUNDEDNESS",
+        "K-SERVICE-CITED-ANSWER",
+        "K-QUALITY-CITATION-ACCURACY",
+        "K-KNOWLEDGE-ANSWER-GENERATION",
+        "K-KNOWLEDGE-EVIDENCE-FRAGMENT",
+        "K-SERVICE-ANSWER-DRAFT"
+      ]
+    },
+    {
+      "caseId": "Q-017",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 0.25,
+      "missingReferenceIdsAfter": [
+        "K-FULFILLMENT-PROMISED-TIME",
+        "K-SERVICE-SERVICE-REQUEST",
+        "K-SERVICE-TICKET"
+      ],
+      "knowledgeIdsAfter": [
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-FULFILLMENT-COMPENSATION",
+        "K-SYSTEM-CUSTOMER-SERVICE-UI",
+        "K-SERVICE-CUSTOMER-SERVICE-MANAGEMENT",
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-FULFILLMENT-FULFILLMENT-AFTERSALES-MANAGEMENT",
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-SYSTEM-TICKET-SERVICE"
+      ]
+    },
+    {
+      "caseId": "Q-018",
+      "referenceCoverageBefore": 0.25,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-GRAPH-CONSISTENCY",
+        "K-SYSTEM-GRAPH-SERVICE",
+        "K-SYSTEM-CUSTOMER-SERVICE-UI",
+        "K-KNOWLEDGE-RELATION",
+        "K-QUALITY-RELATION-COVERAGE",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT"
+      ]
+    },
+    {
+      "caseId": "Q-019",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-ORDER",
+        "K-QUALITY-AUDIT-LOG"
+      ],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-CUSTOMER-VERIFICATION",
+        "K-FULFILLMENT-STORE-PICKUP",
+        "K-PROJECT-SERVICE-AGENT-ROLE",
+        "K-SERVICE-CUSTOMER-CONFIRMATION",
+        "K-ORDER-REFUND",
+        "K-ORDER-REFUND-STATUS",
+        "K-FULFILLMENT-PICKUP-CODE",
+        "K-SERVICE-SERVICE-REQUEST"
+      ]
+    },
+    {
+      "caseId": "Q-020",
+      "referenceCoverageBefore": 0.0,
+      "referenceCoverageAfter": 0.0,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-COMPILE-RUN",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-KNOWLEDGE-REVIEW-ISSUE",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-KNOWLEDGE-STALE-ANSWER-GUARD"
+      ],
+      "knowledgeIdsAfter": [
+        "K-SYSTEM-COMPILE-SERVICE",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-PROJECT-SYSTEM-ADMIN-ROLE",
+        "K-SYSTEM-SYSTEM-INTERFACE-ARCHITECTURE",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-QUALITY-MONITORING-ALERT",
+        "K-ORDER-REFUND-STATUS",
+        "K-SYSTEM-DEAD-LETTER-QUEUE"
+      ]
+    },
+    {
+      "caseId": "Q-021",
+      "referenceCoverageBefore": 0.6666666666666666,
+      "referenceCoverageAfter": 0.16666666666666666,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-IDEMPOTENCY-KEY",
+        "K-QUALITY-MONITORING-ALERT",
+        "K-SYSTEM-DEAD-LETTER-QUEUE",
+        "K-SYSTEM-EVENT-BUS",
+        "K-SYSTEM-RETRY-POLICY"
+      ],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-ORDER-PAYMENT-CALLBACK",
+        "K-PROJECT-SYSTEM-ADMIN-ROLE",
+        "K-QUALITY-RECOVERY-RUNBOOK",
+        "K-SYSTEM-PAYMENT-SERVICE",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-SYSTEM-SYSTEM-INTERFACE-ARCHITECTURE",
+        "K-ORDER-PAYMENT-METHOD"
+      ]
+    },
+    {
+      "caseId": "Q-022",
+      "referenceCoverageBefore": 0.4,
+      "referenceCoverageAfter": 0.4,
+      "missingReferenceIdsAfter": [
+        "K-CATALOG-AVAILABLE-INVENTORY",
+        "K-FULFILLMENT-PROMISED-TIME",
+        "K-SERVICE-CUSTOMER-CONFIRMATION"
+      ],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-SYSTEM-FULFILLMENT-SERVICE",
+        "K-FULFILLMENT-DELIVERY",
+        "K-FULFILLMENT-FULFILLMENT-AFTERSALES-MANAGEMENT",
+        "K-FULFILLMENT-FULFILLMENT-METHOD",
+        "K-FULFILLMENT-FULFILLMENT-ORDER",
+        "K-CATALOG-STOCKOUT"
+      ]
+    },
+    {
+      "caseId": "Q-023",
+      "referenceCoverageBefore": 0.3333333333333333,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-SOURCE-INTEGRITY",
+        "K-KNOWLEDGE-SOURCE",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-SYSTEM-SOURCE-SERVICE",
+        "K-KNOWLEDGE-COMPILE-RUN",
+        "K-QUALITY-COMPILE-SUCCESS-RATE",
+        "K-SYSTEM-COMPILE-SERVICE",
+        "K-PROJECT-SOURCE-GOVERNANCE"
+      ]
+    },
+    {
+      "caseId": "Q-024",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.75,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-KNOWLEDGE-REVIEW"
+      ],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-RELATION-COVERAGE",
+        "K-KNOWLEDGE-REVIEW-ISSUE",
+        "K-PROJECT-SNAPSHOT-RELEASE",
+        "K-KNOWLEDGE-ANSWER-GENERATION",
+        "K-SERVICE-MANUAL-ESCALATION",
+        "K-PROJECT-SERVICE-AGENT-ROLE",
+        "K-KNOWLEDGE-RELATION",
+        "K-KNOWLEDGE-EVIDENCE-FRAGMENT"
+      ]
+    },
+    {
+      "caseId": "Q-025",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-TICKET-PRIORITY",
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-PROJECT-ESCALATION-OWNER",
+        "K-SERVICE-TICKET-STATUS",
+        "K-SERVICE-TICKET",
+        "K-ORDER-DISCOUNT-ALLOCATION",
+        "K-CATALOG-PRODUCT-STATUS"
+      ]
+    },
+    {
+      "caseId": "Q-026",
+      "referenceCoverageBefore": 0.75,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-ORDER-ORDER-EXCEPTION",
+        "K-ORDER-PAYMENT-CALLBACK"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-PAYMENT-STATUS",
+        "K-ORDER-ORDER-STATUS",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-PAYMENT",
+        "K-SERVICE-TICKET-STATUS",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-ORDER-ORDER",
+        "K-ORDER-ORDER-CANCEL"
+      ]
+    },
+    {
+      "caseId": "Q-027",
+      "referenceCoverageBefore": 0.6666666666666666,
+      "referenceCoverageAfter": 0.6666666666666666,
+      "missingReferenceIdsAfter": [
+        "K-QUALITY-MASKING-POLICY"
+      ],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-CONNECTION-TEST",
+        "K-QUALITY-MODEL-AVAILABILITY",
+        "K-KNOWLEDGE-MODEL-PROFILE",
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-QUALITY-SOURCE-INTEGRITY",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-QUALITY-RETRIEVAL-LATENCY",
+        "K-PROJECT-SYSTEM-ADMIN-ROLE"
+      ]
+    },
+    {
+      "caseId": "Q-028",
+      "referenceCoverageBefore": 0.3333333333333333,
+      "referenceCoverageAfter": 0.3333333333333333,
+      "missingReferenceIdsAfter": [
+        "K-QUALITY-GRAPH-CONSISTENCY",
+        "K-SYSTEM-GRAPH-SERVICE"
+      ],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-RELATION",
+        "K-QUALITY-RELATION-COVERAGE",
+        "K-FULFILLMENT-SIGNOFF-EXCEPTION",
+        "K-KNOWLEDGE-COMPILE-RUN",
+        "K-KNOWLEDGE-EVIDENCE-FRAGMENT",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-KNOWLEDGE-REVIEW-ISSUE"
+      ]
+    },
+    {
+      "caseId": "Q-029",
+      "referenceCoverageBefore": 0.6666666666666666,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-MARKDOWN-PARSER",
+        "K-QUALITY-DOCUMENT-SANITIZATION",
+        "K-QUALITY-PROMPT-INJECTION",
+        "K-QUALITY-AUDIT-LOG",
+        "K-KNOWLEDGE-SOURCE",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-QUALITY-ANSWER-GROUNDEDNESS",
+        "K-QUALITY-GRAPH-CONSISTENCY"
+      ]
+    },
+    {
+      "caseId": "Q-030",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.25,
+      "missingReferenceIdsAfter": [
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-KNOWLEDGE-STALE-ANSWER-GUARD",
+        "K-QUALITY-CHANGE-RECORD"
+      ],
+      "knowledgeIdsAfter": [
+        "K-PROJECT-HISTORICAL-RESULT",
+        "K-PROJECT-PROJECT-GOAL",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-PROJECT-PROJECT-GLOSSARY",
+        "K-PROJECT-RELEASE-1-1",
+        "K-PROJECT-PROJECT-MILESTONE",
+        "K-SYSTEM-QA-SERVICE",
+        "K-KNOWLEDGE-ANSWER-GENERATION"
+      ]
+    },
+    {
+      "caseId": "Q-031",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-ORDER-CANCEL-WINDOW",
+        "K-ORDER-ORDER-CANCEL",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-SYSTEM-ORDER-SERVICE",
+        "K-CATALOG-INVENTORY-RELEASE",
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-PROJECT-RELEASE-1-1"
+      ]
+    },
+    {
+      "caseId": "Q-032",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-RETURN-WINDOW",
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-FULFILLMENT-RETURN-REQUEST",
+        "K-FULFILLMENT-RETURN-INSPECTION",
+        "K-PROJECT-SOURCE-GOVERNANCE",
+        "K-ORDER-ORDER-CANCEL",
+        "K-CATALOG-INVENTORY-SYNC",
+        "K-FULFILLMENT-LOGISTICS-EVENT"
+      ]
+    },
+    {
+      "caseId": "Q-033",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": [
+        "K-CATALOG-INVENTORY-LOCK",
+        "K-KNOWLEDGE-STALE-ANSWER-GUARD",
+        "K-SERVICE-RESOLUTION-TIME",
+        "K-CATALOG-RESERVED-INVENTORY",
+        "K-CATALOG-INVENTORY-SYNC",
+        "K-CATALOG-AVAILABLE-INVENTORY",
+        "K-CATALOG-INVENTORY-RELEASE",
+        "K-CATALOG-CATALOG-INVENTORY-MANAGEMENT"
+      ]
+    },
+    {
+      "caseId": "Q-034",
+      "referenceCoverageBefore": 0.6666666666666666,
+      "referenceCoverageAfter": 0.6666666666666666,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1"
+      ],
+      "knowledgeIdsAfter": [
+        "K-SERVICE-FIRST-RESPONSE-TIME",
+        "K-SERVICE-TICKET-PRIORITY",
+        "K-PROJECT-SERVICE-LEVEL-OBJECTIVE",
+        "K-PROJECT-ESCALATION-OWNER",
+        "K-PROJECT-PROJECT-GOAL",
+        "K-QUALITY-RETRIEVAL-LATENCY",
+        "K-SYSTEM-TICKET-SERVICE",
+        "K-SERVICE-TICKET-STATUS"
+      ]
+    },
+    {
+      "caseId": "Q-035",
+      "referenceCoverageBefore": 0.3333333333333333,
+      "referenceCoverageAfter": 0.3333333333333333,
+      "missingReferenceIdsAfter": [
+        "K-PROJECT-RELEASE-1-1",
+        "K-QUALITY-RELATION-COVERAGE"
+      ],
+      "knowledgeIdsAfter": [
+        "K-PROJECT-KNOWLEDGE-REVIEWER-ROLE",
+        "K-KNOWLEDGE-KNOWLEDGE-REVIEW",
+        "K-PROJECT-SNAPSHOT-RELEASE",
+        "K-KNOWLEDGE-KNOWLEDGE-SNAPSHOT",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-KNOWLEDGE-REVIEW-ISSUE",
+        "K-SYSTEM-KNOWLEDGE-SERVICE",
+        "K-KNOWLEDGE-RETRIEVAL"
+      ]
+    },
+    {
+      "caseId": "Q-036",
+      "referenceCoverageBefore": 0.6666666666666666,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-KNOWLEDGE-CONNECTION-TEST",
+        "K-SYSTEM-RETRY-POLICY",
+        "K-QUALITY-MODEL-AVAILABILITY",
+        "K-KNOWLEDGE-MODEL-PROFILE",
+        "K-KNOWLEDGE-KNOWLEDGE-MODEL-MANAGEMENT",
+        "K-PROJECT-SYSTEM-ADMIN-ROLE",
+        "K-KNOWLEDGE-SOURCE-VERSION",
+        "K-PROJECT-RELEASE-1-1"
+      ]
+    },
+    {
+      "caseId": "Q-037",
+      "referenceCoverageBefore": null,
+      "referenceCoverageAfter": null,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-PROJECT-PROJECT-GOAL",
+        "K-PROJECT-SERVICE-LEVEL-OBJECTIVE",
+        "K-CATALOG-STORE-ORDER-TRANSFER",
+        "K-FULFILLMENT-STORE-PICKUP",
+        "K-CATALOG-STORE",
+        "K-SERVICE-CITATION",
+        "K-CATALOG-PRODUCT",
+        "K-CATALOG-SKU"
+      ]
+    },
+    {
+      "caseId": "Q-038",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 0.0,
+      "missingReferenceIdsAfter": [
+        "K-QUALITY-MASKING-POLICY",
+        "K-QUALITY-PERSONAL-INFORMATION"
+      ],
+      "knowledgeIdsAfter": [
+        "K-QUALITY-MEMBER-SENSITIVE-DATA",
+        "K-PROJECT-ACCEPTANCE-CRITERIA",
+        "K-PROJECT-CUSTOMER-SERVICE-KNOWLEDGE-PROJECT",
+        "K-SERVICE-CUSTOMER-CONFIRMATION",
+        "K-SERVICE-CUSTOMER-VERIFICATION",
+        "K-SERVICE-FEEDBACK",
+        "K-PROJECT-CUSTOMER-ROLE",
+        "K-SERVICE-CUSTOMER-SERVICE-MANAGEMENT"
+      ]
+    },
+    {
+      "caseId": "Q-039",
+      "referenceCoverageBefore": 0.5,
+      "referenceCoverageAfter": 0.5,
+      "missingReferenceIdsAfter": [
+        "K-QUALITY-CHANGE-RECORD"
+      ],
+      "knowledgeIdsAfter": [
+        "K-ORDER-PAYMENT-CALLBACK",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-ORDER-PAYMENT-METHOD",
+        "K-PROJECT-SERVICE-CHANNEL",
+        "K-ORDER-PAYMENT",
+        "K-ORDER-ORDER-PAYMENT-MANAGEMENT",
+        "K-ORDER-PAYMENT-STATUS",
+        "K-SYSTEM-PAYMENT-SERVICE"
+      ]
+    },
+    {
+      "caseId": "Q-040",
+      "referenceCoverageBefore": 1.0,
+      "referenceCoverageAfter": 1.0,
+      "missingReferenceIdsAfter": [],
+      "knowledgeIdsAfter": [
+        "K-FULFILLMENT-DELIVERY-AREA",
+        "K-FULFILLMENT-INSTANT-DELIVERY",
+        "K-FULFILLMENT-DELIVERY",
+        "K-FULFILLMENT-COMPENSATION",
+        "K-FULFILLMENT-PROMISED-TIME",
+        "K-QUALITY-MONITORING-ALERT",
+        "K-QUALITY-PAYMENT-CALLBACK-BACKLOG",
+        "K-CATALOG-STORE"
+      ]
+    }
+  ]
+}

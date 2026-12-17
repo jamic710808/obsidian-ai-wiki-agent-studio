@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">FF - LLM Wiki知識庫總體架構</title>
+  <desc id="desc">從瀏覽器前端，經 FastAPI REST 與 SSE 接口進入四類業務服務，並連接 SQLite、不可變來源文件、內置知識數據、憑證存儲和 DeepSeek 在線模型。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07090d"/>
+      <stop offset="1" stop-color="#0c1622"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10263d"/>
+      <stop offset="1" stop-color="#0b1726"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123128"/>
+      <stop offset="1" stop-color="#0b1f1a"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c203d"/>
+      <stop offset="1" stop-color="#171122"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1440" cy="80" r="260" fill="#0ea5e9" opacity="0.06"/>
+  <circle cx="110" cy="930" r="300" fill="#8b5cf6" opacity="0.05"/>
+
+  <text x="72" y="64" fill="#f8fafc" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700">FF - LLM Wiki知識庫總體架構</text>
+  <text x="72" y="100" fill="#94a3b8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17">知識頁面、圖譜與問答共享同一知識快照、來源證據和關係身份</text>
+
+  <g filter="url(#shadow)">
+    <rect x="620" y="126" width="360" height="72" rx="20" fill="#111827" stroke="#64748b"/>
+    <text x="800" y="155" text-anchor="middle" fill="#f8fafc" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="650">學員瀏覽器</text>
+    <text x="800" y="181" text-anchor="middle" fill="#94a3b8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14">本地優先的桌面 Web 應用</text>
+  </g>
+
+  <path d="M800 198 V236" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="240" width="1456" height="180" rx="24" fill="url(#blue)" stroke="#38bdf8" stroke-opacity="0.8"/>
+    <text x="104" y="278" fill="#7dd3fc" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700">前端表現層</text>
+    <text x="1496" y="278" text-anchor="end" fill="#64748b" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14">React · TypeScript · Vite</text>
+
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle">
+      <rect x="112" y="306" width="230" height="54" rx="15" fill="#0f1e30" stroke="#2563eb"/><text x="227" y="340" fill="#e0f2fe">帶引用知識問答</text>
+      <rect x="365" y="306" width="230" height="54" rx="15" fill="#0f1e30" stroke="#2563eb"/><text x="480" y="340" fill="#e0f2fe">資料管理與知識生成</text>
+      <rect x="618" y="306" width="230" height="54" rx="15" fill="#0f1e30" stroke="#2563eb"/><text x="733" y="340" fill="#e0f2fe">知識頁面與來源追溯</text>
+      <rect x="871" y="306" width="230" height="54" rx="15" fill="#0f1e30" stroke="#2563eb"/><text x="986" y="340" fill="#e0f2fe">三維知識圖譜</text>
+      <rect x="1124" y="306" width="230" height="54" rx="15" fill="#0f1e30" stroke="#2563eb"/><text x="1239" y="340" fill="#e0f2fe">模型與外觀設置</text>
+    </g>
+    <rect x="112" y="378" width="1242" height="26" rx="10" fill="#08111c" stroke="#1e3a5f"/>
+    <text x="733" y="397" text-anchor="middle" fill="#94a3b8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13">React Query 管理服務端狀態 · Zustand 傳遞頁面上下文 · 3D Force Graph 與 Three.js 渲染圖譜</text>
+  </g>
+
+  <path d="M800 420 V462" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <g filter="url(#shadow)">
+    <rect x="440" y="466" width="720" height="74" rx="20" fill="#10243a" stroke="#38bdf8"/>
+    <text x="800" y="496" text-anchor="middle" fill="#e0f2fe" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">FastAPI REST 與持久化 SSE 接口</text>
+    <text x="800" y="522" text-anchor="middle" fill="#7dd3fc" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14">資源讀取使用 REST · 知識生成與回答過程通過事件流持續返回</text>
+  </g>
+
+  <path d="M800 540 V578" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="582" width="1456" height="190" rx="24" fill="url(#green)" stroke="#34d399" stroke-opacity="0.75"/>
+    <text x="104" y="620" fill="#6ee7b7" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700">應用與業務服務</text>
+    <text x="1496" y="620" text-anchor="end" fill="#64748b" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14">進程內異步任務 · 失敗狀態持久化</text>
+
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <rect x="104" y="642" width="326" height="100" rx="18" fill="#0b1c18" stroke="#10b981"/>
+      <text x="126" y="673" fill="#ecfdf5" font-size="17" font-weight="650">資料導入與知識生成</text>
+      <text x="126" y="701" fill="#94a3b8" font-size="13">版本、證據、審核、Snapshot</text>
+      <text x="126" y="723" fill="#6ee7b7" font-size="12">文件 · SQLite · DeepSeek</text>
+
+      <rect x="454" y="642" width="326" height="100" rx="18" fill="#0b1c18" stroke="#10b981"/>
+      <text x="476" y="673" fill="#ecfdf5" font-size="17" font-weight="650">知識讀取與圖譜投影</text>
+      <text x="476" y="701" fill="#94a3b8" font-size="13">Markdown、關係、來源、GraphProjection</text>
+      <text x="476" y="723" fill="#6ee7b7" font-size="12">SQLite · 不可變來源文件</text>
+
+      <rect x="804" y="642" width="326" height="100" rx="18" fill="#0b1c18" stroke="#10b981"/>
+      <text x="826" y="673" fill="#ecfdf5" font-size="17" font-weight="650">檢索與帶引用回答</text>
+      <text x="826" y="701" fill="#94a3b8" font-size="13">檢索、證據整理、流式文本、引用</text>
+      <text x="826" y="723" fill="#6ee7b7" font-size="12">SQLite 檢索索引 · DeepSeek</text>
+
+      <rect x="1154" y="642" width="342" height="100" rx="18" fill="#0b1c18" stroke="#10b981"/>
+      <text x="1176" y="673" fill="#ecfdf5" font-size="17" font-weight="650">模型與外觀設置</text>
+      <text x="1176" y="701" fill="#94a3b8" font-size="13">模型檔案、連接測試、主題偏好</text>
+      <text x="1176" y="723" fill="#6ee7b7" font-size="12">SQLite · Keychain 或環境變量</text>
+    </g>
+  </g>
+
+  <path d="M800 772 V814" stroke="#c084fc" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="818" width="1036" height="130" rx="24" fill="url(#purple)" stroke="#c084fc" stroke-opacity="0.75"/>
+    <text x="104" y="854" fill="#d8b4fe" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700">數據基礎設施</text>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+      <rect x="104" y="872" width="210" height="50" rx="15" fill="#171122" stroke="#8b5cf6"/><text x="209" y="903" fill="#f3e8ff" font-size="15">SQLite</text>
+      <rect x="334" y="872" width="230" height="50" rx="15" fill="#171122" stroke="#8b5cf6"/><text x="449" y="903" fill="#f3e8ff" font-size="15">不可變來源文件</text>
+      <rect x="584" y="872" width="260" height="50" rx="15" fill="#171122" stroke="#8b5cf6"/><text x="714" y="903" fill="#f3e8ff" font-size="15">內置 Markdown 與預置快照</text>
+      <rect x="864" y="872" width="210" height="50" rx="15" fill="#171122" stroke="#8b5cf6"/><text x="969" y="903" fill="#f3e8ff" font-size="15">憑證安全存儲</text>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1152" y="818" width="376" height="130" rx="24" fill="#2b1b10" stroke="#fb923c" stroke-opacity="0.85"/>
+    <text x="1184" y="854" fill="#fdba74" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700">外部服務</text>
+    <rect x="1184" y="872" width="312" height="50" rx="15" fill="#1f140d" stroke="#f97316"/>
+    <text x="1340" y="903" text-anchor="middle" fill="#fff7ed" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15">DeepSeek 在線模型</text>
+  </g>
+
+  <text x="800" y="978" text-anchor="middle" fill="#64748b" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13">失敗不會被前端計時器掩蓋：處理事件、回答事件、錯誤原因和可恢復動作均由後端持久化狀態驅動</text>
+</svg>

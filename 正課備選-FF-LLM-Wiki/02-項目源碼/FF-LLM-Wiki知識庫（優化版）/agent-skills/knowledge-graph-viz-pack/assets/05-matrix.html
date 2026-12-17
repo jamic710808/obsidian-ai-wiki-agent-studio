@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · 星陣 — 可重排鄰接矩陣</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  #stage { cursor: cell; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="scanline"></div>
+
+<div class="hud hud-top">
+  <div class="hud-title">
+    <div class="kicker">Exhibit 05 · Adjacency Matrix · 稠密圖的正確打開方式</div>
+    <h1>星<em>陣</em></h1>
+    <div class="sub">每個亮格是一條邊:行 × 列 = 關係。連線圖在稠密時會成一團亂麻,矩陣永遠清晰 —— <b style="color:var(--ink)">切換排序</b>,看 700 個亮點集體遷徙、結構瞬間顯形。</div>
+  </div>
+  <a class="back" href="index.html">◀ 星圖館</a>
+</div>
+
+<div class="legend" id="legend"></div>
+<div class="readout">
+  <div><b>120×120</b> MATRIX · <b id="stat-c">—</b> LIT CELLS</div>
+  <div class="controls">
+    <button class="ctl on" data-ord="domain">按領域 ▦</button>
+    <button class="ctl" data-ord="degree">按度數 ↓</button>
+    <button class="ctl" data-ord="name">按名稱 拼</button>
+  </div>
+</div>
+<div class="tip" id="tip"><div class="t-name"></div><div class="t-meta"></div></div>
+
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+const DOMAINS = KG.DOMAINS, nodes = KG.nodes, N = nodes.length;
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+let dpr = 1, S = 0, cell = 0, ox = 0, oy = 0;   // 矩陣邊長/格寬/原點
+
+/* ---------- 亮格數據(對稱 + 對角線) ---------- */
+const cells = [];
+KG.links.forEach(l => {
+  const a = KG.byId[l.source].index, b = KG.byId[l.target].index;
+  cells.push({ r: a, c: b, w: l.weight }, { r: b, c: a, w: l.weight });
+});
+for (let i = 0; i < N; i++) cells.push({ r: i, c: i, w: 0.5, diag: true });
+document.getElementById('stat-c').textContent = cells.length;
+
+/* ---------- 三種排序的置換 ---------- */
+const orders = {
+  domain: d3.range(N),
+  degree: d3.range(N).sort((a, b) => nodes[b].degree - nodes[a].degree || a - b),
+  name:   d3.range(N).sort((a, b) => nodes[a].name.localeCompare(nodes[b].name, 'zh-Hans-CN')),
+};
+const posOf = {};   // ord → 數組: 節點 index → 行位
+for (const k in orders) {
+  posOf[k] = new Array(N);
+  orders[k].forEach((nodeIdx, rank) => posOf[k][nodeIdx] = rank);
+}
+
+let cur = posOf.domain.slice();       // 當前每個節點的(動畫中)位置
+let from = cur.slice(), to = cur.slice();
+let animT = 1, animStart = 0;
+const DUR = 1100;
+
+function setOrder(k) {
+  from = cur.slice(); to = posOf[k];
+  animStart = performance.now(); animT = 0;
+  d3.timer(function (t) {
+    animT = Math.min(1, (performance.now() - animStart) / DUR);
+    const e = d3.easeCubicInOut(animT);
+    for (let i = 0; i < N; i++) cur[i] = from[i] + (to[i] - from[i]) * e;
+    draw();
+    if (animT >= 1) return true;   // 停表
+  });
+}
+
+/* ---------- 渲染 ---------- */
+function resize() {
+  dpr = devicePixelRatio || 1;
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+  S = Math.min(innerWidth, innerHeight) - 220;
+  cell = S / N;
+  ox = (innerWidth - S) / 2; oy = (innerHeight - S) / 2 + 26;
+  draw();
+}
+
+let hover = null;   // {r, c} 以"位置"為單位
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#04060d'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+
+  // 領域色帶(左 + 上)
+  for (let i = 0; i < N; i++) {
+    const p = cur[i], col = DOMAINS[nodes[i].domain].color;
+    ctx.fillStyle = col; ctx.globalAlpha = 0.9;
+    ctx.fillRect(ox - 10, oy + p * cell, 4, cell + 0.5);
+    ctx.fillRect(ox + p * cell, oy - 10, cell + 0.5, 4);
+  }
+  ctx.globalAlpha = 1;
+
+  // 細網格底
+  ctx.strokeStyle = 'rgba(120,160,220,0.05)'; ctx.lineWidth = 1;
+  ctx.strokeRect(ox, oy, S, S);
+
+  // 懸停十字
+  if (hover) {
+    ctx.fillStyle = 'rgba(34,211,238,0.06)';
+    ctx.fillRect(ox, oy + hover.r * cell, S, cell);
+    ctx.fillRect(ox + hover.c * cell, oy, cell, S);
+  }
+
+  // 亮格
+  const pad = Math.max(0.4, cell * 0.14);
+  cells.forEach(cl => {
+    const x = ox + cur[cl.c] * cell, y = oy + cur[cl.r] * cell;
+    const col = DOMAINS[nodes[cl.r].domain].color;
+    ctx.fillStyle = col;
+    ctx.globalAlpha = cl.diag ? 0.22 : (cl.w >= 2 ? 1 : 0.62);
+    if (!cl.diag && cl.w >= 2) { ctx.shadowColor = col; ctx.shadowBlur = 5; }
+    ctx.fillRect(x + pad / 2, y + pad / 2, cell - pad, cell - pad);
+    ctx.shadowBlur = 0;
+  });
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- 懸停:反查該行/列的節點 ---------- */
+const tip = document.getElementById('tip');
+canvas.addEventListener('mousemove', e => {
+  const c = Math.floor((e.clientX - ox) / cell), r = Math.floor((e.clientY - oy) / cell);
+  if (r < 0 || c < 0 || r >= N || c >= N) { hover = null; tip.classList.remove('show'); draw(); return; }
+  hover = { r, c };
+  // cur 是 節點→位置;反向找最近的節點
+  let ni = 0, nj = 0;
+  for (let i = 0; i < N; i++) { if (Math.round(cur[i]) === r) ni = i; if (Math.round(cur[i]) === c) nj = i; }
+  const A = nodes[ni], B = nodes[nj];
+  const linked = cells.some(cl => !cl.diag && cl.r === ni && cl.c === nj);
+  tip.classList.add('show');
+  tip.style.left = (e.clientX + 16) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+  tip.style.setProperty('--tip-c', linked ? DOMAINS[A.domain].color : '#3a4a62');
+  tip.querySelector('.t-name').textContent = `${A.name} × ${B.name}`;
+  tip.querySelector('.t-meta').textContent = ni === nj ? '對角線(自身)' : (linked ? '● 存在關聯' : '○ 無直接關聯');
+  draw();
+});
+canvas.addEventListener('mouseleave', () => { hover = null; tip.classList.remove('show'); draw(); });
+
+/* ---------- 控件與圖例 ---------- */
+document.querySelectorAll('[data-ord]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-ord]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    setOrder(btn.dataset.ord);
+  };
+});
+const legend = document.getElementById('legend');
+DOMAINS.forEach(d => {
+  const el = document.createElement('span');
+  el.className = 'chip'; el.style.setProperty('--c', d.color);
+  el.innerHTML = `<i></i>${d.name}`;
+  legend.appendChild(el);
+});
+
+resize();
+addEventListener('resize', resize);
+
+// 入場:從名稱序滑入領域序,展示"結構顯形"的瞬間
+cur = posOf.name.slice();
+setTimeout(() => setOrder('domain'), 600);
+</script>
+</body>
+</html>

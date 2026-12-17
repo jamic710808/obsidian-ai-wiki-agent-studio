@@ -1,0 +1,8 @@
+{
+  "kind": "interactive-html",
+  "category": "前端可視化",
+  "entry": "assets/index.html",
+  "title": "星圖館 · 十種知識圖譜可視化範式",
+  "requiresNetwork": true,
+  "note": "畫廊首頁本地即可渲染（真實截圖預覽）；點進各展廳需聯網加載渲染庫（esm.sh / jsdelivr CDN）。建議桌面端 Chrome / Edge 打開。"
+}

@@ -1,0 +1,16 @@
+{
+  "caseId": "Q-021",
+  "status": "reference_summary_requires_correction; frozen suite unchanged",
+  "unprovenReferenceClaims": [
+    "first throttle payment-channel retry traffic",
+    "then scale consumption",
+    "keyed catch-up as the documented incident sequence"
+  ],
+  "searchScope": "all72 immutable raw Markdown versions plus the case reference sources",
+  "findings": [
+    "No occurrence of 擴容 or 補處理 in raw corpus.",
+    "限流 exists in API-gateway capability definition, not in the prescribed incident recovery sequence.",
+    "Dead-letter queue and idempotent retry definitions do exist; a revised oracle must distinguish supported system capabilities from an invented incident sequence."
+  ],
+  "doNotCountAsModelFailureSolelyForRefusingUnsupportedOracle": true
+}

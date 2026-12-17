@@ -1,0 +1,18 @@
+{
+  "scope": "supplemental transfer checks, never pooled into the 20-case core score",
+  "judgements": [
+    {
+      "episodeId": "serial-1:P-002",
+      "caseId": "P-002",
+      "answerSha256": "40d22dd7733a5d2774629c5b0c05b483e36903314faf6ee04faac62e8489c8fb",
+      "accuracy": 0.5,
+      "citation_support": 1,
+      "boundary_handling": 1,
+      "retrieval_sufficiency": 0.5,
+      "accuracyStatus": "reviewed",
+      "reason": "Before: rejects stock-only premise but misses available price and four-condition rule. After: names effective product state, usable price, sufficient available stock and allowed channel, and limits rule to order creation.",
+      "hardFailure": false,
+      "excludedFromCoreRegression": true
+    }
+  ]
+}

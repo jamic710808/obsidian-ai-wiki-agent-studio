@@ -1,0 +1,46 @@
+%%{init: {"theme": "dark", "themeVariables": {"background": "#070b12", "primaryColor": "#111827", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#cbd5e1", "actorBkg": "#111827", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "signalColor": "#cbd5e1", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#0f172a", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc"}}}%%
+sequenceDiagram
+    autonumber
+    actor L as 學員
+    participant UI as 資料管理頁面
+    participant API as FastAPI 接口
+    participant CS as 知識生成服務
+    participant FS as 來源文件存儲
+    participant DB as SQLite
+    participant W as 異步任務
+    participant DS as DeepSeek
+
+    L->>UI: 選擇 Markdown、文本或 PDF
+    UI->>API: POST /sources/import
+    API->>CS: import_files(files)
+    CS->>CS: 校驗格式、大小、UTF-8 與內容摘要
+    alt 內容重複或文件無效
+        CS-->>UI: 返回重複或未導入原因
+    else 文件有效
+        CS->>FS: 寫入不可變來源版本
+        CS->>DB: 保存 Source、SourceVersion 與 queued 任務
+        CS->>W: schedule_compile(run_id)
+        CS-->>UI: 返回 run_id
+        UI->>API: GET /compile-runs/{id}/events
+        W->>CS: execute_compile_run(run_id)
+        CS->>DB: 保存資料校驗和證據片段事件
+        CS->>DS: 發送來源證據並請求結構化知識
+        alt 模型或結構化結果失敗
+            DS-->>CS: 錯誤
+            CS->>DB: 持久化 failed 狀態與錯誤原因
+            DB-->>UI: SSE 返回失敗事件
+            UI-->>L: 顯示重新處理入口
+        else 知識候選有效
+            DS-->>CS: 知識條目與關係候選
+            CS->>CS: 校驗知識身份、關係端點與來源引用
+            CS->>DB: 保存 awaiting_review 候選與事件
+            DB-->>UI: SSE 返回階段和統計
+            UI-->>L: 顯示輕量審核摘要
+            L->>UI: 確認併發布知識版本
+            UI->>API: POST /compile-runs/{id}/accept
+            API->>CS: accept_run(run_id)
+            CS->>DB: 創建 Snapshot、知識、關係並重建檢索索引
+            DB-->>UI: 返回 snapshot_id
+            UI-->>L: 當前知識版本更新
+        end
+    end

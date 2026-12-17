@@ -1,0 +1,8 @@
+{
+  "modelId": "deepseek-flash",
+  "available": true,
+  "status": "available",
+  "lastLatencyMs": 118,
+  "error": null,
+  "message": "DeepSeek 連接可用"
+}

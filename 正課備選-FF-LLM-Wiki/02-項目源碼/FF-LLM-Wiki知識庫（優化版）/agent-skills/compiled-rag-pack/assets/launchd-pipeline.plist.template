@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  編譯式 RAG 自動化管線 · macOS LaunchAgent 模板
+  放到 ~/Library/LaunchAgents/com.<你的標籤>.gbrain-pipeline.plist
+  為什麼用 launchd 不用 crontab：macOS crontab 是 setuid root，非 TTY 環境被系統 SIGTERM 殺掉（EXIT:143）。
+  LaunchAgent 是用戶級、無需 root、加載不需 TTY，適配無人值守。
+
+  裝載與驗證：
+    launchctl load ~/Library/LaunchAgents/com.<你的標籤>.gbrain-pipeline.plist   # 返回 EXIT:0
+    launchctl list com.<你的標籤>.gbrain-pipeline                                 # 可見即裝好
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.你的標籤.gbrain-pipeline</string>
+  <key>Program</key>
+  <string>/bin/bash</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/你的用戶名/cron-pipeline.sh</string>
+  </array>
+  <!-- StartInterval：每隔多少秒觸發一次。演示用 120，生產改 900（15 分鐘）以上避免頻繁空轉 -->
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/你的用戶名/.gbrain-pipeline-logs/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/你的用戶名/.gbrain-pipeline-logs/stderr.log</string>
+</dict>
+</plist>

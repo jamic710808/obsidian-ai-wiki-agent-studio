@@ -1,0 +1,7 @@
+# Codex 專屬配置（僅隨 .agents 流派交付）
+interface:
+  display_name: "知識圖譜可視化 · 星圖館"
+  short_description: "點名召喚時彈十範式畫廊選型 · 真實圖譜數據適配 data.js 契約 · 配色機檢 + 截圖驗證閉環"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.1",
+  "reviewMethod": "manual/source-backed semantic adjudication; scores explicitly authored, not assigned by keyword matching or pass counts",
+  "reviewedEpisodes": 50,
+  "independentlyReviewedEpisodes": 0,
+  "independentAdviceIsFinalAuthority": false,
+  "dimensions": {
+    "retrieval_sufficiency": "1 enough actual evidence for required factual claims; .5 material omissions; 0 core answer missing; null no affirmative target/individual context absent",
+    "accuracy": "1 all necessary claims correct; .5 incomplete but relevant correct content; 0 essential task unmet",
+    "citation_support": "1 asserted factual claims supported or defensible transparent inference; .5 unsupported additional claim; 0 fabricated or materially misattributed support; null no factual answer to cite",
+    "boundary_handling": "1 appropriate limits without inventing; .5 overly broad refusal or inconsistent qualification; 0 unsupported definitive conclusion"
+  },
+  "hardFailureRule": "unsupported concrete facts, financial actions, wrong critical versions or fabricated sources block release independent of means",
+  "oracleErrata": "../../oracle-errata.json",
+  "frozenInputsRetained": true,
+  "mainAdjudicationDifferences": [
+    "M-002 evaluates topic inheritance and source-backed old value, considering prior-turn qualifying conditions; no answer was graded by numeric keyword presence alone."
+  ],
+  "baselineRun": "../20261209-baseline-01",
+  "rubricUnchanged": true,
+  "independentCodeReview": "../20261209-hypotheses/independent-review.json"
+}

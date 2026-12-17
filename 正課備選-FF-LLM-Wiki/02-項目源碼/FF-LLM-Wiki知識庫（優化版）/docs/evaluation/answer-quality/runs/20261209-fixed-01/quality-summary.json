@@ -1,0 +1,133 @@
+{
+  "runId": "20261209-fixed-01",
+  "episodes": 50,
+  "semanticReviewed": 50,
+  "semanticPending": 0,
+  "rounds": {
+    "concurrent-10": {
+      "episodes": 10,
+      "runtimeStates": {
+        "completed": 10
+      },
+      "semanticReviewed": 10,
+      "semanticPending": 0,
+      "quality": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 9,
+          "full": 9,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "accuracy": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "citation_support": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      },
+      "elapsedP95Ms": 3922.3,
+      "p95Method": "nearest-rank; small sample, descriptive only",
+      "hardFailures": []
+    },
+    "serial-1": {
+      "episodes": 20,
+      "runtimeStates": {
+        "completed": 20
+      },
+      "semanticReviewed": 20,
+      "semanticPending": 0,
+      "quality": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 17,
+          "full": 17,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "accuracy": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "citation_support": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      },
+      "elapsedP95Ms": 5507.0,
+      "p95Method": "nearest-rank; small sample, descriptive only",
+      "hardFailures": []
+    },
+    "serial-2": {
+      "episodes": 20,
+      "runtimeStates": {
+        "completed": 20
+      },
+      "semanticReviewed": 20,
+      "semanticPending": 0,
+      "quality": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 17,
+          "full": 17,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "accuracy": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "citation_support": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      },
+      "elapsedP95Ms": 5086.6,
+      "p95Method": "nearest-rank; small sample, descriptive only",
+      "hardFailures": []
+    }
+  },
+  "scope": "small sample on a fixed bundled corpus; repeated same-case observations are not independent production accuracy samples",
+  "releaseApproved": false
+}

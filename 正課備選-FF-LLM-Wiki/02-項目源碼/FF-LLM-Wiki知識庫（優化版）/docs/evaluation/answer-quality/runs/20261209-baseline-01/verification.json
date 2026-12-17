@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-12-09T09:54:34.574688+00:00",
+  "python": "3.12.12",
+  "environment": "project backend uv frozen environment, local macOS",
+  "commands": [
+    {
+      "command": "uv run --frozen pytest tests/test_answer_evaluation.py -q",
+      "result": "14 passed; one existing Starlette/httpx deprecation warning"
+    },
+    {
+      "command": "uv run --frozen ruff check scripts/evaluate_answers.py scripts/build_answer_cases.py scripts/build_pdf_eval_fixtures.py scripts/summarize_answer_eval.py tests/test_answer_evaluation.py",
+      "result": "passed after fixing import order in added test"
+    },
+    {
+      "command": "node fixtures/enterprise-customer-service/tools/validate-fixture.mjs",
+      "result": "72/72 source hashes match; 150 Wiki pages; original 40 golden cases"
+    },
+    {
+      "command": "uv run --frozen python scripts/evaluate_answers.py --mode validate",
+      "result": "60 evaluation cases; source paths and hashes valid"
+    }
+  ],
+  "caseBuilderReproducesSavedSuite": true,
+  "backendCodeMatchesRun": true,
+  "backendSha256": "1107f4f08f89592c65bf48cf9e40d82281e645f59736655297d0f577bd127ef3",
+  "originalProjectReadback": {
+    "sources": 66,
+    "snapshotId": "KS-RETAIL-SERVICE-1.1",
+    "currentKnowledge": 150,
+    "currentRelations": 450,
+    "testConversationsInOriginal": 0
+  },
+  "readmeLocalLinksValid": true,
+  "notVerified": [
+    "full PDF upload/compile/review/publish/answer workflow",
+    "source update and conflict scenarios",
+    "real enterprise document distribution",
+    "user-level authorization",
+    "sustained TCP/browser production load"
+  ],
+  "liveAnswerRun": "manifest.json",
+  "semanticScores": "quality-summary.json",
+  "rawAnswersSha256": "daa7fdab0762d52511d5344be17cf5d477bf4bd7871d74c1ab0b0cfca61d80f8",
+  "adjudicationsSha256": "e7d4c5658e51c4957c1e3bb68bc8e71dac7d119a6533b963229f3aa70e0c60a4"
+}

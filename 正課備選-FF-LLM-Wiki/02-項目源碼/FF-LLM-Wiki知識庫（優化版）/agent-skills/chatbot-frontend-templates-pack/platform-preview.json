@@ -1,0 +1,8 @@
+{
+  "kind": "interactive-html",
+  "category": "前端可視化",
+  "entry": "assets/index.html",
+  "title": "對話產品模板 · 八種 Chatbot 產品佈局基線",
+  "requiresNetwork": true,
+  "note": "頁面本地即可渲染；聯網加載 Google Fonts 字體更佳；八個模板頁由畫廊直接跳轉。建議桌面端 Chrome / Edge 打開。"
+}

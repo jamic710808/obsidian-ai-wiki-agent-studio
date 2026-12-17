@@ -1,0 +1,16 @@
+[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=17600S:all=1[a1];
+[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=884800S:all=1[a2];
+[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=1729600S:all=1[a3];
+[4:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=2675200S:all=1[a4];
+[5:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=3507200S:all=1[a5];
+[6:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=4603200S:all=1[a6];
+[7:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=5544000S:all=1[a7];
+[8:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=6603200S:all=1[a8];
+[9:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0,adelay=7659200S:all=1[a9];
+[10:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.18,adelay=0S:all=1[a10];
+[11:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.28,adelay=191472S:all=1[a11];
+[12:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.28,adelay=2877120S:all=1[a12];
+[13:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.3,adelay=4062720S:all=1[a13];
+[14:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.26,adelay=7283664S:all=1[a14];
+[15:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.3,adelay=8282256S:all=1[a15];
+[0:a][a1][a2][a3][a4][a5][a6][a7][a8][a9][a10][a11][a12][a13][a14][a15]amix=inputs=16:duration=first:normalize=0,atrim=duration=183.28333333333333,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,asetpts=PTS-STARTPTS,apad=whole_len=8785600,atrim=end_sample=8785600[out]

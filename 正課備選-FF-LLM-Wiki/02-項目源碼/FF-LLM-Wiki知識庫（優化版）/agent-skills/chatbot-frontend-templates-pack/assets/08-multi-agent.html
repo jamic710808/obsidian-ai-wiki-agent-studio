@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 多智能體 · Chat Templates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 消息署名:每個智能體一個顏色 */
+.msg .ava.ag { color: #fff; }
+.role-pill { font-size: 9.5px; font-weight: 500; border-radius: 99px; padding: 1px 8px; color: var(--dim); background: var(--surface-2); }
+/* 交接分隔線 */
+.handoff {
+  display: flex; align-items: center; gap: 10px; margin: -6px 0;
+  font-family: var(--mono); font-size: 10px; color: var(--faint); letter-spacing: .05em;
+}
+.handoff::before, .handoff::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.handoff b { color: var(--accent); font-weight: 500; }
+/* 團隊面板 */
+.agent-card { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); padding: 11px 12px; transition: border-color .2s, box-shadow .2s; }
+.agent-card.working { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ag-top { display: flex; align-items: center; gap: 9px; }
+.ag-ava { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; }
+.ag-name { font-size: 12.5px; font-weight: 600; }
+.ag-role { font-family: var(--mono); font-size: 9.5px; color: var(--faint); display: block; margin-top: 1px; }
+.ag-status { margin-left: auto; }
+.ag-now { font-size: 11px; color: var(--dim); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); line-height: 1.6; }
+.ag-now::before { content: '▸ '; color: var(--accent); }
+/* 泳道圖(面板底部的小型時序圖) */
+.lanes { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); padding: 12px; }
+.lanes .lane-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+.lanes .lane-ava { width: 16px; height: 16px; border-radius: 5px; font-size: 8px; font-weight: 700; color: #fff; display: grid; place-items: center; flex: none; }
+.lanes .lane-track { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); position: relative; overflow: hidden; }
+.lanes .lane-track b { position: absolute; top: 0; bottom: 0; border-radius: 3px; opacity: .85; width: 0; transition: width .6s ease, left .3s; }
+.lanes .lg { font-family: var(--mono); font-size: 9px; color: var(--faint); letter-spacing: .08em; margin-bottom: 2px; }
+</style>
+</head>
+<body data-ai-name="協調者">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sb-head"><span class="logo">💬</span><a href="index.html">Chat Templates</a><span class="tpl">TPL-08</span></div>
+    <button class="new-chat"><b>＋</b> 新任務</button>
+    <nav class="convs">
+      <div class="group">進行中</div>
+      <button class="item on">AI 客服技術方案調研</button>
+      <div class="group">已完成</div>
+      <button class="item">發佈會資料包(4 agents)</button>
+      <button class="item">競品月報(3 agents)</button>
+      <button class="item">代碼庫安全審計(5 agents)</button>
+    </nav>
+    <div class="sb-foot"><span class="ava">木</span>木魚<span class="plan">PRO</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><a href="index.html">模板庫</a> / <b>08 多智能體</b></div>
+      <span class="model-pill"><i></i>團隊模式 · 4 agents ▾</span>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn" id="theme-toggle" data-silent="1"></button>
+      <button class="tb-btn">⏹ 停止全部</button>
+    </header>
+
+    <div class="thread-wrap" id="thread-wrap">
+      <div class="thread" id="thread">
+
+        <div class="msg user">
+          <div class="ava">你</div>
+          <div class="body"><div class="who">你 <span class="t">14:02</span></div>
+            <div class="prose">幫我調研一下,2026 年做 AI 客服該選什麼技術方案?人多力量大,給我又快又全的結果。</div>
+          </div>
+        </div>
+
+        <div class="msg ai">
+          <div class="ava ag" style="background:#0d9488">協</div>
+          <div class="body">
+            <div class="who">協調者 <span class="role-pill">Coordinator</span> <span class="t">14:02</span></div>
+            <div class="prose"><p>任務已拆解,派工如下:<strong>調研員</strong>負責檢索與來源篩選,<strong>分析師</strong>負責數據交叉驗證,並行開工;<strong>寫作者</strong>等他們交付後彙總成一頁紙。右側面板可以看每個人的實時狀態。</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="inner">
+        <div class="c-box">
+          <textarea rows="1" placeholder="對協調者說話,它會轉達給對應的智能體…(演示環境)"></textarea>
+          <button class="send" data-silent="1">↑</button>
+        </div>
+        <div class="c-hint">消息流裡每條發言都有<b>署名與角色</b> · 交接處有分隔線 · 右側看團隊實時狀態</div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side-panel">
+    <div class="sp-head">團隊 <span class="cnt">4 agents</span><button class="sp-act" id="replay-btn">重放</button></div>
+    <div class="sp-body">
+      <div class="agent-card" id="ag-c">
+        <div class="ag-top"><span class="ag-ava" style="background:#0d9488">協</span><div><span class="ag-name">協調者</span><span class="ag-role">Coordinator · 拆解與驗收</span></div><span class="ag-status pill ok" id="st-c">值守</span></div>
+        <div class="ag-now" id="now-c">監控任務進度,等待成員交付</div>
+      </div>
+      <div class="agent-card" id="ag-r">
+        <div class="ag-top"><span class="ag-ava" style="background:#5b8def">研</span><div><span class="ag-name">調研員</span><span class="ag-role">Researcher · 檢索與篩源</span></div><span class="ag-status pill dim" id="st-r">待命</span></div>
+        <div class="ag-now" id="now-r">—</div>
+      </div>
+      <div class="agent-card" id="ag-a">
+        <div class="ag-top"><span class="ag-ava" style="background:#d97706">析</span><div><span class="ag-name">分析師</span><span class="ag-role">Analyst · 數據交叉驗證</span></div><span class="ag-status pill dim" id="st-a">待命</span></div>
+        <div class="ag-now" id="now-a">—</div>
+      </div>
+      <div class="agent-card" id="ag-w">
+        <div class="ag-top"><span class="ag-ava" style="background:#e0608a">寫</span><div><span class="ag-name">寫作者</span><span class="ag-role">Writer · 彙總成稿</span></div><span class="ag-status pill dim" id="st-w">待命</span></div>
+        <div class="ag-now" id="now-w">—</div>
+      </div>
+
+      <div class="lanes">
+        <div class="lg">TIMELINE · 並行泳道</div>
+        <div class="lane-row"><span class="lane-ava" style="background:#0d9488">協</span><div class="lane-track"><b id="ln-c" style="background:#0d9488"></b></div></div>
+        <div class="lane-row"><span class="lane-ava" style="background:#5b8def">研</span><div class="lane-track"><b id="ln-r" style="background:#5b8def"></b></div></div>
+        <div class="lane-row"><span class="lane-ava" style="background:#d97706">析</span><div class="lane-track"><b id="ln-a" style="background:#d97706"></b></div></div>
+        <div class="lane-row"><span class="lane-ava" style="background:#e0608a">寫</span><div class="lane-track"><b id="ln-w" style="background:#e0608a"></b></div></div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<script src="shared.js"></script>
+<script>
+CT.init();
+
+/* ---------------- 智能體消息工廠 ---------------- */
+function agentMsg(initial, color, name, role) {
+  const el = document.createElement('div');
+  el.className = 'msg ai';
+  el.innerHTML = '<div class="ava ag" style="background:' + color + '">' + initial + '</div>' +
+    '<div class="body"><div class="who">' + name + ' <span class="role-pill">' + role + '</span> <span class="t">' +
+    new Date().toTimeString().slice(0, 5) + '</span></div><div class="prose"></div></div>';
+  return el;
+}
+function handoff(text) {
+  const el = document.createElement('div');
+  el.className = 'handoff';
+  el.innerHTML = text;
+  return el;
+}
+const thread = document.getElementById('thread');
+const wrap = document.getElementById('thread-wrap');
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function setAgent(k, status, cls, now, lane) {
+  document.getElementById('st-' + k).textContent = status;
+  document.getElementById('st-' + k).className = 'ag-status pill ' + cls;
+  if (now) document.getElementById('now-' + k).textContent = now;
+  document.getElementById('ag-' + k).classList.toggle('working', cls === 'warn');
+  if (lane != null) document.getElementById('ln-' + k).style.width = lane + '%';
+}
+
+/* ---------------- 編排劇本 ---------------- */
+async function play() {
+  setAgent('c', '值守', 'ok', '已派工:調研員 + 分析師並行', 18);
+
+  /* 並行階段:調研員 & 分析師同時工作 */
+  await sleep(700);
+  thread.appendChild(handoff('協調者 → <b>調研員 · 分析師</b> · 並行開工'));
+  setAgent('r', '工作中', 'warn', '檢索"客服 AI 滲透率 / 混合檢索 benchmark"…', 8);
+  setAgent('a', '工作中', 'warn', '等待首批來源,先建驗證清單…', 6);
+  wrap.scrollTop = 1e6;
+
+  await sleep(1600);
+  const mr = agentMsg('研', '#5b8def', '調研員', 'Researcher');
+  thread.appendChild(mr);
+  await CT.stream(mr.querySelector('.prose'),
+    '<p>檢索完成:3 輪共 46 條,篩出 <strong>9 篇高相關來源</strong>(2 份行業報告、3 篇一線復盤、1 份監管文件)。關鍵數字:滲透率 61%、滿意度 43%、混合檢索命中率 +18pp。來源包已移交分析師。</p>', { cps: 150 });
+  setAgent('r', '已交付', 'ok', '9 篇來源已移交 → 分析師', 62);
+  setAgent('a', '工作中', 'warn', '交叉驗證 14 組數據點…', 30);
+
+  thread.appendChild(handoff('調研員 → <b>分析師</b> · 移交 9 篇來源'));
+  await sleep(1200);
+  const ma = agentMsg('析', '#d97706', '分析師', 'Analyst');
+  thread.appendChild(ma);
+  await CT.stream(ma.querySelector('.prose'),
+    '<p>驗證完成:14 組數據點中 11 組可靠;<strong>3 組存在口徑衝突</strong>(如自動化率 37% vs 52%,分別為"全自動閉環"與"含人工輔助"),已標註區間和口徑。結論置信度:高。數據包移交寫作者。</p>', { cps: 150 });
+  setAgent('a', '已交付', 'ok', '驗證報告已移交 → 寫作者', 78);
+  setAgent('w', '工作中', 'warn', '按"結論先行"結構彙總成稿…', 55);
+
+  thread.appendChild(handoff('分析師 → <b>寫作者</b> · 移交驗證後數據包'));
+  await sleep(1300);
+  const mw = agentMsg('寫', '#e0608a', '寫作者', 'Writer');
+  thread.appendChild(mw);
+  await CT.stream(mw.querySelector('.prose'),
+    '<p><strong>一頁紙結論(終稿):</strong>2026 年 AI 客服按"答問題 / 辦事情"分路。① 問答型先行:混合檢索 + 溯源 + 低置信轉人工,2~4 周、¥15~20 萬;② 辦事型看團隊:自動化率 37~52%(口徑見注),資金操作必須人工審批,2~3 月、¥45~60 萬;③ 溯源是合規准入項。建議先 ① 攢三個月問題分佈再決策 ②。</p>', { cps: 140 });
+  setAgent('w', '已交付', 'ok', '終稿完成', 96);
+
+  await sleep(500);
+  thread.appendChild(handoff('寫作者 → <b>協調者</b> · 終稿驗收'));
+  const mc = agentMsg('協', '#0d9488', '協調者', 'Coordinator');
+  thread.appendChild(mc);
+  await CT.stream(mc.querySelector('.prose'),
+    '<p>驗收通過 ✓ 總耗時 38 秒(演示加速),4 名成員、2 次並行、3 次交接,全程可回放。需要我讓調研員補查某個數字的出處嗎?</p>', { cps: 130 });
+  setAgent('c', '完成', 'ok', '任務驗收通過,團隊待命', 100);
+}
+play();
+
+document.getElementById('replay-btn').addEventListener('click', () => location.reload());
+CT.demoReply = () => '<p>協調者已收到,會把這條指令路由給對應的智能體。真實實現:每個 agent 是獨立上下文,協調者負責派工、匯聚與衝突仲裁。</p>';
+</script>
+</body>
+</html>

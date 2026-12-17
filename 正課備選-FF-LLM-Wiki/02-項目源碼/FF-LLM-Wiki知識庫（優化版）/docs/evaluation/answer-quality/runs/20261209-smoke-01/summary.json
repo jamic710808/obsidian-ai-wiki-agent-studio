@@ -1,0 +1,8 @@
+{
+  "episodes": 1,
+  "statusCounts": {
+    "completed": 1
+  },
+  "semanticQualityPassRate": null,
+  "note": "不得把完成率或機械檢查通過率當成回答質量正確率"
+}

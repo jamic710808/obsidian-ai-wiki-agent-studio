@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "有沒有覺得，你的 AI 助手很像那種超熱情、但每天早上都會失憶的新同事？昨天才對好細節，今天一開新視窗，他又滿臉真誠地說：沒關係，我幫你現場猜一個。",
+  "responseId": "resp_Ew5hHv2BPqueZ6OXbQerh",
+  "durationSeconds": 17.07,
+  "audioSha256": "3c6a811752b704bbfc4e1e747c65acd905ab8b5fa60f29943b2a911bf732d522"
+}

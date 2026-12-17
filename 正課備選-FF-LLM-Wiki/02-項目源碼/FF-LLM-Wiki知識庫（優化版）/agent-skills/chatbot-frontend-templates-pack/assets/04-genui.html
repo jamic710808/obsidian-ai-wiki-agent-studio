@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 生成式 UI · Chat Templates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ---- 消息內組件通用 ---- */
+.widget {
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface);
+  box-shadow: var(--shadow); margin: 12px 0; overflow: hidden; max-width: 620px;
+}
+.w-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.w-head .w-ico { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; background: var(--accent-soft); }
+.w-head b { font-size: 13.5px; }
+.w-head small { font-family: var(--mono); font-size: 9.5px; color: var(--faint); margin-left: auto; letter-spacing: .06em; }
+.w-tabs { display: flex; gap: 2px; padding: 8px 12px 0; }
+.w-tabs button {
+  font-size: 12px; font-weight: 500; color: var(--dim); background: none; border: none;
+  padding: 6px 12px; border-radius: var(--r-sm) var(--r-sm) 0 0; border-bottom: 2px solid transparent;
+}
+.w-tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+.w-pane { padding: 14px 16px 16px; }
+.w-pane[hidden] { display: none; }
+
+/* 對比表 */
+table.cmp { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cmp th { text-align: left; font-weight: 600; color: var(--dim); font-size: 11px; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.cmp td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cmp tr:last-child td { border-bottom: none; }
+.cmp td:first-child { font-weight: 600; white-space: nowrap; }
+.cmp .num { font-family: var(--mono); font-size: 12px; text-align: right; }
+.cmp .best { color: var(--accent); font-weight: 600; }
+
+/* 柱狀圖 */
+.chart { display: flex; gap: 26px; align-items: flex-end; height: 150px; padding: 8px 10px 0; }
+.chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.chart .bar {
+  width: 100%; max-width: 72px; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 55%, transparent));
+  transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) backwards;
+}
+.chart .col:nth-child(2) .bar { animation-delay: .1s; }
+.chart .col:nth-child(3) .bar { animation-delay: .2s; }
+@keyframes grow { from { transform: scaleY(0); } }
+.chart .val { font-family: var(--mono); font-size: 11.5px; }
+.chart .lbl { font-size: 11px; color: var(--dim); }
+
+/* 方案選擇表單 */
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+.opt {
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 11px 12px; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s; background: var(--surface);
+}
+.opt:hover { border-color: var(--border-hi); }
+.opt.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.opt b { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-bottom: 5px; }
+.opt b i { font-style: normal; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--border-hi); flex: none; transition: all .15s; }
+.opt.on b i { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2.5px var(--surface); }
+.opt p { font-size: 11px; line-height: 1.6; color: var(--dim); }
+.w-foot { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface-2); }
+.w-note { font-size: 11.5px; color: var(--dim); flex: 1; }
+.w-note b { color: var(--accent); }
+.w-cta {
+  border: none; border-radius: var(--r-md); background: var(--accent); color: var(--accent-ink);
+  font-size: 12.5px; font-weight: 600; padding: 8px 16px; transition: opacity .15s, transform .1s;
+}
+.w-cta:hover { opacity: .88; }
+.w-cta:active { transform: scale(.97); }
+</style>
+</head>
+<body data-ai-name="Copilot">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sb-head"><span class="logo">💬</span><a href="index.html">Chat Templates</a><span class="tpl">TPL-04</span></div>
+    <button class="new-chat"><b>＋</b> 新建對話</button>
+    <nav class="convs">
+      <div class="group">今天</div>
+      <button class="item on">AI 客服技術方案調研</button>
+      <button class="item">下季度預算怎麼分</button>
+      <div class="group">昨天</div>
+      <button class="item">查一下東京下週天氣</button>
+      <button class="item">對比三款空氣淨化器</button>
+      <div class="group">前 7 天</div>
+      <button class="item">幫我訂會議室</button>
+      <button class="item">團隊 OKR 打分</button>
+    </nav>
+    <div class="sb-foot"><span class="ava">木</span>木魚<span class="plan">PRO</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><a href="index.html">模板庫</a> / <b>04 生成式 UI</b></div>
+      <span class="model-pill"><i></i>Nova-4.5 · 組件模式 ▾</span>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn" id="theme-toggle" data-silent="1"></button>
+      <button class="tb-btn">分享</button>
+    </header>
+
+    <div class="thread-wrap">
+      <div class="thread" id="thread">
+
+        <div class="msg user">
+          <div class="ava">你</div>
+          <div class="body">
+            <div class="who">你 <span class="t">14:02</span></div>
+            <div class="prose">幫我調研一下,2026 年做 AI 客服該選什麼技術方案?給我能對比、能直接拍板的東西,別全是字。</div>
+          </div>
+        </div>
+
+        <div class="msg ai">
+          <div class="ava">AI</div>
+          <div class="body">
+            <div class="who">Copilot <span class="t">14:02</span></div>
+            <div class="prose"><p>好,把調研結果做成了可交互的對比組件 —— 表格看細節,圖表看成本,選中方案後一鍵生成立項摘要:</p></div>
+
+            <!-- 組件 1:對比表 + 成本圖 -->
+            <div class="widget">
+              <div class="w-head"><span class="w-ico">📊</span><b>三條技術路線對比</b><small>GENERATED · 數據截至 2026-07</small></div>
+              <div class="w-tabs">
+                <button class="on" data-tab="t1">能力對比</button>
+                <button data-tab="t2">首年成本</button>
+              </div>
+              <div class="w-pane" id="t1">
+                <table class="cmp">
+                  <tr><th>維度</th><th>A · RAG 問答</th><th>B · Agent 辦事</th><th>C · 採購 SaaS</th></tr>
+                  <tr><td>上線週期</td><td class="best">2~4 周</td><td>2~3 個月</td><td>1~2 周</td></tr>
+                  <tr><td>能"辦事"</td><td>✗ 僅答問題</td><td class="best">✓ 退款/改單</td><td>部分,看廠商</td></tr>
+                  <tr><td>知識可控</td><td class="best">✓ 全自控</td><td class="best">✓ 全自控</td><td>✗ 黑盒</td></tr>
+                  <tr><td>團隊要求</td><td>1~2 名後端</td><td>3+ 名 · 含平臺</td><td class="best">無需研發</td></tr>
+                  <tr><td>合規溯源</td><td class="best">✓ 可精確到段落</td><td>✓ 全鏈路日誌</td><td>△ 依賴廠商</td></tr>
+                </table>
+              </div>
+              <div class="w-pane" id="t2" hidden>
+                <div class="chart">
+                  <div class="col"><span class="val">¥18萬</span><div class="bar" style="height:34%"></div><span class="lbl">A · RAG</span></div>
+                  <div class="col"><span class="val">¥52萬</span><div class="bar" style="height:96%"></div><span class="lbl">B · Agent</span></div>
+                  <div class="col"><span class="val">¥30萬</span><div class="bar" style="height:56%"></div><span class="lbl">C · SaaS</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 組件 2:方案選擇表單 -->
+            <div class="widget">
+              <div class="w-head"><span class="w-ico">🎯</span><b>選定方案,生成立項摘要</b><small>INTERACTIVE</small></div>
+              <div class="w-pane">
+                <div class="opt-grid" id="opts">
+                  <div class="opt on" data-plan="A">
+                    <b><i></i>路線 A</b>
+                    <p>RAG 問答先行,3 個月後複評是否加建 Agent。</p>
+                  </div>
+                  <div class="opt" data-plan="B">
+                    <b><i></i>路線 B</b>
+                    <p>直接建 Agent 辦事型,一步到位接工單系統。</p>
+                  </div>
+                  <div class="opt" data-plan="C">
+                    <b><i></i>路線 C</b>
+                    <p>採購 SaaS 快速止血,內部只做知識庫整理。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="w-foot">
+                <span class="w-note" id="opt-note">當前選擇 <b>路線 A</b> · 預估首年 ¥18萬 · 2~4 週上線</span>
+                <button class="w-cta" id="confirm-btn">生成立項摘要</button>
+              </div>
+            </div>
+
+            <div class="msg-actions"><button>📋 複製</button><button>🔄 重新生成</button><button>👍</button><button>👎</button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="inner">
+        <div class="c-box">
+          <textarea rows="1" placeholder="繼續追問,或讓它把組件改成別的形態…(演示環境)"></textarea>
+          <button class="send" data-silent="1">↑</button>
+        </div>
+        <div class="c-hint">回答以 <b>可交互組件</b> 呈現 · 組件內的選擇會回傳給模型作為上下文</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="shared.js"></script>
+<script>
+CT.init();
+
+/* tab 切換 */
+document.querySelectorAll('.w-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tabs = btn.closest('.widget');
+    tabs.querySelectorAll('.w-tabs button').forEach(b => b.classList.toggle('on', b === btn));
+    tabs.querySelectorAll('.w-pane').forEach(p => p.hidden = p.id !== btn.dataset.tab);
+  });
+});
+
+/* 方案選擇 */
+const NOTES = {
+  A: '當前選擇 <b>路線 A</b> · 預估首年 ¥18萬 · 2~4 週上線',
+  B: '當前選擇 <b>路線 B</b> · 預估首年 ¥52萬 · 需 3 人以上團隊',
+  C: '當前選擇 <b>路線 C</b> · 預估首年 ¥30萬 · 注意知識黑盒風險',
+};
+let plan = 'A';
+document.getElementById('opts').addEventListener('click', e => {
+  const opt = e.target.closest('.opt');
+  if (!opt) return;
+  plan = opt.dataset.plan;
+  document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o === opt));
+  document.getElementById('opt-note').innerHTML = NOTES[plan];
+});
+
+/* 提交 → 追加一條 AI 消息(組件選擇回傳給模型的閉環演示) */
+document.getElementById('confirm-btn').addEventListener('click', () => {
+  CT.toast('選擇已回傳模型:路線 ' + plan);
+  const thread = document.getElementById('thread');
+  const ai = CT.aiMsg('Copilot');
+  thread.appendChild(ai);
+  const SUMMARY = {
+    A: '<p><strong>立項摘要 · 路線 A(RAG 問答先行)</strong></p><ul><li>範圍:知識庫問答 + 引用溯源 + 低置信轉人工;</li><li>資源:後端 ×2、知識運營 ×1,預算 ¥18萬/首年;</li><li>里程碑:W2 灰度 10% 流量,W4 全量;M3 複評是否立項 Agent 辦事型。</li></ul><p>可以直接把這段發給老闆 —— 需要我順便生成風險清單嗎?</p>',
+    B: '<p><strong>立項摘要 · 路線 B(Agent 辦事型)</strong></p><ul><li>範圍:12 類標準工單接管,資金操作全部人工審批;</li><li>資源:後端 ×2、平臺 ×1、風控 ×1,預算 ¥52萬/首年;</li><li>里程碑:M1 打通工單讀接口,M2 上線 3 類低風險工單,M3 復盤擴量。</li></ul><p>提醒:這條路線的最大風險是工單系統寫接口的聯調週期,建議先確認接口方排期。</p>',
+    C: '<p><strong>立項摘要 · 路線 C(採購 SaaS)</strong></p><ul><li>範圍:廠商選型(3 家 POC)+ 知識庫整理遷移;</li><li>資源:產品 ×1 兼職即可,預算 ¥30萬/首年(含license);</li><li>里程碑:W2 完成 POC 對比,W4 簽約上線。</li></ul><p>提醒:合同裡務必寫明<strong>數據不出域</strong>和<strong>可導出</strong>條款,否則未來切換成本極高。</p>',
+  };
+  CT.stream(ai.querySelector('.prose'), SUMMARY[plan], { cps: 130 });
+});
+
+CT.demoReply = () => '<p>演示環境:真實實現裡,模型會根據你的追問決定是迴文字還是<strong>重新生成組件</strong>(改表格列、換圖表類型、加篩選器)。組件 schema 由模型輸出,前端按 schema 渲染。</p>';
+</script>
+</body>
+</html>

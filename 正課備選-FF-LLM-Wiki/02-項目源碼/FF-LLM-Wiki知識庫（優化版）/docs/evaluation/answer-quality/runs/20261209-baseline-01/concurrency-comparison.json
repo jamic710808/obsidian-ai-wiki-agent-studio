@@ -1,0 +1,191 @@
+{
+  "cohortSize": 10,
+  "independentConversationCount": 10,
+  "persistedBindingsMatched": true,
+  "allOriginalQuestionsMatched": true,
+  "evidenceRangeErrors": 0,
+  "rows": [
+    {
+      "caseId": "Q-001",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-003",
+      "accuracy": {
+        "serial-1": 0,
+        "serial-2": 0,
+        "concurrent-10": 0
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-006",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-011",
+      "accuracy": {
+        "serial-1": 0.5,
+        "serial-2": 0.5,
+        "concurrent-10": 0.5
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 0.5,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 0.5,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-013",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-025",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-031",
+      "accuracy": {
+        "serial-1": 0.5,
+        "serial-2": 0.5,
+        "concurrent-10": 0.5
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-032",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-034",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    },
+    {
+      "caseId": "Q-037",
+      "accuracy": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "citation_support": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      },
+      "boundary_handling": {
+        "serial-1": 1,
+        "serial-2": 1,
+        "concurrent-10": 1
+      }
+    }
+  ],
+  "accuracyChangedFromSerial1": [],
+  "note": "10 independent conversations in one local ASGI batch. Binding and answer evidence audited; no real-user ACL or sustained production-load claim."
+}

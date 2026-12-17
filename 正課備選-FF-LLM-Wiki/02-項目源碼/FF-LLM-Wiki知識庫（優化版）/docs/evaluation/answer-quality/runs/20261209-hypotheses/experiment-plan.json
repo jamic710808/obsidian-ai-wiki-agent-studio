@@ -1,0 +1,31 @@
+{
+  "createdAt": "2026-12-09T10:00:59.232140+00:00",
+  "baselineRun": "../20261209-baseline-01",
+  "baselineSourceSha256": "1107f4f08f89592c65bf48cf9e40d82281e645f59736655297d0f577bd127ef3",
+  "maxLiveQuestions": 90,
+  "singleWriter": "main",
+  "immutableInputs": [
+    "fixtures/enterprise-customer-service",
+    "docs/evaluation/answer-quality/cases.json"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "cause": "知識發佈版本收錄關係與資料修訂/替代信息沒有傳入模型",
+      "test": "僅補版本元信息，比較Q-031/F-001與原始基線，並觀察M追問仍是否失敗",
+      "falsifier": "元信息實際傳入後仍不確定對應版本"
+    },
+    {
+      "id": "H2",
+      "cause": "此前用戶問題既未參與檢索也未進入生成輸入",
+      "test": "在H1後只補當前會話的有界指代主題，比較M-001/M-002；獨立新主題與其他會話不得串入",
+      "falsifier": "主題進入兩條路徑後仍不能正確回答原來值"
+    },
+    {
+      "id": "H3",
+      "cause": "詞切分或截斷使直接證據漏檢",
+      "test": "比較實際知識召回、截斷前候選與給模型證據；僅改最早失敗環節",
+      "falsifier": "關鍵證據已給模型但仍遺漏或說錯，應轉向生成約束假設"
+    }
+  ]
+}

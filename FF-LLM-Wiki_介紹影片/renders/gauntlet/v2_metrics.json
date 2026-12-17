@@ -1,0 +1,88 @@
+{
+  "tag": "v2",
+  "videoPath": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\FF-LLM-Wiki_介紹影片_v2.mp4",
+  "durationSeconds": 43.403,
+  "sizeBytes": 26507231,
+  "integratedLUFS": -15.5,
+  "loudnessRangeLU": 1.8,
+  "truePeakDBFS": -2.2,
+  "freezeCount": 0,
+  "totalFreezeSeconds": 0,
+  "freezeEvents": [],
+  "contactSheets": [
+    "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_contact_sheet_1.jpg",
+    "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_contact_sheet_2.jpg"
+  ],
+  "keyFrames": [
+    {
+      "name": "01_s01_hero",
+      "t": 0.9,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_01_s01_hero.jpg"
+    },
+    {
+      "name": "02_s02_sources",
+      "t": 4.584,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_02_s02_sources.jpg"
+    },
+    {
+      "name": "03_s03_compile",
+      "t": 7.91,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_03_s03_compile.jpg"
+    },
+    {
+      "name": "04_s04_review",
+      "t": 11.432,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_04_s04_review.jpg"
+    },
+    {
+      "name": "05_s05_wiki",
+      "t": 14.888,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_05_s05_wiki.jpg"
+    },
+    {
+      "name": "06_s06_chat",
+      "t": 18.271,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_06_s06_chat.jpg"
+    },
+    {
+      "name": "07_s06_to_s07_wipe",
+      "t": 20.184,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_07_s06_to_s07_wipe.jpg"
+    },
+    {
+      "name": "08_s07_evidence",
+      "t": 21.874,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_08_s07_evidence.jpg"
+    },
+    {
+      "name": "09_s07_to_s08_wipe",
+      "t": 23.783,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_09_s07_to_s08_wipe.jpg"
+    },
+    {
+      "name": "10_s08_graph",
+      "t": 25.473,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_10_s08_graph.jpg"
+    },
+    {
+      "name": "11_s09_arch",
+      "t": 29.628,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_11_s09_arch.jpg"
+    },
+    {
+      "name": "12_s10_settings",
+      "t": 33.213,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_12_s10_settings.jpg"
+    },
+    {
+      "name": "13_s11_bat",
+      "t": 37.347,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_13_s11_bat.jpg"
+    },
+    {
+      "name": "14_s12_cta",
+      "t": 41.51,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\gauntlet\\v2_frame_14_s12_cta.jpg"
+    }
+  ]
+}

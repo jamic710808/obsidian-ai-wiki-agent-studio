@@ -1,0 +1,8 @@
+{
+  "_comment": "GBrain thin-client 配置模板。放在 $GBRAIN_HOME/.gbrain/config.json（GBRAIN_HOME 會自動附加 .gbrain/ 子目錄）。CLI 檢測到 remote_mcp 字段就跳過本地 PGLite 初始化、直接路由到遠程 MCP 服務——用於 serve 已獨佔 PGLite 寫鎖時，管理員仍能用 CLI 驗證隔離。teammate 真實使用路徑走 MCP HTTP API（thin-client CLI 文本輸出不支持 --json，帶 source_id 的 JSON 要走 MCP HTTP）。",
+  "remote_mcp": {
+    "issuer_url": "http://localhost:3131",
+    "mcp_url": "http://localhost:3131/mcp",
+    "oauth_client_id": "gbrain_cl_替換成註冊返回的client_id"
+  }
+}

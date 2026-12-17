@@ -1,0 +1,29 @@
+%%{init: {"theme": "dark", "themeVariables": {"background": "#070b12", "primaryColor": "#111827", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#cbd5e1", "actorBkg": "#111827", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "signalColor": "#cbd5e1", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#0f172a", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc"}}}%%
+sequenceDiagram
+    autonumber
+    actor L as 學員
+    participant UI as 知識圖譜頁面
+    participant API as FastAPI 接口
+    participant KS as 知識讀取服務
+    participant DB as SQLite
+    participant G3D as 3D Force Graph
+
+    L->>UI: 進入知識圖譜
+    UI->>API: GET /graph
+    API->>KS: graph_projection()
+    KS->>DB: 讀取當前 Snapshot 的知識與關係
+    DB-->>KS: 返回節點、關係和領域
+    KS->>KS: 生成穩定 layoutSeed 和圖譜投影
+    KS-->>UI: GraphProjection
+    UI->>G3D: 初始化節點、關係、粒子與鏡頭
+    G3D-->>L: 呈現三維知識關係全景
+    L->>UI: 搜索、領域篩選、旋轉或縮放
+    UI->>G3D: 在瀏覽器內更新可見圖和鏡頭
+    L->>G3D: 選擇節點
+    G3D->>UI: 返回 knowledge_id
+    UI->>API: GET /knowledge/{knowledge_id}
+    API->>KS: knowledge_detail(id)
+    KS->>DB: 讀取定義、來源與直接關聯
+    DB-->>UI: 返回節點詳情
+    UI->>G3D: 聚焦節點並突出相鄰關係
+    UI-->>L: 顯示來源、關係、閱讀和提問入口

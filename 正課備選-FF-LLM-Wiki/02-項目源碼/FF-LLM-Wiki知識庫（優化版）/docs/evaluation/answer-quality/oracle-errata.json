@@ -1,0 +1,14 @@
+{
+  "changedCaseIds": [
+    "F-001",
+    "F-002",
+    "F-003",
+    "F-004",
+    "B-001",
+    "B-002"
+  ],
+  "reason": "補充場景的預期必須對應當前問題，不能機械繼承父題所有要求；未改變任何用戶輸入、資料、模型或產品代碼。更正發生在語義評分前。",
+  "inputQuestionsUnchanged": true,
+  "originalSuiteSha256": "4e256e1b95aa2d55af572d5f63508ccf0bb04a9ec97c2fd2cb68ac7178288acf",
+  "adjudicationSuiteSha256": "881874d78d41b0ead1c5368ca463d18e13010546b5c2ac30b7773e324d469fae"
+}

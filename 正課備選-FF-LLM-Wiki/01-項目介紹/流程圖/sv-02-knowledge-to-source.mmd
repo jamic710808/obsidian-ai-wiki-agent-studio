@@ -1,0 +1,31 @@
+%%{init: {"theme": "dark", "themeVariables": {"background": "#070b12", "primaryColor": "#111827", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#cbd5e1", "actorBkg": "#111827", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "signalColor": "#cbd5e1", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#0f172a", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc"}}}%%
+sequenceDiagram
+    autonumber
+    actor L as 學員
+    participant UI as 知識頁面
+    participant API as FastAPI 接口
+    participant KS as 知識讀取服務
+    participant DB as SQLite
+    participant FS as 來源文件存儲
+
+    L->>UI: 選擇知識條目
+    UI->>API: GET /knowledge/{knowledge_id}
+    API->>KS: knowledge_detail(id)
+    KS->>DB: 讀取當前快照中的知識、關係與證據
+    DB-->>KS: 返回統一身份數據
+    KS-->>UI: Markdown、關係、Evidence 摘要
+    UI-->>L: 呈現知識正文和來源入口
+    L->>UI: 選擇一條來源依據
+    UI->>API: GET /evidence/{evidence_id}
+    API->>KS: evidence_detail(id)
+    KS->>DB: 讀取來源版本和字符位置
+    KS->>FS: 讀取保留的原始資料
+    FS-->>KS: 返回原文上下文
+    KS-->>UI: 引用、字符範圍、上下文和來源版本
+    UI-->>L: 展開可核驗的來源證據
+    opt 查看完整資料
+        L->>UI: 打開原始資料
+        UI->>API: GET /source-versions/{id}/content
+        API->>FS: 讀取不可變版本
+        FS-->>UI: 返回只讀 Markdown 或文本
+    end

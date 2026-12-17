@@ -1,0 +1,40 @@
+%%{init: {"theme": "dark", "themeVariables": {"background": "#070b12", "primaryColor": "#111827", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#cbd5e1", "actorBkg": "#111827", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "signalColor": "#cbd5e1", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#0f172a", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc"}}}%%
+sequenceDiagram
+    autonumber
+    actor L as 學員
+    participant UI as 知識問答頁面
+    participant API as FastAPI 接口
+    participant QA as 問答服務
+    participant DB as SQLite 與檢索索引
+    participant DS as DeepSeek
+
+    L->>UI: 輸入問題
+    UI->>API: POST /conversations 與 /questions
+    API->>QA: submit_question()
+    QA->>DB: 保存用戶消息與 received 回答
+    QA-->>UI: 返回 answer_id
+    UI->>API: GET /answers/{id}/events
+    QA->>DB: 檢索當前知識快照
+    DB-->>QA: 返回知識條目與來源證據
+    alt 沒有足夠證據
+        QA->>DB: 保存 insufficient 回答和 final 事件
+        DB-->>UI: SSE 返回證據不足結果
+        UI-->>L: 明確無法確認並允許重新提問
+    else 有可用證據
+        QA->>DB: 保存 retrieving 與 organizing 事件
+        QA->>DS: 發送問題和受控證據
+        loop 流式生成
+            DS-->>QA: 回答文本片段
+            QA->>DB: 持久化 chunk 事件
+            DB-->>UI: SSE 推送文本片段
+        end
+        QA->>QA: 解析引用序號並綁定 Evidence
+        QA->>DB: 保存回答、引用和 final 事件
+        DB-->>UI: SSE 返回最終結果
+        UI-->>L: 顯示回答、引用角標與來源面板
+    end
+    opt 模型調用失敗
+        QA->>DB: 保存 failed 狀態與錯誤
+        DB-->>UI: SSE 返回失敗結果
+        UI-->>L: 顯示重新生成入口
+    end

@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "第一條鐵律讓人很安心：所有原始檔案都住進唯讀的 raw 資料夾。AI 可以仔細閱讀、提取重點，但絕對不能改寫你的原稿，就算編譯失手，原始證據永遠原封不動。",
+  "responseId": "resp_Ew5hb7kUzK5dlhy9aHtcn",
+  "durationSeconds": 16.421,
+  "audioSha256": "9fe081645bd2946448c29c20c322990d8746c3ef6d95b516f72c9749897dd8b9"
+}

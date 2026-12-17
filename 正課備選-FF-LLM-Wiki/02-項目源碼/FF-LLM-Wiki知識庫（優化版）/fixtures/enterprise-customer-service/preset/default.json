@@ -1,0 +1,8 @@
+{
+  "projectId": "PROJECT-RETAIL-SERVICE-KNOWLEDGE",
+  "snapshotId": "KS-RETAIL-SERVICE-1.1",
+  "knowledgeSnapshot": "knowledge-snapshot-v1.1.json",
+  "graphProjection": "graph-projection-v1.1.json",
+  "sourceCorpus": "../corpus-manifest.json",
+  "note": "正式產品應通過統一快照導入入口加載；不得讓圖譜單獨讀取另一套節點或關係。"
+}

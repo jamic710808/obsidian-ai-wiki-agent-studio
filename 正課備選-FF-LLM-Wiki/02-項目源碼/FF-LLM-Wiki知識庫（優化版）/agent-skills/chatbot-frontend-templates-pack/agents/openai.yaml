@@ -1,0 +1,7 @@
+# Codex 專屬配置（僅隨 .agents 流派交付）
+interface:
+  display_name: "對話產品模板 · 八形態基線畫廊"
+  short_description: "按'信任來自哪'選八形態基線模板 · 搬共享層契約起步 · 接真後端只改 CT.demoReply · 明暗雙主題驗收"
+
+policy:
+  allow_implicit_invocation: true

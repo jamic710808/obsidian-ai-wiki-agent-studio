@@ -1,0 +1,47 @@
+{
+  "artifact": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_介紹影片\\renders\\FF-LLM-Wiki_介紹影片_v1.mp4",
+  "freeze_events": [
+    "[Parsed_freezedetect_0 @ 000001cd70fdff00] lavfi.freezedetect.freeze_start: 8.383333",
+    "[Parsed_freezedetect_0 @ 000001cd70fdff00] lavfi.freezedetect.freeze_duration: 2.183333",
+    "[Parsed_freezedetect_0 @ 000001cd70fdff00] lavfi.freezedetect.freeze_end: 10.566667",
+    "[Parsed_freezedetect_0 @ 000001cd70fdff00] lavfi.freezedetect.freeze_start: 30.933333",
+    "[Parsed_freezedetect_0 @ 000001cd70fdff00] lavfi.freezedetect.freeze_duration: 3.55",
+    "[Parsed_freezedetect_0 @ 000001cd70fdff00] lavfi.freezedetect.freeze_end: 34.483333"
+  ],
+  "loudness_summary": [
+    "[Parsed_ebur128_0 @ 000001d863200000] t: 47.999979  TARGET:-23 LUFS    M: -48.6 S: -17.3     I: -15.5 LUFS       LRA:   1.9 LU  FTPK: -43.3 -46.9 dBFS  TPK:  -2.2  -2.2 dBFS",
+    "[Parsed_ebur128_0 @ 000001d863200000] t: 48.099979  TARGET:-23 LUFS    M: -50.1 S: -17.8     I: -15.5 LUFS       LRA:   1.9 LU  FTPK: -44.5 -42.1 dBFS  TPK:  -2.2  -2.2 dBFS",
+    "[Parsed_ebur128_0 @ 000001d863200000] t: 48.199979  TARGET:-23 LUFS    M: -51.1 S: -18.1     I: -15.5 LUFS       LRA:   1.9 LU  FTPK: -55.0 -53.8 dBFS  TPK:  -2.2  -2.2 dBFS",
+    "I:         -15.5 LUFS",
+    "LRA:         1.9 LU",
+    "Peak:       -2.2 dBFS"
+  ],
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60/1",
+        "bit_rate": "4299071",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0",
+        "bit_rate": "269527"
+      }
+    ],
+    "format": {
+      "duration": "48.259000",
+      "size": "27632742"
+    }
+  }
+}

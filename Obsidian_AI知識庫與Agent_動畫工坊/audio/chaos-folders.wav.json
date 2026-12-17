@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "其實不是 AI 變笨，而是我們的資料散落在各個角落。每次提問，都像臨時把他丟進沒貼標籤的倉庫，逼他邊翻邊猜，猜錯了我們還得自己重貼三遍聊天紀錄。",
+  "responseId": "resp_Ew5hNPgAiaWQZaJXWaEtZ",
+  "durationSeconds": 16.693,
+  "audioSha256": "852930fd1bf503a93c7ea411825dec85191bfcc23d472b15401a2b1a28675235"
+}

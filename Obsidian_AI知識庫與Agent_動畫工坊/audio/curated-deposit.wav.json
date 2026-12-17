@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "任務完成後，也別把整段聊天全倒進知識庫。我們只讓小艾列出最小保存清單，經你點頭，把真正確認過的成果和一條寶貴經驗沉澱下來，知識庫才會越用越俐落，而不是越存越胖。",
+  "responseId": "resp_Ew5i2gEdFkKSN8R3la4Nj",
+  "durationSeconds": 20.951,
+  "audioSha256": "61947da0576d06824f5d616f0f7711a2e20485036f394bc3cb3cddac0c7bd40c"
+}

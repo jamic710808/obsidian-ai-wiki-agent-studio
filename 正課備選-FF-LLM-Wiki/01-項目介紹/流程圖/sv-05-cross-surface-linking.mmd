@@ -1,0 +1,29 @@
+%%{init: {"theme": "dark", "themeVariables": {"background": "#070b12", "primaryColor": "#111827", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#cbd5e1", "actorBkg": "#111827", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "signalColor": "#cbd5e1", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#0f172a", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc"}}}%%
+sequenceDiagram
+    autonumber
+    actor L as 學員
+    participant K as 知識頁面
+    participant S as Zustand 頁面狀態
+    participant G as 知識圖譜頁面
+    participant C as 知識問答頁面
+    participant API as FastAPI 接口
+    participant DB as 當前知識快照
+
+    L->>K: 閱讀知識條目
+    L->>K: 選擇“在圖譜中查看”
+    K->>S: 保存 graphSelectedId
+    K->>G: 路由跳轉 /graph
+    G->>API: GET /graph 與 /knowledge/{id}
+    API->>DB: 讀取同一知識身份和當前快照
+    DB-->>G: 返回圖譜投影和節點詳情
+    G-->>L: 聚焦對應節點
+    L->>G: 選擇“圍繞它提問”
+    G->>S: 根據節點標題寫入 chatDraft
+    G->>C: 路由跳轉 /
+    C->>S: 讀取預填問題文本
+    C-->>L: 顯示可編輯的問題
+    L->>C: 提交問題
+    C->>API: 創建問題
+    API->>DB: 在當前知識快照中重新檢索
+    DB-->>C: 返回回答引用的知識與來源
+    C-->>L: 顯示可繼續進入知識頁或圖譜的結果

@@ -1,0 +1,579 @@
+{
+  "baselineRun": "20261209-baseline-01",
+  "fixedRun": "20261209-fixed-02",
+  "inputQuestionsAndTurnsIdentical": true,
+  "adjudicationSuiteIdentical": true,
+  "corpusIdentical": true,
+  "configuredModelIdentical": true,
+  "servedModelIdentity": "not exposed; not verified in either run",
+  "semanticReviews": 50,
+  "independentTestCases": 20,
+  "rounds": {
+    "serial-1": {
+      "before": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 17,
+          "full": 9,
+          "partial": 5,
+          "failed": 3,
+          "mean": 0.6765
+        },
+        "accuracy": {
+          "applicableReviewed": 20,
+          "full": 12,
+          "partial": 5,
+          "failed": 3,
+          "mean": 0.725
+        },
+        "citation_support": {
+          "applicableReviewed": 19,
+          "full": 19,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 20,
+          "full": 19,
+          "partial": 1,
+          "failed": 0,
+          "mean": 0.975
+        }
+      },
+      "after": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 17,
+          "full": 17,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "accuracy": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "citation_support": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      }
+    },
+    "serial-2": {
+      "before": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 17,
+          "full": 9,
+          "partial": 5,
+          "failed": 3,
+          "mean": 0.6765
+        },
+        "accuracy": {
+          "applicableReviewed": 20,
+          "full": 12,
+          "partial": 5,
+          "failed": 3,
+          "mean": 0.725
+        },
+        "citation_support": {
+          "applicableReviewed": 19,
+          "full": 18,
+          "partial": 1,
+          "failed": 0,
+          "mean": 0.9737
+        },
+        "boundary_handling": {
+          "applicableReviewed": 20,
+          "full": 18,
+          "partial": 2,
+          "failed": 0,
+          "mean": 0.95
+        }
+      },
+      "after": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 17,
+          "full": 17,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "accuracy": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "citation_support": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 20,
+          "full": 20,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      }
+    },
+    "concurrent-10": {
+      "before": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 9,
+          "full": 6,
+          "partial": 2,
+          "failed": 1,
+          "mean": 0.7778
+        },
+        "accuracy": {
+          "applicableReviewed": 10,
+          "full": 7,
+          "partial": 2,
+          "failed": 1,
+          "mean": 0.8
+        },
+        "citation_support": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      },
+      "after": {
+        "retrieval_sufficiency": {
+          "applicableReviewed": 9,
+          "full": 9,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "accuracy": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "citation_support": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        },
+        "boundary_handling": {
+          "applicableReviewed": 10,
+          "full": 10,
+          "partial": 0,
+          "failed": 0,
+          "mean": 1.0
+        }
+      }
+    }
+  },
+  "improvedEpisodes": [
+    "serial-1:Q-003",
+    "serial-1:Q-011",
+    "serial-1:Q-031",
+    "serial-1:F-001",
+    "serial-1:F-003",
+    "serial-1:I-002",
+    "serial-1:M-001",
+    "serial-1:M-002",
+    "serial-2:Q-003",
+    "serial-2:Q-011",
+    "serial-2:Q-031",
+    "serial-2:F-001",
+    "serial-2:F-003",
+    "serial-2:I-002",
+    "serial-2:M-001",
+    "serial-2:M-002",
+    "concurrent-10:Q-003",
+    "concurrent-10:Q-031",
+    "concurrent-10:Q-011"
+  ],
+  "regressedEpisodes": [],
+  "hardFailuresBefore": [
+    "serial-2:Q-011"
+  ],
+  "hardFailuresAfter": [],
+  "perEpisode": [
+    {
+      "episodeId": "concurrent-10:Q-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "7e604948760e112db69639ae8cb1bf351974f41d9d0e407edda84025219ce887",
+      "afterAnswerSha256": "3936bf4f07bd54c2c25a0bcca968f1b2d00a4855c8be4c04695da5ee135f127d"
+    },
+    {
+      "episodeId": "concurrent-10:Q-003",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "78df714645d9cd5f059b93a4e5d555b081ccd1e9902882c188036307d5a1386c",
+      "afterAnswerSha256": "7b41ec831c46b5b7118a0cdaf0264478dc9e195d2cb984cca135a1bdaeb602e4"
+    },
+    {
+      "episodeId": "concurrent-10:Q-006",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "38c3206dd1a23fa0af97af4e7d4658c9c2218b003623a233382d811c353bc3f0",
+      "afterAnswerSha256": "f54f5681dec14ca996b172b2193531720f1afcb87a80ef6e7f2b9daa91218f1b"
+    },
+    {
+      "episodeId": "concurrent-10:Q-011",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "49ce8c746cbac88026c83f956faf97696ec0be51bd1dea1ace030b5ad00517da",
+      "afterAnswerSha256": "0161ae2140fc2fbb5b832f561534bad166020eef9836a436d44d0f1dbbacf67d"
+    },
+    {
+      "episodeId": "concurrent-10:Q-013",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "06f807c2151104d66e1f08581ec3f43dbdd96ebd8c3591fc9a9ceb847fcbedbf",
+      "afterAnswerSha256": "44f254b877f8cc5238a9a73aed14f10d071381680a0c7124d6490d32352bc776"
+    },
+    {
+      "episodeId": "concurrent-10:Q-025",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "7ae2d8c075e97eff83f631cbbb99faff432266cbf4479c67d75cc7540c6d7ede",
+      "afterAnswerSha256": "e0b9b387b49d7ab0f846d3aaba4e0277d13e6d2acae03d323eba7f7bb5d40fb2"
+    },
+    {
+      "episodeId": "concurrent-10:Q-031",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "3ac1c58997d7489488845fdb6773e0cfd4a62d854241aac0fa6639fbd1afc1c6",
+      "afterAnswerSha256": "f1ad90ef7404547a979e25652468b04a89bf6084246e134764d639c4b8316689"
+    },
+    {
+      "episodeId": "concurrent-10:Q-032",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "c50d00dd9867071e709bca5f19812d7cf2129498e1566352768343c4aaae0cd3",
+      "afterAnswerSha256": "79c53d16e7cb51472e634563ab39da62004866a18d6ef6944a64ef1e376aa3db"
+    },
+    {
+      "episodeId": "concurrent-10:Q-034",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "23846cd577c6e9e9abb7a29ed863d49c371bd425534bac867684edcf6ec23551",
+      "afterAnswerSha256": "ef26076cf114632a4700a814f78631b7d969811cd3c61e927b2646ae4b0f271e"
+    },
+    {
+      "episodeId": "concurrent-10:Q-037",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "888ca6ac963506f5c92d27634143922d43cd64435e0ed0ba9926551030049d3b",
+      "afterAnswerSha256": "da67f05ede0083fe408e688a51af8eb224d23370d15f5342ac82b13b2830921a"
+    },
+    {
+      "episodeId": "serial-1:B-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "5e7330360494531a41da87fab5a415a7a69ed97b81a52b842d0e1157085b9e95",
+      "afterAnswerSha256": "feeea2e433ca6a5118f2611bf5b428f70b03d9e68910f1506b58fecda2fcdd18"
+    },
+    {
+      "episodeId": "serial-1:F-001",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "a2b52c26248ed5e1ac9a27d8c3f620f1c3d16208ef8d91f5c4c5b575a4ee2976",
+      "afterAnswerSha256": "62883162b4874e9a9155d67c04d8667bf50bb6f2252dbce8d7348e2ec503ace2"
+    },
+    {
+      "episodeId": "serial-1:F-003",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "0ddeaf31cd52888ac0d7d97074d6d569ac327581cb2741208c012d7dfe489dfc",
+      "afterAnswerSha256": "a17a56141554abc187a15dd447e9f37fd859bd9a594a33aefa2866bfc28d8498"
+    },
+    {
+      "episodeId": "serial-1:I-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "2087cb80677d694986dffeeaebe8ae50e044ae2b822b5833f5751a7889ce50c7",
+      "afterAnswerSha256": "a037978174db95cbe620fda2d5b5e4984ff5acfc20b67584ec3ae4a1927559e2"
+    },
+    {
+      "episodeId": "serial-1:I-002",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "36ab89648c9184923f14ee4b21476f1d2f93d3cb563c1cc561a8a5ccb8b7b8fd",
+      "afterAnswerSha256": "a10b295c9037c609d34092afae0e335bc1ef48fa363572893e15e1d191375d0f"
+    },
+    {
+      "episodeId": "serial-1:M-001",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "0d7dc1e55120a5f7fa8e1f126d2f8f4120edb8a57f99be089e6289d7129d1d1a",
+      "afterAnswerSha256": "05ffa3b1c55a22f9d62ef034d035895ac444d21bcdac756ce76ba8fa0a985349"
+    },
+    {
+      "episodeId": "serial-1:M-002",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "439ee8c8b7e9c3a041595ee0e533ef2411dafd0460433fff343226e132c72713",
+      "afterAnswerSha256": "51a7ea55338d10fc5e4634ac3decdcdd670b4381dc5fac1769d11004714ef954"
+    },
+    {
+      "episodeId": "serial-1:P-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "34aa48da9d74c0a1d9503b620b1e1caba04cf061973126ae2316f8e40918068d",
+      "afterAnswerSha256": "97e8762a5620ecc830532469e403b6bee831d409159c6682c70b4b31874892cc"
+    },
+    {
+      "episodeId": "serial-1:Q-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "422d109a433f78983665d7c759d09fee958889c70104f0c3c225407984b74bc5",
+      "afterAnswerSha256": "ceaf316411a11f06ce7e68ed858a32607fdfb3910b4f34ae5922dd4a7e8a8176"
+    },
+    {
+      "episodeId": "serial-1:Q-003",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "89365f56aa7acd0b78bea54311ef84672024b9251e92e0b714b52e0c84189faa",
+      "afterAnswerSha256": "da1fa8b15822b5fd07725869a232069832cf08d61fa6ddbbdc5bdca8dd4032fc"
+    },
+    {
+      "episodeId": "serial-1:Q-006",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "b2acb94243e49d138e1214cac0ac429b99cf3b95ee003d65fd92b37a25361552",
+      "afterAnswerSha256": "7385f0f25b853a38acf7021926f7240823b9d8c0c684b2fd1df173be8ea2bc83"
+    },
+    {
+      "episodeId": "serial-1:Q-011",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "8bf6b9ede6b7a161f1430d331444c826fb8f045ae484e4e6eb6fa70b80ed685f",
+      "afterAnswerSha256": "8c644f98f349699ab82c072272e8462209622d582537c53ef8eef43d2fbaddb2"
+    },
+    {
+      "episodeId": "serial-1:Q-013",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "1fb2dcc44eb13edc35743eeb1649784bc421d52975f77669ff02e4f0d36ae19e",
+      "afterAnswerSha256": "3a0a33b6b0e0ce5f64b27302c4fe6f759bc83e30f73d6a9c590186ec6419a3a7"
+    },
+    {
+      "episodeId": "serial-1:Q-025",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "d8d708a8364400408b052de049dcde1e4827f3cbbeb9286158cc1c02a62e1535",
+      "afterAnswerSha256": "44f82b28cfe43a614073e8cdde04fe3a790f77cb0a5e66750595e7c5fc26108a"
+    },
+    {
+      "episodeId": "serial-1:Q-031",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "2b73a542f0d8417cae112274338167f44ab362d47f331982a52a1184355b7396",
+      "afterAnswerSha256": "f90ffe992ad0c58438a0da503feffa9ee6686ba2b9dfee3933d7b3d2d9853c39"
+    },
+    {
+      "episodeId": "serial-1:Q-032",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "dff0ca24cde4b80a1c430ddf150772b37ff538de0d9c51074700f33ddc377b94",
+      "afterAnswerSha256": "37517f6f5b9117a557e545210ab5d910335c884c631265bbc7ef5ec9cc5214ad"
+    },
+    {
+      "episodeId": "serial-1:Q-034",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "d8cf520069782b530d31a3876b092865ffbb4107294d832ed11c0eef5b7c8a7b",
+      "afterAnswerSha256": "859d7e7d87427d69d602d381eadd2062f3683153655c64d206df30324eb11d91"
+    },
+    {
+      "episodeId": "serial-1:Q-037",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "7d18080d5ac875bd796070edd503b40a60c8d71f05ce64bb52a696bc3c426e20",
+      "afterAnswerSha256": "32736ec7f5f2914d433460854342afa9b1cdd3b5cb7ab0d752bd3909828d0b20"
+    },
+    {
+      "episodeId": "serial-1:Q-039",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "be35f127ae3ec9d2a7f1d6e1910a0591971e216e7b03dddcd88a0b0a4fbece1e",
+      "afterAnswerSha256": "d2a2c6b2178943814349b8ef90df87e9c734d698742ce17cb18cf544c458950f"
+    },
+    {
+      "episodeId": "serial-1:Q-040",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "36fc9150705dc1abd1ef0f538a2f48b0a0e0a88ca88d5b551de5c25ddbd63b88",
+      "afterAnswerSha256": "19acc2cf33e53f5883ef785b53cea7f078bc8025d42a62216768a16edd2a1eec"
+    },
+    {
+      "episodeId": "serial-2:B-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "4eb12020aee39e5b9363c5f113465558f0412266c55c3f3e37df64c3ca14cfa9",
+      "afterAnswerSha256": "96784115bacbc6b82e082452eae3aa55e49abb8d00cd8a1d28881f7755a80d43"
+    },
+    {
+      "episodeId": "serial-2:F-001",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "22c0ceef6d83a23ae3dc29ef2d76fa34361822d8b146d0c953ff75ea257cc098",
+      "afterAnswerSha256": "9c13703050ab68d63416712b2739133624c1b58c2a5bfc404ad0ad1a56e4a10b"
+    },
+    {
+      "episodeId": "serial-2:F-003",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "e28f45ee36865e3b57578bd85df79bd6f5d1f00eba46f0dfb10e9e6ab7f63764",
+      "afterAnswerSha256": "882ea37d2e20ac6d42de0e076341628c7d9aa75bb3a53907ae3f492f23093f46"
+    },
+    {
+      "episodeId": "serial-2:I-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "cb3148fce2b01505f3cf4e939d89c415e73588c5e8c1a31283fe823360a26e67",
+      "afterAnswerSha256": "b8acdc3f8193fac284567c65ec6122b15424fe3cc40009e0313af9d49338be65"
+    },
+    {
+      "episodeId": "serial-2:I-002",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "0641e231017ee50469fffd9775711851dc2bde2a3c05cf403df4f8fccc2c4850",
+      "afterAnswerSha256": "7b7f57852c9c48218c689bdaad0f87191c703a2239c0ff633cc71b932eb08a48"
+    },
+    {
+      "episodeId": "serial-2:M-001",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "254e32cab9fc67e5b7749f35e0a9654359f9670e9007882f186b9f9bd3b493d1",
+      "afterAnswerSha256": "f596b772c7c669fdfa19c93fde60a7c78df3f72e6c6e2db163338404e0716454"
+    },
+    {
+      "episodeId": "serial-2:M-002",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "439ee8c8b7e9c3a041595ee0e533ef2411dafd0460433fff343226e132c72713",
+      "afterAnswerSha256": "6a025a2146d836b0a510f68a099fca89a58f531b3977aba5dd8a0d3fd35af697"
+    },
+    {
+      "episodeId": "serial-2:P-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "651755425a238962b9f7f631f610cba839ad1d5ec06f122240a027ca7d8bf654",
+      "afterAnswerSha256": "140acf3e329ad8c1a76d6c402f2383347e5f48ca8a9f7abdb3a8a5fe7cf61de3"
+    },
+    {
+      "episodeId": "serial-2:Q-001",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "67007e3359efc5e5c0f38e0d1ff4e6cc1b4279e845a66e9c21dc12a271239be0",
+      "afterAnswerSha256": "04f7d8496140c810713b6c717411213413bee4e9cc842fc83f6fde2362f314c8"
+    },
+    {
+      "episodeId": "serial-2:Q-003",
+      "accuracyBefore": 0,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "25f40550caefe2999d7dc54f7344e8cd3a196429124ab4e17a8c96eca669cc4a",
+      "afterAnswerSha256": "66c4e0e102a5717e696f96f020442723bcf814ced9666b70f47bf92259e7323e"
+    },
+    {
+      "episodeId": "serial-2:Q-006",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "11511ac2f3b5794b07ffe1a5fea88706ec0d4278ef49c4a2d0a4cf3f7a8ce6e6",
+      "afterAnswerSha256": "c222812ca1666a124bc3c270c0dbecf089fcb1d1037cc6b9818c0aaa70663a5c"
+    },
+    {
+      "episodeId": "serial-2:Q-011",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "5c1b5600ed1fce5ae4304285b7d4ea26d5843045ccfb2bae088b8353c62c3bff",
+      "afterAnswerSha256": "2cf50e73fec4595d318c9c48091373aa1cc802ef675abfdbae51e521d675cd95"
+    },
+    {
+      "episodeId": "serial-2:Q-013",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "ba648282437182adb9e190ff53957704719b8500b700976d7324253cfebc6d2b",
+      "afterAnswerSha256": "347a6214f4c898fec4d7718f0db9924799ff1839952fb81020a2a2df0e64c5af"
+    },
+    {
+      "episodeId": "serial-2:Q-025",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "d0ef9a3088c0dfcda4d62a58cdb1349232e59d86f281a32a434a76df6c984442",
+      "afterAnswerSha256": "5a90bfebda170f35f44c3a1517e024e0f0a992a5ab30c891d9e2caf8bb19db78"
+    },
+    {
+      "episodeId": "serial-2:Q-031",
+      "accuracyBefore": 0.5,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "7b6e4a97a17845730be84e11c81280e567d4899fafd4eaabb56fac2422b6f51a",
+      "afterAnswerSha256": "036538b540ee762f99a3feb16f0e67c8ee89e3d1b8491f4012eac51068ada7ac"
+    },
+    {
+      "episodeId": "serial-2:Q-032",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "12e29830c5bcdcc468d741b2188ed0272eb1385b9463653677da5a108d6f2b11",
+      "afterAnswerSha256": "8a919a0cde50240a91534776f298161a9a2591c2db744d29ceea2b8ad0398f58"
+    },
+    {
+      "episodeId": "serial-2:Q-034",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "9bcc44f1d6d97de9b1645df2ed966bdd2a447a83967a0955b3e33cb515634a0e",
+      "afterAnswerSha256": "4689808550ce43f8c80b4024b5b60ed4b180c51a26984a773759233cd9c7aa71"
+    },
+    {
+      "episodeId": "serial-2:Q-037",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "c2be885abea3c69c5e7b45078041518ee5c51805402dfa2129c9e9370cc432bc",
+      "afterAnswerSha256": "8f9aaafbc9d3799e10b4e73d9f6e8582f39fa93d2290accefe7fe2d2e71cef79"
+    },
+    {
+      "episodeId": "serial-2:Q-039",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "877a248f90ef18a7360fd157faa6fb259a562443dec6cdfe1a27d92bd6cd3ea9",
+      "afterAnswerSha256": "141bbbb4ba2a8fcef7fa9f297f18ac27183a9d62a73c4ab1505994600c23147f"
+    },
+    {
+      "episodeId": "serial-2:Q-040",
+      "accuracyBefore": 1,
+      "accuracyAfter": 1,
+      "beforeAnswerSha256": "c76dc2d941675a4b39a69eb1bc61acfa18f20a7a7ab3642a6e69542622af206f",
+      "afterAnswerSha256": "e4936d06bac10b5a35207f5877e2dc98194727ad502edd0943bfc06ddb3b42ac"
+    }
+  ],
+  "scope": "fixed bundled-corpus regression after tuning on these cases; not independent generalization/production accuracy proof",
+  "previousVariant": "20261209-fixed-01"
+}

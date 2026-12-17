@@ -1,0 +1,68 @@
+{
+  "independentConversations": 10,
+  "allBindingsMatched": true,
+  "evidenceRangeErrors": 0,
+  "qualityByCase": [
+    {
+      "caseId": "Q-025",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-034",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-001",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-003",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-006",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-037",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-031",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-032",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-011",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    },
+    {
+      "caseId": "Q-013",
+      "serial1": 1,
+      "serial2": 1,
+      "concurrent": 1
+    }
+  ],
+  "scope": "one local ASGI batch, not user ACL or sustained TCP load"
+}

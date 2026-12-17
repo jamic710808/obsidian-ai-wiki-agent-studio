@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2cf982bf-bc1d-4f37-b2ee-8e5906e36653",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\正課備選-FF-LLM-Wiki\\02-項目源碼\\FF-LLM-Wiki知識庫（優化版）\\.archify\\architecture-ff-llm-wiki-20261217-193800\\candidate.json",
+  "output": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\正課備選-FF-LLM-Wiki\\02-項目源碼\\FF-LLM-Wiki知識庫（優化版）\\.archify\\architecture-ff-llm-wiki-20261217-193800\\ff-llm-wiki-architecture.html",
+  "specification": {
+    "sha256": "4167ef66ecd867a8d3cb92e57ef041d24d73b4179834fd6b1b1c62c1496163a4",
+    "bytes": 5400
+  },
+  "artifact": {
+    "sha256": "1ae2ccb28e64ab41ff02cef105fb858dd0b5ba40c928e3b4baa3ee6816b7612a",
+    "bytes": 829636
+  }
+}

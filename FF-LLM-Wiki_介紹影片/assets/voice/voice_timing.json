@@ -1,0 +1,142 @@
+{
+  "model": "gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "totalDuration": 43.403,
+  "beats": [
+    {
+      "id": "S01",
+      "text": "文件越存越多，卻找不到出處嗎？",
+      "responseId": "resp_Ew4lg2KGGfASoXPa6zMc6",
+      "voiceFile": "assets/voice/paced/S01.wav",
+      "speechStart": 0.08,
+      "speechDuration": 2.964,
+      "start": 0.0,
+      "end": 3.184,
+      "duration": 3.184
+    },
+    {
+      "id": "S02",
+      "text": "上傳檔案，先鎖定不可變原件。",
+      "responseId": "resp_Ew4lln2p07gsnMmPTh71U",
+      "voiceFile": "assets/voice/paced/S02.wav",
+      "speechStart": 3.284,
+      "speechDuration": 2.686,
+      "start": 3.184,
+      "end": 6.11,
+      "duration": 2.926
+    },
+    {
+      "id": "S03",
+      "text": "系統自動切分證據，嚴格校驗結構。",
+      "responseId": "resp_Ew4loHQTdwAOnyl6uDoZ6",
+      "voiceFile": "assets/voice/paced/S03.wav",
+      "speechStart": 6.21,
+      "speechDuration": 3.482,
+      "start": 6.11,
+      "end": 9.832,
+      "duration": 3.722
+    },
+    {
+      "id": "S04",
+      "text": "經你輕量審核，發佈新版本快照。",
+      "responseId": "resp_Ew4lrwhFj6VS96Dkn7MhO",
+      "voiceFile": "assets/voice/paced/S04.wav",
+      "speechStart": 9.932,
+      "speechDuration": 3.216,
+      "start": 9.832,
+      "end": 13.288,
+      "duration": 3.456
+    },
+    {
+      "id": "S05",
+      "text": "每條規則獨立成頁，版本關聯清晰。",
+      "responseId": "resp_Ew4lu411Nl8VeEeuDp5bh",
+      "voiceFile": "assets/voice/paced/S05.wav",
+      "speechStart": 13.388,
+      "speechDuration": 3.143,
+      "start": 13.288,
+      "end": 16.671,
+      "duration": 3.383
+    },
+    {
+      "id": "S06",
+      "text": "提問時，每個結論都附上引用編號。",
+      "responseId": "resp_Ew4lxDZg4GUuu1APWgYbB",
+      "voiceFile": "assets/voice/paced/S06.wav",
+      "speechStart": 16.771,
+      "speechDuration": 3.163,
+      "start": 16.671,
+      "end": 20.074,
+      "duration": 3.403
+    },
+    {
+      "id": "S07",
+      "text": "點開編號，直接核對原文精確位置。",
+      "responseId": "resp_Ew4m1PCTHsZwXzY3WANNZ",
+      "voiceFile": "assets/voice/paced/S07.wav",
+      "speechStart": 20.174,
+      "speechDuration": 3.359,
+      "start": 20.074,
+      "end": 23.673,
+      "duration": 3.599
+    },
+    {
+      "id": "S08",
+      "text": "切進三維圖譜，全局關聯一目了然。",
+      "responseId": "resp_Ew4m43QyHNPuswFIO7LAS",
+      "voiceFile": "assets/voice/paced/S08.wav",
+      "speechStart": 23.773,
+      "speechDuration": 3.815,
+      "start": 23.673,
+      "end": 27.728,
+      "duration": 4.055
+    },
+    {
+      "id": "S09",
+      "text": "雙進程安全隔離，金鑰全程加密守護。",
+      "responseId": "resp_Ew4m74qKsLNJ1tH5ebbiK",
+      "voiceFile": "assets/voice/paced/S09.wav",
+      "speechStart": 27.828,
+      "speechDuration": 3.645,
+      "start": 27.728,
+      "end": 31.613,
+      "duration": 3.885
+    },
+    {
+      "id": "S10",
+      "text": "接入十五家供應商與百萬上下文。",
+      "responseId": "resp_Ew4mArLpGwTIH4Glphx9f",
+      "voiceFile": "assets/voice/paced/S10.wav",
+      "speechStart": 31.713,
+      "speechDuration": 3.294,
+      "start": 31.613,
+      "end": 35.147,
+      "duration": 3.534
+    },
+    {
+      "id": "S11",
+      "text": "雙擊腳本一鍵啟停，資料留在自己手中。",
+      "responseId": "resp_Ew4mEwcwu8Ie6mhAXvpXq",
+      "voiceFile": "assets/voice/paced/S11.wav",
+      "speechStart": 35.247,
+      "speechDuration": 3.923,
+      "start": 35.147,
+      "end": 39.31,
+      "duration": 4.163
+    },
+    {
+      "id": "S12",
+      "text": "立即開啟，讓每份資料都能說出證據。",
+      "responseId": "resp_Ew4mHkiPxnkIydBB9h2Zu",
+      "voiceFile": "assets/voice/paced/S12.wav",
+      "speechStart": 39.41,
+      "speechDuration": 3.343,
+      "start": 39.31,
+      "end": 43.403,
+      "duration": 4.093
+    }
+  ],
+  "tempoFactor": 1.08,
+  "bgmTrack": "Mixkit - Digital Clouds (https://assets.mixkit.co/music/175/175.mp3)"
+}

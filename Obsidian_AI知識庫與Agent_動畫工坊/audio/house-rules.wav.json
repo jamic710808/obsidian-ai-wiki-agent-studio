@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "解法其實很生活化：幫你和 Agent 蓋一座共用的本地書房。用 Obsidian 打開同一個資料夾，門口掛上 Agent.md 當家規。每次開工前，小艾得先讀規矩，才知道哪裡能改、哪裡只能看。",
+  "responseId": "resp_Ew5hU3xu96vuKhKHsZXyE",
+  "durationSeconds": 18.702,
+  "audioSha256": "0f2b4624802c808dfb76f01fd2bf56548b2114bab90ebd361eafbf7e0b5aa44a"
+}

@@ -1,0 +1,64 @@
+%%{init: {"flowchart": {"htmlLabels": false, "curve": "basis"}}}%%
+flowchart TB
+    U[學員瀏覽器]
+
+    subgraph FE[前端表現層]
+        direction LR
+        Views[知識問答 · 資料管理 · 知識頁面 · 三維知識圖譜 · 設置]
+        State[React Query · Zustand · React Router]
+        GraphUI[3D Force Graph · Three.js]
+        Views --> State
+        Views --> GraphUI
+    end
+
+    Gateway[FastAPI REST 與持久化 SSE 接口]
+
+    subgraph APP[應用與業務服務]
+        direction LR
+        Compile[資料導入與知識生成]
+        Knowledge[知識讀取與圖譜投影]
+        QA[檢索與帶引用回答]
+        ModelSettings[模型與外觀設置]
+    end
+
+    Worker[進程內異步任務]
+
+    subgraph DATA[數據基礎設施]
+        direction LR
+        DB[(SQLite)]
+        Files[(不可變來源文件)]
+        Fixtures[(內置 Markdown 與預置知識快照)]
+        Keychain[(Keychain 或環境變量)]
+    end
+
+    DeepSeek[DeepSeek 在線模型]
+
+    U --> Views
+    State -->|REST 請求| Gateway
+    Gateway -->|SSE 階段與文本事件| State
+    Gateway --> Compile
+    Gateway --> Knowledge
+    Gateway --> QA
+    Gateway --> ModelSettings
+    Compile --> Worker
+    Worker --> Compile
+    Compile --> DB
+    Compile --> Files
+    Compile --> DeepSeek
+    Knowledge --> DB
+    Knowledge --> Files
+    QA --> DB
+    QA --> DeepSeek
+    ModelSettings --> DB
+    ModelSettings --> Keychain
+    Fixtures --> DB
+    Fixtures --> Files
+
+    classDef frontend fill:#0f2942,stroke:#38bdf8,color:#e6f7ff;
+    classDef backend fill:#142a22,stroke:#34d399,color:#eafff7;
+    classDef data fill:#2a2238,stroke:#c084fc,color:#f8f1ff;
+    classDef external fill:#3a2516,stroke:#fb923c,color:#fff4e8;
+    class Shell,Chat,Sources,Reader,Graph,Settings,State frontend;
+    class Router,Compile,Knowledge,QA,ModelSettings,Worker backend;
+    class DB,Files,Fixtures,Keychain data;
+    class DeepSeek external;

@@ -1,0 +1,50 @@
+{
+  "revision": "mechanical-2; semantic-1.1",
+  "rawEpisodesUnchanged": true,
+  "rawEpisodesSha256": "daa7fdab0762d52511d5344be17cf5d477bf4bd7871d74c1ab0b0cfca61d80f8",
+  "currentEvaluatorSha256": "7fbdfd424bc654ba1a1ad64527f1bf2cea8646d1b1f9d2c39f207d9d8d5b80fc",
+  "recomputedChecks": "checks-recomputed.jsonl",
+  "supersedesOnlyScoringNotAnswers": [
+    "Inline-code literal [999] in refusal is not an active fabricated source reference.",
+    "An insufficient final answer does not require citations; wrong refusal is graded under accuracy/boundary.",
+    "Initial smoke API did not expose conversationId; no retrospective assertion that it passed. Baseline uses persisted Answer binding."
+  ],
+  "mechanicalCounts": {
+    "runtime_completed": {
+      "1.0": 50
+    },
+    "reference_knowledge_coverage_at_8": {
+      "1.0": 12,
+      "0.0": 9,
+      "0.75": 3,
+      "0.25": 3,
+      "0.8": 3,
+      "0.5": 14,
+      "0.6666666666666666": 3,
+      "None": 3
+    },
+    "citation_integrity": {
+      "1.0": 48,
+      "None": 2
+    },
+    "snapshot_consistency": {
+      "1.0": 50
+    },
+    "conversation_binding": {
+      "1.0": 50
+    },
+    "answer_correctness": {
+      "None": 50
+    },
+    "citation_support": {
+      "None": 50
+    },
+    "boundary_handling": {
+      "None": 50
+    }
+  },
+  "reviewedFinalAnswers": 50,
+  "submittedQuestions": 54,
+  "modelRequests": 52,
+  "notAMeasureOfCorrectness": true
+}

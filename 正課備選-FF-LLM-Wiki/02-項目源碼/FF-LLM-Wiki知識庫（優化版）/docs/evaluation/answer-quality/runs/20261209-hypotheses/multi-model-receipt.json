@@ -1,0 +1,102 @@
+{
+  "multi_model_receipt": {
+    "mode": "verification",
+    "mode_source": "automatic",
+    "level": "L1",
+    "roster": {
+      "source": "ocx_runtime",
+      "checked_at": "2026-12-09T10:08:18.257282Z",
+      "chosen": [
+        "alibaba-token-plan/deepseek-v4.1-flash-1017",
+        "alibaba-token-plan/qwen3.8-flash",
+        "alibaba-token-plan/qwen3.8-max",
+        "alibaba-token-plan/qwen4-max",
+        "Tongba/glm-5.3-flash"
+      ],
+      "session_surface": "verified",
+      "unregistered_chosen": [],
+      "uncalibrated_chosen": [
+        "alibaba-token-plan/deepseek-v4.1-flash-1017",
+        "alibaba-token-plan/qwen3.8-flash",
+        "alibaba-token-plan/qwen4-max",
+        "Tongba/glm-5.3-flash"
+      ]
+    },
+    "ownership": {
+      "main_model": "unverified",
+      "main_model_source": "unverified",
+      "default_deputy": "alibaba-token-plan/qwen3.8-max",
+      "deputy_source": "first_eligible_chosen",
+      "auxiliary_pool": [
+        "alibaba-token-plan/deepseek-v4.1-flash-1017",
+        "alibaba-token-plan/qwen3.8-flash",
+        "alibaba-token-plan/qwen4-max",
+        "Tongba/glm-5.3-flash"
+      ]
+    },
+    "task_features": {
+      "complexity": 1,
+      "uncertainty": 1,
+      "impact": 0,
+      "verification": 1,
+      "decomposition_value": 1,
+      "total": 4,
+      "scope": "bounded independent source-review role"
+    },
+    "roles": [
+      {
+        "role": "retrieval-diagnosis",
+        "requested_model": "alibaba-token-plan/qwen3.8-max",
+        "requested_reasoning_effort": "xhigh",
+        "resolved_provider": "openai (runtime wrapper only)",
+        "resolved_model_raw": "alibaba-token-plan/qwen3.8-max",
+        "resolved_model": "alibaba-token-plan/qwen3.8-max",
+        "attribution": "runtime_metadata",
+        "provider_identity_conflict": null,
+        "child_thread_id": "01a25a3e-c94d-7e50-8f21-342106c6dc61",
+        "turn_id": "01a25a3e-c955-7f52-8ce2-4f0474dc7e9e",
+        "provider_request_count": "unverified",
+        "transient_error_count": "unverified",
+        "roster_selected": true,
+        "spawn_accepted": true,
+        "provider_succeeded": "unverified",
+        "role_completed": false,
+        "served_model": "unverified",
+        "reason": "deadline reached; closed without completed review; not credited as verification"
+      },
+      {
+        "role": "bounded-code-review",
+        "requested_model": "alibaba-token-plan/qwen3.8-max",
+        "requested_reasoning_effort": "xhigh",
+        "resolved_provider": "openai (runtime wrapper only)",
+        "resolved_model_raw": "alibaba-token-plan/qwen3.8-max",
+        "resolved_model": "alibaba-token-plan/qwen3.8-max",
+        "attribution": "runtime_metadata",
+        "provider_identity_conflict": null,
+        "child_thread_id": "01a25a46-7d48-7452-886a-14e308ba9188",
+        "turn_id": "01a25a4b-ea93-7122-b26a-c7579c6013b5",
+        "provider_request_count": "unverified",
+        "transient_error_count": "unverified",
+        "roster_selected": true,
+        "spawn_accepted": true,
+        "provider_succeeded": true,
+        "role_completed": true,
+        "served_model": "unverified",
+        "reason": "completed earlier H1/H2 source review; final later changes validated by main tests and real regression, not independently approved"
+      }
+    ],
+    "independence": {
+      "author_family": "OpenAI GPT",
+      "final_reviewer_family": "Qwen",
+      "cross_family_review": true,
+      "family_diversity": 2,
+      "transport_diversity": 1,
+      "identity_basis": "runtime routed identity; downstream served identity unknown"
+    },
+    "verification": "Main reviewed all final50 answers, actual evidence and prior-turn context;38 backend tests, lint and72 source hashes passed.",
+    "conflicts": "Document-level global invalidation suggestion qualified by the actual retained-clause counterexample; review concerns and later unreviewed changes preserved.",
+    "fallbacks": "Initial retrieval review missed deadline; a separate narrow code-review role completed. No provider/model fallback or auth retry.",
+    "saved_review_sha256": "6b5efc48b5d7b0ff63e1ed5acf07daef2e94a5c82379344198f9fb62770ffd24",
+    "reviewed_revision_scope": "earlier H1/H2 only, not final clause, prefix or ranking revisions"
+  }
+}

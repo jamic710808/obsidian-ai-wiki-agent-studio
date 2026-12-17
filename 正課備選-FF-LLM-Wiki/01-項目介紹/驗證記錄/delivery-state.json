@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project": "FF - LLM Wiki知識庫",
+  "source_fingerprint": "715bcd4d5e979c438aa4800adaa3f1eaf746514ebd4b7fd735cf87135513310a",
+  "source_package": {
+    "filename": "FF-LLM-Wiki知識庫-項目源碼.zip",
+    "sha256": "24a73a57b73811524b6e18cdfe76fe54c7088352f32ca09f4024e74c988ce4cb",
+    "file_count": 412,
+    "base_validation": "PASS",
+    "external_model_validation": "credential_required"
+  },
+  "course_introduction": {
+    "status": "complete",
+    "required_chapters": 10,
+    "core_features": 5,
+    "screenshots": 13,
+    "architecture_sources": [
+      "架構圖/architecture-overview.mmd",
+      "架構圖/architecture-overview.svg"
+    ],
+    "sequence_pairs": 5
+  },
+  "verified_platforms": ["macOS"],
+  "conditional_platforms": ["Linux", "WSL2"],
+  "unverified_platforms": ["Windows native"]
+}

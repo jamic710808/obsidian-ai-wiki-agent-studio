@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "很多人打開 Obsidian，最愛先欣賞華麗的知識圖譜。但這裡有個溫馨提醒：圖譜有線，不等於 Agent 讀過正文。真正靠譜的工作流，是先看索引、按需讀正文，必要時精準回頭核對原文。",
+  "responseId": "resp_Ew5hpQQBOldeZr0iW7tGt",
+  "durationSeconds": 18.63,
+  "audioSha256": "13ba15642ce77468e2a3564c2f71da6baee6595c994c63dea05b75a9e8dbab6e"
+}

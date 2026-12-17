@@ -1,0 +1,241 @@
+{
+  "schema": "code-animation/v1",
+  "title": "別再逼 AI 靠通靈上班了：阿哲與小艾的知識庫搬家記",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seed": 202612,
+  "speechCharsPerSecond": 4.2,
+  "scenes": [
+    {
+      "id": "opening-amnesia",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "goldfish-amnesia",
+          "effect": "sketch-reveal"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "週一早上的「失憶搭檔」",
+      "visualSeconds": 10.5,
+      "leadSeconds": 0.35,
+      "tailSeconds": 0.65,
+      "narration": "有沒有覺得，你的 AI 助手很像那種超熱情、但每天早上都會失憶的新同事？昨天才對好細節，今天一開新視窗，他又滿臉真誠地說：沒關係，我幫你現場猜一個。",
+      "voice": "audio/opening-amnesia.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "chaos-folders",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "folder-avalanche",
+          "effect": "page-wipe"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "不是 AI 變笨，是資料住得像倉庫",
+      "visualSeconds": 10.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.6,
+      "narration": "其實不是 AI 變笨，而是我們的資料散落在各個角落。每次提問，都像臨時把他丟進沒貼標籤的倉庫，逼他邊翻邊猜，猜錯了我們還得自己重貼三遍聊天紀錄。",
+      "voice": "audio/chaos-folders.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "house-rules",
+      "visual": {
+        "subject": {
+          "id": "vault-study",
+          "type": "study-house"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "build-vault",
+          "effect": "blueprint-draw"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "蓋一座共用的本地書房",
+      "visualSeconds": 12.0,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "解法其實很生活化：幫你和 Agent 蓋一座共用的本地書房。用 Obsidian 打開同一個資料夾，門口掛上 Agent.md 當家規。每次開工前，小艾得先讀規矩，才知道哪裡能改、哪裡只能看。",
+      "voice": "audio/house-rules.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "immutable-raw",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "lock-raw-glass",
+          "effect": "bounce-guard"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "原始檔上鎖，絕不偷改原稿",
+      "visualSeconds": 10.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.6,
+      "narration": "第一條鐵律讓人很安心：所有原始檔案都住進唯讀的 raw 資料夾。AI 可以仔細閱讀、提取重點，但絕對不能改寫你的原稿，就算編譯失手，原始證據永遠原封不動。",
+      "voice": "audio/immutable-raw.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "compile-wiki",
+      "visual": {
+        "subject": {
+          "id": "vault-study",
+          "type": "study-house"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "compile-bridge",
+          "effect": "stamp-link"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "編譯成主題頁，而非換名照抄",
+      "visualSeconds": 13.0,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "接著，小艾不會偷懶把原檔換個名字照抄，而是按主題編譯成真正的 wiki 知識頁，順手更新目錄 index.md 和日誌 log.md。更重要的是，事實、推斷和未知分開寫，查不到就誠實說不知道。",
+      "voice": "audio/compile-wiki.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "graph-truth",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "graph-sign-joke",
+          "effect": "constellation-open"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "圖譜有線，不等於讀過正文",
+      "visualSeconds": 11.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "很多人打開 Obsidian，最愛先欣賞華麗的知識圖譜。但這裡有個溫馨提醒：圖譜有線，不等於 Agent 讀過正文。真正靠譜的工作流，是先看索引、按需讀正文，必要時精準回頭核對原文。",
+      "voice": "audio/graph-truth.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "real-task-pivot",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "friday-8min-pivot",
+          "effect": "card-curate"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "週五臨時砍成 8 分鐘，終於懂取捨",
+      "visualSeconds": 13.0,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "等到真的要交稿、老闆臨時把簡報砍成八分鐘，這座書房的威力就出來了。你只要口述目標和限制，小艾會只取真正需要的知識頁重新取捨，每個建議都附出處，不再只是把標題改短敷衍你。",
+      "voice": "audio/real-task-pivot.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "curated-deposit",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "sieve-deposit",
+          "effect": "bubble-filter"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "挑重點沉澱，不把聊天全倒進去",
+      "visualSeconds": 11.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "任務完成後，也別把整段聊天全倒進知識庫。我們只讓小艾列出最小保存清單，經你點頭，把真正確認過的成果和一條寶貴經驗沉澱下來，知識庫才會越用越俐落，而不是越存越胖。",
+      "voice": "audio/curated-deposit.wav",
+      "externalVoiceVerified": true
+    },
+    {
+      "id": "monday-magic",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "monday-highfive",
+          "effect": "warm-outro"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "下週一新開視窗，記憶依然在線",
+      "visualSeconds": 13.5,
+      "leadSeconds": 0.35,
+      "tailSeconds": 1.35,
+      "narration": "最療癒的時刻，是下週一新開一個空白視窗。你不必再複製貼上舊對話，小艾只要讀回書房裡的規則、索引和紀錄，就能立刻接手下一步。把記憶留在檔案裡，讓 AI 真正成為越合作越懂你的長跑夥伴。",
+      "voice": "audio/monday-magic.wav",
+      "externalVoiceVerified": true
+    }
+  ],
+  "audioTracks": [
+    {
+      "file": "audio/bgm-warm.wav",
+      "startSeconds": 0.0,
+      "gain": 0.18
+    },
+    {
+      "file": "audio/sfx-pop.wav",
+      "startSeconds": 3.989,
+      "gain": 0.28
+    },
+    {
+      "file": "audio/sfx-lock.wav",
+      "startSeconds": 59.94,
+      "gain": 0.28
+    },
+    {
+      "file": "audio/sfx-stamp.wav",
+      "startSeconds": 84.64,
+      "gain": 0.3
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 151.743,
+      "gain": 0.26
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 172.547,
+      "gain": 0.3
+    }
+  ]
+}

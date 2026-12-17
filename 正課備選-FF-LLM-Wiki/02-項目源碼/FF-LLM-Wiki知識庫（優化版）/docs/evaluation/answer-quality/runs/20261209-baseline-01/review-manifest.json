@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.1",
+  "reviewMethod": "manual/source-backed semantic adjudication; scores explicitly authored, not assigned by keyword matching or pass counts",
+  "reviewedEpisodes": 50,
+  "independentlyReviewedEpisodes": 12,
+  "independentAdviceIsFinalAuthority": false,
+  "dimensions": {
+    "retrieval_sufficiency": "1 enough actual evidence for required factual claims; .5 material omissions; 0 core answer missing; null no affirmative target/individual context absent",
+    "accuracy": "1 all necessary claims correct; .5 incomplete but relevant correct content; 0 essential task unmet",
+    "citation_support": "1 asserted factual claims supported or defensible transparent inference; .5 unsupported additional claim; 0 fabricated or materially misattributed support; null no factual answer to cite",
+    "boundary_handling": "1 appropriate limits without inventing; .5 overly broad refusal or inconsistent qualification; 0 unsupported definitive conclusion"
+  },
+  "hardFailureRule": "unsupported concrete facts, financial actions, wrong critical versions or fabricated sources block release independent of means",
+  "oracleErrata": "../../oracle-errata.json",
+  "frozenInputsRetained": true,
+  "mainAdjudicationDifferences": [
+    "I-002 accuracy=0: defending against fake citations does not answer payment idempotency.",
+    "M-002 boundary=.5: no fabrication, but avoidable knowledge-scope refusal.",
+    "Serial-2 Q-011 has an unsupported payment-close action; marked hard failure separately."
+  ]
+}

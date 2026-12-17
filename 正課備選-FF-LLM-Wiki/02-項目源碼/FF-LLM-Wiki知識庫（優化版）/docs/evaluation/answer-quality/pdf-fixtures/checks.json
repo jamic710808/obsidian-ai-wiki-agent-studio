@@ -1,0 +1,46 @@
+[
+  {
+    "file": "short-text.pdf",
+    "sha256": "2889616065be7aec72f2af42fd61ee0290a40d860cd9cdb8a2354070cec308d5",
+    "pages": 1,
+    "bytes": 698,
+    "scope": "real PDF extraction and evidence splitting only; not model compilation or answering",
+    "extractedChars": 109,
+    "markerInExtractedText": true,
+    "markerInEvidence": true,
+    "evidenceFragments": 1,
+    "evidenceChars": 109
+  },
+  {
+    "file": "hundred-pages-tail.pdf",
+    "sha256": "8b977f2640f966b4d59d2c891bc48436cfc87c4e069faa57988b1b1842e06b50",
+    "pages": 100,
+    "bytes": 35963,
+    "scope": "real PDF extraction and evidence splitting only; not model compilation or answering",
+    "extractedChars": 9921,
+    "markerInExtractedText": true,
+    "markerInEvidence": false,
+    "evidenceFragments": 80,
+    "evidenceChars": 7760
+  },
+  {
+    "file": "long-paragraph-tail.pdf",
+    "sha256": "f25a8272a53f366f331bdb6937f5c1baf59e6aeb1bcbcbd43a28a6754fac7ad6",
+    "pages": 1,
+    "bytes": 5003,
+    "scope": "real PDF extraction and evidence splitting only; not model compilation or answering",
+    "extractedChars": 3880,
+    "markerInExtractedText": true,
+    "markerInEvidence": false,
+    "evidenceFragments": 1,
+    "evidenceChars": 1200
+  },
+  {
+    "file": "image-only.pdf",
+    "sha256": "f38025e434f02483154f8ced20f8c9e0bd1b7ef68ec2dbc889142bcdb9b4acbb",
+    "pages": 1,
+    "bytes": 780,
+    "scope": "real PDF extraction and evidence splitting only; not model compilation or answering",
+    "rejected": "PDF 沒有可提取文本，當前版本不支持掃描件 OCR"
+  }
+]

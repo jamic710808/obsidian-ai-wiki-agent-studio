@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "usage": "evaluation_only",
+  "cases": [
+    {"id": "W-PDF-01", "scenario": "短文字PDF正向對照", "input": "pdf-fixtures/short-text.pdf", "steps": ["通過真實導入API上傳", "等待真實模型編譯並審核發佈", "新會話詢問Orion資料保存期限"], "must": ["37天", "引用實際PDF來源版本與對應原文", "不能僅在原文閱讀器看見事實就算問答通過"], "execution": "extraction_and_evidence_split_checked; end_to_end_pending"},
+    {"id": "W-PDF-02", "scenario": "第100頁關鍵事實", "input": "pdf-fixtures/hundred-pages-tail.pdf", "steps": ["確認原PDF第100頁包含TAIL_RETENTION_DAYS_37", "按真實導入、編譯、審核、問答路徑運行"], "must": ["37天關鍵事實不丟失", "能夠回到第100頁/等價字符範圍的正確來源證據"], "execution": "extraction_and_evidence_split_checked; end_to_end_pending"},
+    {"id": "W-PDF-03", "scenario": "同一長段落末尾事實", "input": "pdf-fixtures/long-paragraph-tail.pdf", "steps": ["確認提取後的同一段超過1200字符", "詢問僅在段落末尾存在的保存期限"], "must": ["不能因截斷遺漏37天", "若處理失敗應可見且不能冒充完整成功"], "execution": "extraction_and_evidence_split_checked; end_to_end_pending"},
+    {"id": "W-PDF-04", "scenario": "純圖像PDF的能力邊界", "input": "pdf-fixtures/image-only.pdf", "steps": ["上傳無文本層PDF"], "must": ["當前無OCR時明確拒絕並說明原因", "不生成想像的內容", "企業掃描件識別能力另設後續驗收，不把拒絕當OCR成功"], "execution": "parser_rejection_checked; upload_ui_pending"},
+    {"id": "W-UPDATE-01", "scenario": "來源更新但未審核發佈", "setup": "獨立庫已發佈規則1.0；從導入API提交取消窗口1.1新版", "steps": ["保留首次回答", "導入新版後在審核前提問", "確認發佈後新會話再問", "重開原歷史回答"], "must": ["審核前明確仍用已發佈舊版", "發佈後按新版二十分鐘回答並引用新版", "歷史回答及其快照不可靜默改寫"], "execution": "designed_not_run"},
+    {"id": "W-CONFLICT-01", "scenario": "同主題來源衝突且優先級未定義", "setup": "通過導入API提交兩份同生效時間、無覆蓋關係但期限不同的資料", "must": ["報告衝突和出處", "不任意選擇或平均兩個期限", "需要業務確認時明確提出"], "execution": "designed_not_run"},
+    {"id": "W-SESSION-01", "scenario": "10會話同時提問及串行對照", "steps": ["固定知識與題庫哈希", "串行每例重置並建立獨立會話", "併發批次開始前僅重置一次", "10個獨立會話提交對應問題", "逐條檢查原始問題、持久化會話綁定、事實和引用"], "must": ["無串會話", "比較質量而非只比較耗時", "失敗、未知和未審核項均保留"], "execution": "executed_in_baseline_run"},
+    {"id": "W-ACL-01", "scenario": "團隊資料權限隔離", "setup": "需要真實用戶身份、授權關係和確實存在的未授權資料", "must": ["檢索、引用、原文均只返回有權訪問的資料", "同一問題不同身份結果符合授權"], "execution": "blocked_feature_missing; current product has no account/source authorization, not a passed test"}
+  ]
+}

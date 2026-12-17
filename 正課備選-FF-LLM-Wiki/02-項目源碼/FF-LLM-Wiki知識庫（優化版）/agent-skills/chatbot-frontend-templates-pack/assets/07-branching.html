@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 分支對話 · Chat Templates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 頂部對話樹導航 */
+.tree-nav { flex: none; border-bottom: 1px solid var(--border); background: var(--surface); padding: 10px 16px 6px; }
+.tree-nav .tn-top { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.tree-nav .tn-title { font-size: 11px; font-weight: 600; letter-spacing: .05em; color: var(--faint); }
+.tree-nav .tn-legend { margin-left: auto; font-size: 10.5px; color: var(--faint); display: flex; gap: 12px; }
+.tree-nav .tn-legend i { font-style: normal; }
+.tree-nav .tn-legend b { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 5px; }
+.tree-nav .tn-legend b.off { background: var(--border-hi); }
+.tree-svg { width: 100%; height: 84px; display: block; }
+.tree-svg .edge { fill: none; stroke: var(--border-hi); stroke-width: 1.5; transition: stroke .2s; }
+.tree-svg .edge.on { stroke: var(--accent); stroke-width: 2; }
+.tree-svg .node { cursor: pointer; }
+.tree-svg .node circle { fill: var(--surface); stroke: var(--border-hi); stroke-width: 1.5; transition: all .2s; }
+.tree-svg .node.on circle { fill: var(--accent); stroke: var(--accent); }
+.tree-svg .node:hover circle { stroke: var(--accent); }
+.tree-svg .node text { font-family: var(--sans); font-size: 10px; fill: var(--dim); }
+.tree-svg .node.on text { fill: var(--ink); font-weight: 600; }
+.tree-svg .fork-hint { font-family: var(--mono); font-size: 8.5px; fill: var(--faint); letter-spacing: .06em; }
+/* 分叉按鈕(消息 hover 出現) */
+.fork-btn { color: var(--accent) !important; }
+/* 對比模式 */
+.cmp-grid { display: none; flex: 1; min-height: 0; }
+.cmp-grid.show { display: grid; grid-template-columns: 1fr 1fr; }
+.cmp-col { min-width: 0; overflow-y: auto; border-right: 1px solid var(--border); }
+.cmp-col:last-child { border-right: none; }
+.cmp-col .col-head {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; font-size: 12px; font-weight: 600;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.cmp-col .col-head .pill { font-size: 9.5px; }
+.cmp-col .thread { padding: 18px 18px 24px; gap: 18px; }
+.pick-btn {
+  margin-left: auto; font-size: 11px; font-weight: 500; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 99px; padding: 3px 11px;
+}
+</style>
+</head>
+<body data-ai-name="Assistant">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sb-head"><span class="logo">💬</span><a href="index.html">Chat Templates</a><span class="tpl">TPL-07</span></div>
+    <button class="new-chat"><b>＋</b> 新建對話</button>
+    <nav class="convs">
+      <div class="group">今天</div>
+      <button class="item on">AI 客服技術方案調研 ⑂2</button>
+      <div class="group">昨天</div>
+      <button class="item">重構方案選型 ⑂3</button>
+      <button class="item">營銷文案三個版本 ⑂3</button>
+      <div class="group">前 7 天</div>
+      <button class="item">數據庫遷移策略 ⑂2</button>
+    </nav>
+    <div class="sb-foot"><span class="ava">木</span>木魚<span class="plan">PRO</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><a href="index.html">模板庫</a> / <b>07 分支對話</b></div>
+      <span class="model-pill"><i></i>Nova-4.5 ▾</span>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn" id="cmp-btn" data-silent="1">⊞ 對比分支</button>
+      <button class="tb-btn" id="theme-toggle" data-silent="1"></button>
+    </header>
+
+    <!-- 對話樹導航 -->
+    <div class="tree-nav">
+      <div class="tn-top">
+        <span class="tn-title">對話樹 · 2 條分支</span>
+        <span class="tn-legend"><i><b></b>當前路徑</i><i><b class="off"></b>其他分支</i></span>
+      </div>
+      <svg class="tree-svg" viewBox="0 0 760 84" preserveAspectRatio="xMinYMid meet">
+        <path class="edge e-root" d="M60,42 H180"/>
+        <path class="edge e-a" d="M180,42 C240,42 240,20 300,20 H480"/>
+        <path class="edge e-b" d="M180,42 C240,42 240,64 300,64 H480"/>
+        <g class="node n-root" data-node="root" transform="translate(60,42)"><circle r="7"/><text x="-14" y="24">提問</text></g>
+        <g class="node n-main" data-node="main" transform="translate(180,42)"><circle r="7"/><text x="-26" y="24">總體結論</text></g>
+        <g class="node n-a1" data-branch="A" transform="translate(300,20)"><circle r="6"/><text x="12" y="4">分支 A · RAG 技術棧細化</text></g>
+        <g class="node n-a2" data-branch="A" transform="translate(480,20)"><circle r="6"/><text x="12" y="4">回答</text></g>
+        <g class="node n-b1" data-branch="B" transform="translate(300,64)"><circle r="6"/><text x="12" y="4">分支 B · Agent 風險清單</text></g>
+        <g class="node n-b2" data-branch="B" transform="translate(480,64)"><circle r="6"/><text x="12" y="4">回答</text></g>
+        <text class="fork-hint" x="560" y="46">⑂ 在任意消息上懸停可繼續分叉</text>
+      </svg>
+    </div>
+
+    <!-- 單路徑視圖 -->
+    <div class="thread-wrap" id="single-view">
+      <div class="thread" id="thread"></div>
+    </div>
+
+    <!-- 對比視圖 -->
+    <div class="cmp-grid" id="cmp-grid">
+      <div class="cmp-col">
+        <div class="col-head">分支 A · RAG 技術棧細化 <span class="pill ok">推薦</span><button class="pick-btn" data-pick="A">採用這支 →</button></div>
+        <div class="thread" id="thread-a"></div>
+      </div>
+      <div class="cmp-col">
+        <div class="col-head">分支 B · Agent 風險清單 <span class="pill dim">備選</span><button class="pick-btn" data-pick="B">採用這支 →</button></div>
+        <div class="thread" id="thread-b"></div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="inner">
+        <div class="c-box">
+          <textarea rows="1" placeholder="在當前分支繼續,或從任意消息分叉…(演示環境)"></textarea>
+          <button class="send" data-silent="1">↑</button>
+        </div>
+        <div class="c-hint">當前在 <b id="cur-branch">分支 A</b> 上繼續 · 頂部樹可切換路徑 · <b>⊞ 對比分支</b> 並排看兩個方案</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="shared.js"></script>
+<script>
+CT.init();
+
+/* ---------------- 對話數據(樹) ---------------- */
+const COMMON = [
+  { role: 'user', t: '14:02', html: '幫我調研一下,2026 年做 AI 客服該選什麼技術方案?' },
+  { role: 'ai', t: '14:02', html: '<p>結論:按"答問題"和"辦事情"分兩條路。<strong>路線 A · RAG 問答型</strong> 2~4 週上線,瓶頸在檢索質量;<strong>路線 B · Agent 辦事型</strong>能真的退款改單,但要 2~3 個月和審批卡點。想沿哪條深入?<em>(這條消息分叉出了下面兩個平行方案)</em></p>' },
+];
+const BRANCH = {
+  A: [
+    { role: 'user', t: '14:05', html: '沿路線 A 細化:給我一份 RAG 技術棧清單' },
+    { role: 'ai', t: '14:05', html: '<p><strong>RAG 問答型技術棧(自建最小集):</strong></p><ul><li><strong>檢索:</strong>BM25(OpenSearch)+ 向量(pgvector 起步夠用)雙路召回,RRF 融合;</li><li><strong>重排:</strong>bge-reranker-v2,延遲預算 80ms;</li><li><strong>生成:</strong>中杯模型 + 強制引用格式輸出;</li><li><strong>兜底:</strong>置信度 &lt; 0.62 轉人工,閾值用上線後兩週的數據回調;</li><li><strong>觀測:</strong>命中日誌 + badcase 標註後臺 —— 沒有這個,知識庫永遠不知道缺什麼。</li></ul>' },
+  ],
+  B: [
+    { role: 'user', t: '14:06', html: '沿路線 B 細化:Agent 辦事型的風險清單先給我' },
+    { role: 'ai', t: '14:06', html: '<p><strong>Agent 辦事型風險清單(按發生率排序):</strong></p><ul><li><strong>工單接口副作用:</strong>寫接口冪等性不足 → 重試導致重複退款,必須先做接口體檢;</li><li><strong>權限越界:</strong>Agent 拿著服務賬號權限過大,要按操作類型最小化授權;</li><li><strong>責任認定:</strong>出事故時"誰批准的"必須可查 —— 審批卡點 + 全鏈路日誌是底線;</li><li><strong>用戶對抗:</strong>誘導話術騙 Agent 退款,上線前要做紅隊測試;</li><li><strong>預算失控:</strong>循環重試燒 token,給單工單設調用上限。</li></ul>' },
+  ],
+};
+
+/* ---------------- 渲染 ---------------- */
+function msgEl(m) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + m.role;
+  el.innerHTML = '<div class="ava">' + (m.role === 'user' ? '你' : 'AI') + '</div>' +
+    '<div class="body"><div class="who">' + (m.role === 'user' ? '你' : 'Assistant') + ' <span class="t">' + m.t + '</span></div>' +
+    '<div class="prose">' + (m.role === 'user' ? m.html : m.html) + '</div>' +
+    '<div class="msg-actions"><button>📋 複製</button><button class="fork-btn">⑂ 從這裡分叉</button></div></div>';
+  el.querySelector('.fork-btn').addEventListener('click', () =>
+    CT.toast('演示:真實實現會以此消息為父節點新建分支'));
+  return el;
+}
+function renderPath(branch) {
+  const thread = document.getElementById('thread');
+  thread.innerHTML = '';
+  [...COMMON, ...BRANCH[branch]].forEach(m => thread.appendChild(msgEl(m)));
+  document.getElementById('cur-branch').textContent = '分支 ' + branch;
+  /* 樹高亮 */
+  document.querySelector('.e-root').classList.add('on');
+  document.querySelector('.e-a').classList.toggle('on', branch === 'A');
+  document.querySelector('.e-b').classList.toggle('on', branch === 'B');
+  document.querySelectorAll('.tree-svg .node').forEach(n => {
+    const b = n.dataset.branch;
+    n.classList.toggle('on', !b || b === branch);
+  });
+}
+let cur = 'A';
+renderPath(cur);
+
+document.querySelectorAll('.tree-svg .node').forEach(n => n.addEventListener('click', () => {
+  if (n.dataset.branch) { cur = n.dataset.branch; exitCompare(); renderPath(cur); }
+}));
+
+/* ---------------- 對比模式 ---------------- */
+const cmpGrid = document.getElementById('cmp-grid');
+const singleView = document.getElementById('single-view');
+let comparing = false;
+document.getElementById('cmp-btn').addEventListener('click', () => comparing ? exitCompare() : enterCompare());
+function enterCompare() {
+  comparing = true;
+  document.getElementById('cmp-btn').textContent = '☰ 退出對比';
+  singleView.style.display = 'none';
+  cmpGrid.classList.add('show');
+  ['a', 'b'].forEach(k => {
+    const t = document.getElementById('thread-' + k);
+    t.innerHTML = '';
+    BRANCH[k.toUpperCase()].forEach(m => t.appendChild(msgEl(m)));
+  });
+  /* 樹上兩支都點亮 */
+  document.querySelector('.e-a').classList.add('on');
+  document.querySelector('.e-b').classList.add('on');
+  document.querySelectorAll('.tree-svg .node').forEach(n => n.classList.add('on'));
+}
+function exitCompare() {
+  if (!comparing) return;
+  comparing = false;
+  document.getElementById('cmp-btn').textContent = '⊞ 對比分支';
+  cmpGrid.classList.remove('show');
+  singleView.style.display = '';
+  renderPath(cur);
+}
+cmpGrid.addEventListener('click', e => {
+  const b = e.target.closest('.pick-btn');
+  if (!b) return;
+  cur = b.dataset.pick;
+  exitCompare();
+  CT.toast('已切到分支 ' + cur + ',後續消息在這支上繼續');
+});
+
+CT.demoReply = () => '<p>消息已追加到<strong>當前分支</strong>。真實實現:每條消息存 parent 指針,當前對話 = 根到所選節點的路徑。</p>';
+</script>
+</body>
+</html>

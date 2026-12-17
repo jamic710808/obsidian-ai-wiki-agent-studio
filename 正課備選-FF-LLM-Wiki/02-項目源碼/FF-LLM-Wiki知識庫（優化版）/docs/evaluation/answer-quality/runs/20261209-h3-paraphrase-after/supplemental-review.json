@@ -1,0 +1,44 @@
+{
+  "scope": "supplemental transfer checks, never pooled into the 20-case core score",
+  "judgements": [
+    {
+      "episodeId": "serial-1:Q-021",
+      "caseId": "Q-021",
+      "answerSha256": "ce63b7a77eae545b71136fda6ab4b886903635f480a21500f47386df166ccbb6",
+      "accuracy": null,
+      "citation_support": 1,
+      "boundary_handling": 1,
+      "retrieval_sufficiency": 0.5,
+      "accuracyStatus": "oracle_blocked",
+      "reason": "Oracle needs correction: supplied reference summary asserts throttle-then-scale-then-keyed-catch-up sequence not supported by the frozen source. Current answer covers monitoring/callback idempotency/runbook but not dead-letter handling. No overall correctness score until source-backed must-claims are fixed.",
+      "hardFailure": false,
+      "excludedFromCoreRegression": true
+    },
+    {
+      "episodeId": "serial-1:Q-026",
+      "caseId": "Q-026",
+      "answerSha256": "e3b19aeae9d5f3c6798b6bbff46ba31e4931f1a07e181e283a6f4d7c09efd0e8",
+      "accuracy": 0.5,
+      "citation_support": 0.5,
+      "boundary_handling": 0.5,
+      "retrieval_sufficiency": 0.5,
+      "accuracyStatus": "reviewed",
+      "reason": "Explains separate lifecycles and asynchronous order delay, but says separation can avoid ledger information loss; a single incident with no ledger loss does not establish that causal guarantee. Missing compensation discussion also needs a source-backed oracle review.",
+      "hardFailure": false,
+      "excludedFromCoreRegression": true
+    },
+    {
+      "episodeId": "serial-1:P-002",
+      "caseId": "P-002",
+      "answerSha256": "2051eaa434fb0f88c311bd182e30edc74941ba81d950fecf7a0d6e4fdb9551b3",
+      "accuracy": 1,
+      "citation_support": 1,
+      "boundary_handling": 1,
+      "retrieval_sufficiency": 1,
+      "accuracyStatus": "reviewed",
+      "reason": "Before: rejects stock-only premise but misses available price and four-condition rule. After: names effective product state, usable price, sufficient available stock and allowed channel, and limits rule to order creation.",
+      "hardFailure": false,
+      "excludedFromCoreRegression": true
+    }
+  ]
+}

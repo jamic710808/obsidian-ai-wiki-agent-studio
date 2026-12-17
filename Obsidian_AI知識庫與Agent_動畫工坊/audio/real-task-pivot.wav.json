@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "等到真的要交稿、老闆臨時把簡報砍成八分鐘，這座書房的威力就出來了。你只要口述目標和限制，小艾會只取真正需要的知識頁重新取捨，每個建議都附出處，不再只是把標題改短敷衍你。",
+  "responseId": "resp_Ew5hvzDsSmg64s7ijzQQO",
+  "durationSeconds": 21.095,
+  "audioSha256": "6833c107c501a64ba057cdc824c2ca252a9be1e938aee31237734d640bda784c"
+}

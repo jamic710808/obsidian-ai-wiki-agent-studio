@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "source_fingerprint": "715bcd4d5e979c438aa4800adaa3f1eaf746514ebd4b7fd735cf87135513310a",
+  "viewport_contract": {
+    "css_viewport": "1440x900",
+    "high_resolution_capture": "2880x1800",
+    "reason": "項目現有桌面驗收與產品素材均以 1440x900 為目標視口，高清圖片使用 2x 輸出。"
+  },
+  "core_features": [
+    {
+      "id": "F01",
+      "name": "資料導入、知識生成與版本發佈",
+      "document_heading": "### 5. 資料導入、知識生成與版本發佈",
+      "states": [
+        {
+          "id": "F01-S01",
+          "phase": "entry_input",
+          "disposition": "capture",
+          "visible_target": "資料導入入口、支持格式、文件大小限制與文件選擇動作",
+          "source_evidence": ["frontend/src/features/sources/SourcesPage.tsx", "backend/app/services/compilation.py:78"],
+          "capture_id": "C01"
+        },
+        {
+          "id": "F01-S02",
+          "phase": "configuration",
+          "disposition": "capture",
+          "visible_target": "當前導入範圍由同一面板中的文件清單和格式提示確定",
+          "source_evidence": ["frontend/src/features/sources/SourcesPage.tsx:160"],
+          "capture_id": "C01"
+        },
+        {
+          "id": "F01-S03",
+          "phase": "process",
+          "disposition": "capture",
+          "visible_target": "資料校驗、證據讀取、知識生成、關係建立與結果校驗階段",
+          "source_evidence": ["backend/app/services/compilation.py:311", "backend/app/api/router.py:83"],
+          "capture_id": "C02"
+        },
+        {
+          "id": "F01-S04",
+          "phase": "result_evidence",
+          "disposition": "capture",
+          "visible_target": "知識變更統計、審核條目與發佈知識版本動作",
+          "source_evidence": ["backend/app/services/compilation.py:537", "backend/app/services/compilation.py:556"],
+          "capture_id": "C02"
+        },
+        {
+          "id": "F01-S05",
+          "phase": "failure_recovery",
+          "disposition": "capture",
+          "visible_target": "模型未就緒時的失敗原因、保留任務與重新處理入口",
+          "source_evidence": ["backend/app/services/compilation.py:522", "frontend/src/features/sources/SourcesPage.tsx:318"],
+          "capture_id": "C03"
+        },
+        {
+          "id": "F01-S06",
+          "phase": "version",
+          "disposition": "capture",
+          "visible_target": "資料目錄、版本數量、關聯知識數量與只讀來源狀態",
+          "source_evidence": ["backend/app/services/knowledge.py:154", "frontend/src/features/sources/SourcesPage.tsx:197"],
+          "capture_id": "C04"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "知識頁面與來源追溯",
+      "document_heading": "### 6. 知識頁面與來源追溯",
+      "states": [
+        {
+          "id": "F02-S01",
+          "phase": "entry_input",
+          "disposition": "capture",
+          "visible_target": "知識目錄、知識正文、來源數量與關係入口",
+          "source_evidence": ["frontend/src/features/knowledge/KnowledgePage.tsx", "backend/app/services/knowledge.py:237"],
+          "capture_id": "C05"
+        },
+        {
+          "id": "F02-S02",
+          "phase": "configuration",
+          "disposition": "not_applicable",
+          "reason": "該功能是隻讀知識閱讀任務，沒有需要學員單獨配置的處理參數。"
+        },
+        {
+          "id": "F02-S03",
+          "phase": "process",
+          "disposition": "not_applicable",
+          "reason": "知識讀取是同步查詢，不產生需要學習的獨立後臺處理階段。"
+        },
+        {
+          "id": "F02-S04",
+          "phase": "result_evidence",
+          "disposition": "capture",
+          "visible_target": "引用內容、來源版本、字符範圍、原文上下文與完整資料入口",
+          "source_evidence": ["backend/app/services/knowledge.py:355", "frontend/src/features/knowledge/KnowledgePage.tsx:151"],
+          "capture_id": "C06"
+        },
+        {
+          "id": "F02-S05",
+          "phase": "failure_recovery",
+          "disposition": "not_applicable",
+          "reason": "讀取失敗使用全局查詢重試組件，沒有獨立的知識業務恢復流程。"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "三維知識圖譜探索",
+      "document_heading": "### 7. 三維知識圖譜探索",
+      "states": [
+        {
+          "id": "F03-S01",
+          "phase": "entry_input",
+          "disposition": "capture",
+          "visible_target": "當前知識版本的節點、關係、領域圖例與全景空間",
+          "source_evidence": ["backend/app/services/knowledge.py:431", "frontend/src/features/graph/GraphPage.tsx:380"],
+          "capture_id": "C07"
+        },
+        {
+          "id": "F03-S02",
+          "phase": "configuration",
+          "disposition": "capture",
+          "visible_target": "關鍵詞搜索、領域篩選、自動旋轉與關係流動控制",
+          "source_evidence": ["frontend/src/features/graph/GraphPage.tsx:389"],
+          "capture_id": "C07"
+        },
+        {
+          "id": "F03-S03",
+          "phase": "process",
+          "disposition": "not_applicable",
+          "reason": "節點聚焦、篩選和鏡頭移動在瀏覽器內即時完成，不創建後臺任務。"
+        },
+        {
+          "id": "F03-S04",
+          "phase": "result_evidence",
+          "disposition": "capture",
+          "visible_target": "選中節點的定義、來源依據、直接關聯和後續動作",
+          "source_evidence": ["frontend/src/features/graph/GraphPage.tsx:467", "backend/app/services/knowledge.py:288"],
+          "capture_id": "C08"
+        },
+        {
+          "id": "F03-S05",
+          "phase": "failure_recovery",
+          "disposition": "not_applicable",
+          "reason": "圖譜數據或 WebGL 渲染異常使用頁面級重試提示，沒有獨立業務恢復狀態。"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "帶引用知識問答",
+      "document_heading": "### 8. 帶引用知識問答",
+      "states": [
+        {
+          "id": "F04-S01",
+          "phase": "entry_input",
+          "disposition": "capture",
+          "visible_target": "默認問答入口、推薦問題和問題輸入框",
+          "source_evidence": ["frontend/src/features/chat/ChatPage.tsx", "backend/app/api/router.py:143"],
+          "capture_id": "C09"
+        },
+        {
+          "id": "F04-S02",
+          "phase": "configuration",
+          "disposition": "not_applicable",
+          "reason": "正常問答只需要問題文本；模型連接在設置頁統一管理，不屬於單次問題配置。"
+        },
+        {
+          "id": "F04-S03",
+          "phase": "process",
+          "disposition": "capture",
+          "visible_target": "檢索知識、整理證據與生成回答的流式階段反饋",
+          "source_evidence": ["backend/app/services/qa.py:148", "backend/app/api/router.py:175"],
+          "capture_id": "C10"
+        },
+        {
+          "id": "F04-S04",
+          "phase": "result_evidence",
+          "disposition": "capture",
+          "visible_target": "回答正文、引用角標、採用來源、檢索數量、原文與定位信息",
+          "source_evidence": ["backend/app/services/qa.py:228", "frontend/src/features/chat/ChatPage.tsx:391"],
+          "capture_id": "C11"
+        },
+        {
+          "id": "F04-S05",
+          "phase": "failure_recovery",
+          "disposition": "capture",
+          "visible_target": "沒有證據時的明確回答邊界和重新提問入口",
+          "source_evidence": ["backend/app/services/qa.py:168", "backend/tests/test_core_journey.py:117"],
+          "capture_id": "C12"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "知識、圖譜與問答聯動",
+      "document_heading": "### 9. 知識、圖譜與問答聯動",
+      "states": [
+        {
+          "id": "F05-S01",
+          "phase": "entry_input",
+          "disposition": "capture",
+          "visible_target": "知識頁面中的在圖譜中查看入口",
+          "source_evidence": ["frontend/src/features/knowledge/KnowledgePage.tsx:122"],
+          "capture_id": "C05"
+        },
+        {
+          "id": "F05-S02",
+          "phase": "configuration",
+          "disposition": "not_applicable",
+          "reason": "聯動使用當前知識身份和頁面路由，不要求學員設置額外參數。"
+        },
+        {
+          "id": "F05-S03",
+          "phase": "process",
+          "disposition": "capture",
+          "visible_target": "圖譜節點聚焦後保留同一知識並提供圍繞它提問動作",
+          "source_evidence": ["frontend/src/features/graph/GraphPage.tsx:474"],
+          "capture_id": "C08"
+        },
+        {
+          "id": "F05-S04",
+          "phase": "result_evidence",
+          "disposition": "capture",
+          "visible_target": "圖譜動作將當前知識標題寫入問答輸入框",
+          "source_evidence": ["frontend/src/features/graph/GraphPage.tsx:476", "frontend/src/state/ui.ts"],
+          "capture_id": "C13"
+        },
+        {
+          "id": "F05-S05",
+          "phase": "failure_recovery",
+          "disposition": "not_applicable",
+          "reason": "聯動只傳遞已有知識身份；目標頁查詢失敗時分別使用該頁面的通用重試狀態。"
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "id": "C01",
+      "screenshot": "功能截圖/rw-01-source-import.png",
+      "state_ids": ["F01-S01", "F01-S02"],
+      "merge_rationale": "導入面板同時清楚呈現入口、支持格式、大小限制和文件範圍。"
+    },
+    {
+      "id": "C02",
+      "screenshot": "功能截圖/rw-02-source-compilation-review.png",
+      "state_ids": ["F01-S03", "F01-S04"],
+      "merge_rationale": "同一任務詳情同時呈現完整階段時間線、變更統計、審核條目和發佈動作。"
+    },
+    {
+      "id": "C03",
+      "screenshot": "功能截圖/rw-03-source-failure-retry.png",
+      "state_ids": ["F01-S05"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C04",
+      "screenshot": "功能截圖/rw-04-source-library.png",
+      "state_ids": ["F01-S06"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C05",
+      "screenshot": "功能截圖/rw-05-knowledge-reader.png",
+      "state_ids": ["F02-S01", "F05-S01"],
+      "merge_rationale": "知識正文與進入圖譜的動作在同一閱讀頁中可見。"
+    },
+    {
+      "id": "C06",
+      "screenshot": "功能截圖/rw-06-knowledge-evidence.png",
+      "state_ids": ["F02-S04"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C07",
+      "screenshot": "功能截圖/rw-07-graph-overview.png",
+      "state_ids": ["F03-S01", "F03-S02"],
+      "merge_rationale": "圖譜全景、搜索、領域篩選和視覺控制位於同一主界面。"
+    },
+    {
+      "id": "C08",
+      "screenshot": "功能截圖/rw-08-graph-node-detail.png",
+      "state_ids": ["F03-S04", "F05-S03"],
+      "merge_rationale": "節點詳情同時展示來源、關聯以及閱讀和提問動作。"
+    },
+    {
+      "id": "C09",
+      "screenshot": "功能截圖/rw-09-chat-entry.png",
+      "state_ids": ["F04-S01"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C10",
+      "screenshot": "功能截圖/rw-10-chat-streaming.jpg",
+      "state_ids": ["F04-S03"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C11",
+      "screenshot": "功能截圖/rw-11-chat-answer-evidence.png",
+      "state_ids": ["F04-S04"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C12",
+      "screenshot": "功能截圖/rw-12-chat-insufficient.png",
+      "state_ids": ["F04-S05"],
+      "merge_rationale": ""
+    },
+    {
+      "id": "C13",
+      "screenshot": "功能截圖/rw-13-cross-surface-question.jpg",
+      "state_ids": ["F05-S04"],
+      "merge_rationale": ""
+    }
+  ],
+  "showcase_capture_ids": ["C07", "C11", "C02", "C06"],
+  "architecture_capture_ids": []
+}

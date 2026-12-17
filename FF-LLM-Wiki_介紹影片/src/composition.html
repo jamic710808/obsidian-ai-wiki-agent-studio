@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<title>FF-LLM-Wiki 介紹影片 1080p60 (v3)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", "Segoe UI", sans-serif;
+    background: #F7F9FC; color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: #F7F9FC;
+  }
+
+  /* 每個場景為 100% 實心不透明畫布，搭配實體推鏡位移轉場（含細緻景深陰影邊緣），杜絕鬼影與標題切半 */
+  .scene {
+    position: absolute; inset: 0;
+    background: #F7F9FC;
+    opacity: 0; pointer-events: none; z-index: 10;
+    overflow: hidden;
+    will-change: transform, clip-path;
+  }
+  .scene.dark-scene {
+    background: #0B1120;
+    color: #F8FAFC;
+  }
+
+  .bg-grid {
+    position: absolute; inset: -80px;
+    background-image:
+      linear-gradient(to right, rgba(37,99,235,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37,99,235,0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none; z-index: 0;
+  }
+  .bg-orb-a, .bg-orb-b {
+    position: absolute; border-radius: 50%; filter: blur(95px); pointer-events: none; z-index: 0;
+  }
+  .bg-orb-a { width: 760px; height: 760px; background: rgba(37,99,235,0.12); top: -240px; right: -140px; }
+  .bg-orb-b { width: 680px; height: 680px; background: rgba(5,150,105,0.10); bottom: -240px; left: -120px; }
+
+  /* 底部極簡漸層進度髮絲線 */
+  #bottom-progress {
+    position: absolute; left: 0; bottom: 0; width: 100%; height: 5px;
+    background: rgba(15,23,42,0.08); z-index: 70; pointer-events: none;
+  }
+  #bottom-progress-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #2563EB, #06B6D4, #059669);
+  }
+
+  /* 俐落編輯風頂部標題列 */
+  .ed-head {
+    position: absolute; top: 42px; left: 80px; right: 80px; z-index: 15;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .ed-head .kicker {
+    font-size: 16px; font-weight: 800; letter-spacing: 0.08em; color: #2563EB;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .ed-head h1 {
+    font-size: 46px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; color: #0F172A;
+  }
+  .ed-pill {
+    font-size: 20px; font-weight: 800; color: #1D4ED8;
+    background: #E8F0FE; border: 1.5px solid rgba(37,99,235,0.22);
+    padding: 9px 22px; border-radius: 99px; white-space: nowrap;
+  }
+  .ed-pill-dark {
+    font-size: 19px; font-weight: 800; color: #F8FAFC;
+    background: #0F172A; border: 1.5px solid rgba(96,165,250,0.4);
+    padding: 10px 24px; border-radius: 99px; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+
+  /* 真實軟體視窗外框 */
+  .window-frame {
+    position: absolute; border-radius: 22px; overflow: hidden; background: #FFFFFF;
+    border: 1.5px solid rgba(15,23,42,0.11);
+    box-shadow: 0 28px 72px rgba(15,23,42,0.14), 0 4px 16px rgba(15,23,42,0.06);
+    z-index: 12;
+  }
+  .window-bar {
+    height: 36px; background: #F1F5F9; border-bottom: 1px solid #E2E8F0;
+    display: flex; align-items: center; padding: 0 16px; gap: 8px;
+  }
+  .dot-r { width: 11px; height: 11px; border-radius: 50%; background: #FCA5A5; }
+  .dot-y { width: 11px; height: 11px; border-radius: 50%; background: #FCD34D; }
+  .dot-g { width: 11px; height: 11px; border-radius: 50%; background: #6EE7B7; }
+  .win-url {
+    margin-left: 12px; font-size: 13px; font-weight: 700; color: #475569;
+    font-family: Consolas, monospace;
+  }
+  .window-body { position: relative; width: 100%; height: calc(100% - 36px); overflow: hidden; background: #fff; }
+
+  /* 精準裁切左側導覽欄且完全保留右緣文字 */
+  .crop-main {
+    position: absolute; top: 0; left: -24.4%; width: 124.4%; height: auto;
+    display: block; transform-origin: top center;
+  }
+  .sheen-sweep {
+    position: absolute; inset: 0; pointer-events: none; z-index: 18;
+    background: linear-gradient(110deg, transparent 36%, rgba(255,255,255,0.22) 50%, transparent 64%);
+    transform: translateX(-100%);
+  }
+
+  .stat-col {
+    position: absolute; display: flex; flex-direction: column; gap: 18px; z-index: 14;
+  }
+  .info-card {
+    background: #FFFFFF; border: 1.5px solid #DCE3F0; border-radius: 20px;
+    padding: 20px 24px; box-shadow: 0 14px 34px rgba(15,23,42,0.07);
+    min-height: 148px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .info-card .k { font-size: 16px; font-weight: 800; color: #64748B; margin-bottom: 5px; }
+  .info-card .v { font-size: 36px; font-weight: 900; color: #0F172A; line-height: 1.15; white-space: nowrap; }
+  .info-card .v.blue { color: #2563EB; }
+  .info-card .v.green { color: #059669; }
+  .info-card .d { font-size: 17px; color: #334155; margin-top: 6px; font-weight: 600; line-height: 1.4; }
+
+  /* 底部安全單行字幕 */
+  #caption-wrap {
+    position: absolute; left: 0; right: 0; bottom: 26px; z-index: 65;
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  #caption {
+    background: rgba(15, 23, 42, 0.90); color: #F8FAFC;
+    font-size: 29px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 11px 32px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.28);
+    border: 1px solid rgba(255,255,255,0.14);
+    opacity: 0; transform: translateY(8px);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ==================== S01: 全版面編輯風開場（左大標＋右真實業務文件匯流） ==================== -->
+  <section class="scene" id="S01">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-a" data-orba></div>
+    <div class="bg-orb-b" data-orbb></div>
+
+    <div id="s01-left" style="position:absolute;left:84px;top:195px;width:820px;z-index:12;">
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:#1D4ED8;background:#E8F0FE;border:1.5px solid rgba(37,99,235,0.22);padding:8px 20px;border-radius:99px;margin-bottom:26px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#2563EB;"></span>
+        FF - LLM Wiki 知識庫 · 編譯式知識大腦
+      </div>
+      <div style="font-size:88px;font-weight:900;line-height:1.10;color:#0F172A;letter-spacing:-0.025em;">
+        散落文件<br><span style="color:#2563EB;">→ 可溯源知識庫</span>
+      </div>
+      <div style="font-size:28px;color:#334155;margin-top:28px;font-weight:600;line-height:1.55;">
+        告別 AI 臨時翻書瞎猜<br>把 Markdown 與上百頁 PDF 編譯成可核對的證據網路
+      </div>
+    </div>
+
+    <div id="s01-right" style="position:absolute;right:76px;top:128px;width:880px;height:790px;z-index:12;">
+      <svg viewBox="0 0 880 790" width="880" height="790" style="position:absolute;inset:0;pointer-events:none;">
+        <path id="s01-beam1" d="M 210 170 Q 340 240 430 375" fill="none" stroke="#2563EB" stroke-width="4" stroke-dasharray="10 10" opacity="0.55"/>
+        <path id="s01-beam2" d="M 690 190 Q 560 260 460 375" fill="none" stroke="#059669" stroke-width="4" stroke-dasharray="10 10" opacity="0.55"/>
+        <path id="s01-beam3" d="M 230 630 Q 350 530 435 420" fill="none" stroke="#7C3AED" stroke-width="4" stroke-dasharray="10 10" opacity="0.55"/>
+        <circle id="s01-pulse" cx="445" cy="395" r="145" fill="none" stroke="#2563EB" stroke-width="3" opacity="0.28"/>
+      </svg>
+
+      <div id="s01-doc1" style="position:absolute;left:20px;top:36px;width:360px;background:#fff;border:2px solid #DCE3F0;border-radius:20px;padding:22px 24px;box-shadow:0 20px 44px rgba(15,23,42,0.10);">
+        <div style="font-size:15px;font-weight:800;color:#E11D48;margin-bottom:6px;">PDF · 185 頁實測語料</div>
+        <div style="font-size:25px;font-weight:900;color:#0F172A;">大模型面試題庫</div>
+        <div style="font-size:16px;color:#475569;margin-top:10px;line-height:1.45;font-weight:600;">含 Agent PEAS、RAG 檢索重排、LoRA 微調與評估指標</div>
+      </div>
+
+      <div id="s01-doc2" style="position:absolute;right:12px;top:64px;width:355px;background:#fff;border:2px solid #DCE3F0;border-radius:20px;padding:22px 24px;box-shadow:0 20px 44px rgba(15,23,42,0.10);">
+        <div style="font-size:15px;font-weight:800;color:#2563EB;margin-bottom:6px;">Markdown · 營運規則</div>
+        <div style="font-size:25px;font-weight:900;color:#0F172A;">訂單履約與庫存規範</div>
+        <div style="font-size:16px;color:#475569;margin-top:10px;line-height:1.45;font-weight:600;">可用庫存＝實物庫存扣除鎖定、凍結與安全庫存</div>
+      </div>
+
+      <div id="s01-doc3" style="position:absolute;left:42px;bottom:48px;width:355px;background:#fff;border:2px solid #DCE3F0;border-radius:20px;padding:22px 24px;box-shadow:0 20px 44px rgba(15,23,42,0.10);">
+        <div style="font-size:15px;font-weight:800;color:#059669;margin-bottom:6px;">UTF-8 · 客服 SOP</div>
+        <div style="font-size:25px;font-weight:900;color:#0F172A;">客服工單流轉手冊</div>
+        <div style="font-size:16px;color:#475569;margin-top:10px;line-height:1.45;font-weight:600;">狀態：新建 → 處理中 → 等待客戶 → 已解決與關閉</div>
+      </div>
+
+      <div id="s01-hub" style="position:absolute;left:215px;top:278px;width:460px;height:234px;background:linear-gradient(135deg,#1D4ED8,#0F766E);border-radius:28px;padding:28px 32px;color:#fff;box-shadow:0 30px 68px rgba(37,99,235,0.34);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <div style="font-size:19px;font-weight:800;letter-spacing:0.04em;opacity:0.92;">LLM Wiki 編譯核心</div>
+        <div style="font-size:40px;font-weight:900;margin-top:10px;white-space:nowrap;">168 知識 · 462 關聯</div>
+        <div style="font-size:18px;font-weight:700;margin-top:14px;background:rgba(255,255,255,0.20);padding:7px 20px;border-radius:99px;white-space:nowrap;">每筆結論皆附精確原文出處</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02: 不可變原件入庫（左視窗＋右指標） ==================== -->
+  <section class="scene" id="S02">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-a" data-orba></div>
+    <div class="ed-head" id="s02-head">
+      <div>
+        <div class="kicker">IMMUTABLE SOURCE VAULT</div>
+        <h1>不可變原文入庫・杜絕覆蓋污染</h1>
+      </div>
+      <div class="ed-pill">SHA-256 去重 · 唯讀原件</div>
+    </div>
+    <div class="window-frame" id="s02-win" style="left:80px;top:146px;width:1300px;height:812px;">
+      <div class="window-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="win-url">127.0.0.1:8765/sources · 資料與知識生成</span></div>
+      <div class="window-body">
+        <img id="s02-img" class="crop-main" src="../assets/screens/sources.png" alt="資料管理">
+        <div class="sheen-sweep" id="s02-sheen"></div>
+      </div>
+    </div>
+    <div class="stat-col" id="s02-col" style="right:80px;top:146px;width:426px;">
+      <div class="info-card" id="s02-c1"><div class="k">已入庫不可變資料</div><div class="v blue">67 份原件</div><div class="d">原始檔唯讀保存於 data/sources/</div></div>
+      <div class="info-card" id="s02-c2"><div class="k">檔案格式與上限</div><div class="v">最高 50 MB</div><div class="d">Markdown · UTF-8 · 可萃取 PDF</div></div>
+      <div class="info-card" id="s02-c3"><div class="k">版本完整性保護</div><div class="v green">SHA-256 去重</div><div class="d">AI 編譯絕不改寫任何原始文件</div></div>
+    </div>
+  </section>
+
+  <!-- ==================== S03: 標誌轉場 1 — 證據切分與三道校驗（全寬視覺管線） ==================== -->
+  <section class="scene" id="S03">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-b" data-orbb></div>
+    <div class="ed-head" id="s03-head">
+      <div>
+        <div class="kicker">DETERMINISTIC COMPILATION PIPELINE</div>
+        <h1>自動切分定位證據・嚴格校驗結構</h1>
+      </div>
+      <div class="ed-pill">上限 1,000 段 × 2,400 字元</div>
+    </div>
+    <div style="position:absolute;left:80px;top:146px;width:1760px;height:812px;background:#fff;border:1.5px solid #DCE3F0;border-radius:26px;box-shadow:0 24px 60px rgba(15,23,42,0.08);overflow:hidden;z-index:12;">
+      <svg id="s03-svg" viewBox="0 0 1760 812" width="1760" height="812">
+        <rect x="56" y="106" width="388" height="580" rx="24" fill="#F8FAFC" stroke="#2563EB" stroke-width="3"/>
+        <text x="94" y="168" font-size="21" font-weight="800" fill="#2563EB">不可變原始 PDF 語料</text>
+        <text x="94" y="224" font-size="35" font-weight="900" fill="#0F172A">大模型面試題庫</text>
+        <text x="94" y="272" font-size="24" font-weight="700" fill="#475569">185 頁 · 195,000 字元</text>
+        <rect x="94" y="316" width="312" height="68" rx="14" fill="#E8F0FE"/>
+        <text x="116" y="359" font-size="21" font-weight="800" fill="#1D4ED8">pypdf 萃取＋控制字元清洗</text>
+        <rect x="94" y="410" width="312" height="162" rx="16" fill="#0F172A"/>
+        <text x="118" y="454" font-size="19" font-weight="700" fill="#94A3B8">已定位可回跳證據片段</text>
+        <text id="s03-counter" x="118" y="528" font-size="60" font-weight="900" fill="#38BDF8">185 段</text>
+        <rect x="94" y="600" width="312" height="16" rx="8" fill="#E2E8F0"/>
+        <rect id="s03-prog" x="94" y="600" width="80" height="16" rx="8" fill="#2563EB"/>
+        <text id="s03-pct" x="94" y="650" font-size="18" font-weight="800" fill="#475569">段落定位進度 100%</text>
+
+        <g id="s03-ribbons">
+          <g id="s03-r1"><rect x="492" y="138" width="372" height="86" rx="16" fill="#E8F0FE" stroke="#2563EB" stroke-width="2.5"/><text x="520" y="190" font-size="22" font-weight="800" fill="#1E3A8A">P001 · Agent 與 PEAS 框架</text></g>
+          <g id="s03-r2"><rect x="492" y="254" width="372" height="86" rx="16" fill="#E6F7F5" stroke="#059669" stroke-width="2.5"/><text x="520" y="306" font-size="22" font-weight="800" fill="#065F46">P063 · RAG 檢索與重排序</text></g>
+          <g id="s03-r3"><rect x="492" y="370" width="372" height="86" rx="16" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.5"/><text x="520" y="422" font-size="22" font-weight="800" fill="#4C1D95">P118 · 微調與 LoRA / PEFT</text></g>
+          <g id="s03-r4"><rect x="492" y="486" width="372" height="86" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/><text x="520" y="538" font-size="22" font-weight="800" fill="#92400E">P143 · 評估指標與幻覺治理</text></g>
+          <g id="s03-r5"><rect x="492" y="602" width="372" height="84" rx="16" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/><text x="520" y="652" font-size="21" font-weight="800" fill="#334155">P185 · 全書尾段精確座標鎖定</text></g>
+        </g>
+
+        <line id="s03-pipe1" x1="870" y1="295" x2="972" y2="295" stroke="#2563EB" stroke-width="5" stroke-dasharray="14 10"/>
+        <line id="s03-pipe2" x1="870" y1="415" x2="972" y2="415" stroke="#059669" stroke-width="5" stroke-dasharray="14 10"/>
+        <line id="s03-pipe3" x1="870" y1="535" x2="972" y2="535" stroke="#60A5FA" stroke-width="5" stroke-dasharray="14 10"/>
+        <circle id="s03-dot1" cx="890" cy="295" r="9" fill="#2563EB"/>
+        <circle id="s03-dot2" cx="920" cy="415" r="9" fill="#059669"/>
+        <circle id="s03-dot3" cx="950" cy="535" r="9" fill="#38BDF8"/>
+
+        <defs>
+          <clipPath id="s03-gate-clip"><rect x="984" y="106" width="718" height="580" rx="24"/></clipPath>
+          <linearGradient id="s03-scan-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="984" y="106" width="718" height="580" rx="24" fill="#0F172A"/>
+        <rect id="s03-scan" x="984" y="106" width="718" height="120" fill="url(#s03-scan-grad)" clip-path="url(#s03-gate-clip)"/>
+        <text x="1032" y="172" font-size="22" font-weight="800" fill="#60A5FA" letter-spacing="1.5">COMPILE VALIDATION GATE</text>
+        <text x="1032" y="224" font-size="35" font-weight="900" fill="#FFFFFF">通過三道校驗才允許進入審核</text>
+
+        <g id="s03-g1"><rect x="1032" y="270" width="622" height="100" rx="16" fill="rgba(5,150,105,0.22)" stroke="#10B981" stroke-width="2.5"/><text x="1064" y="330" font-size="26" font-weight="800" fill="#6EE7B7">✓  JSON 正規化 ＋ 台灣繁體中文轉譯</text></g>
+        <g id="s03-g2"><rect x="1032" y="396" width="622" height="100" rx="16" fill="rgba(5,150,105,0.22)" stroke="#10B981" stroke-width="2.5"/><text x="1064" y="456" font-size="26" font-weight="800" fill="#6EE7B7">✓  CompilePayload 欄位與關係端點檢查</text></g>
+        <g id="s03-g3"><rect x="1032" y="522" width="622" height="100" rx="16" fill="rgba(37,99,235,0.28)" stroke="#60A5FA" stroke-width="2.5"/><text x="1064" y="582" font-size="26" font-weight="800" fill="#BFDBFE">✓  嚴格攔截任何偽造 evidence_id 引用</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== S04: 不對稱直立審核面板（無頂部標題母版） ==================== -->
+  <section class="scene" id="S04">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-a" data-orba></div>
+    <div class="window-frame" id="s04-win" style="left:92px;top:64px;width:650px;height:900px;border-radius:26px;">
+      <div class="window-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="win-url">知識生成任務 · 輕量審核確認</span></div>
+      <div class="window-body" style="background:#FFFFFF;">
+        <img id="s04-img" src="../assets/screens/review.png" style="position:absolute;top:0;left:0;width:100%;height:auto;display:block;" alt="審核面板">
+        <div class="sheen-sweep" id="s04-sheen"></div>
+      </div>
+    </div>
+
+    <div id="s04-right" style="position:absolute;left:796px;top:110px;width:1036px;z-index:14;">
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#047857;background:#ECFDF5;border:1.5px solid #6EE7B7;padding:8px 22px;border-radius:99px;margin-bottom:22px;">
+        輕量審核 · 185 證據片段完整納入
+      </div>
+      <h1 style="font-size:66px;font-weight:900;line-height:1.14;color:#0F172A;letter-spacing:-0.02em;">
+        人工把關輕量審核<br><span style="color:#059669;">確認才發佈新快照</span>
+      </h1>
+      <p style="font-size:25px;color:#334155;font-weight:600;margin-top:20px;line-height:1.55;">
+        先檢視本次新增知識與關係清單，確認無誤再一鍵發布為不可變版本快照，並自動重建 SQLite FTS5 檢索索引。
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px;margin-top:38px;">
+        <div class="info-card" id="s04-c1" style="min-height:170px;"><div class="k">證據片段</div><div class="v blue" id="s04-n1" style="font-size:48px;">185 段</div><div class="d">185 頁題庫零截斷</div></div>
+        <div class="info-card" id="s04-c2" style="min-height:170px;"><div class="k">結構化知識</div><div class="v green" id="s04-n2" style="font-size:48px;">18 條</div><div class="d">繁體中文標準條目</div></div>
+        <div class="info-card" id="s04-c3" style="min-height:170px;"><div class="k">有效知識關係</div><div class="v" id="s04-n3" style="font-size:48px;color:#7C3AED;">12 條</div><div class="d">可驗證雙向圖譜邊</div></div>
+      </div>
+
+      <div id="s04-bar" style="margin-top:32px;background:#0F172A;border-radius:20px;padding:24px 30px;color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 20px 44px rgba(15,23,42,0.16);">
+        <div>
+          <div style="font-size:16px;color:#6EE7B7;font-weight:800;letter-spacing:0.05em;">HUMAN-IN-THE-LOOP SNAPSHOT</div>
+          <div style="font-size:26px;font-weight:900;margin-top:4px;">確認發布 → 寫入 Knowledge Snapshot ＋ 重建 FTS5</div>
+        </div>
+        <div id="s04-badge-ok" style="font-size:22px;font-weight:900;color:#065F46;background:#34D399;padding:12px 24px;border-radius:14px;white-space:nowrap;">✓ 準備就緒</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S05: 全寬三欄 Wiki 實拍（完全移除遮擋懸浮卡，版本資訊移至頂列右側） ==================== -->
+  <section class="scene" id="S05">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-b" data-orbb></div>
+    <div class="ed-head" id="s05-head">
+      <div>
+        <div class="kicker">STRUCTURED WIKI PAGES · 三欄聯動閱讀</div>
+        <h1>每條規則獨立成頁・版本與關聯清晰</h1>
+      </div>
+      <div class="ed-pill-dark">
+        <span style="color:#93C5FD;">KS-RETAIL-SERVICE-1.1</span>
+        <span style="opacity:0.4;">|</span>
+        <span style="color:#6EE7B7;">未修改條款自動保留依據</span>
+      </div>
+    </div>
+    <div class="window-frame" id="s05-win" style="left:80px;top:146px;width:1760px;height:812px;">
+      <div class="window-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="win-url">127.0.0.1:8765/knowledge/K-CATALOG-AVAILABLE-INVENTORY · 目錄・正文・來源與關聯知識</span></div>
+      <div class="window-body">
+        <img id="s05-img" class="crop-main" style="top:-84px;" src="../assets/screens/knowledge.png" alt="知識頁面">
+        <div class="sheen-sweep" id="s05-sheen"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S06: 深藍左敘事欄＋右側完整無切字問答實拍（打破連續同母版＋修復右緣切字） ==================== -->
+  <section class="scene" id="S06" style="background:#0F172A;">
+    <!-- 左側深色編輯敘事欄（取代制式頂部標題，零切字衝突） -->
+    <div id="s06-side" style="position:absolute;left:0;top:0;width:470px;height:1080px;background:linear-gradient(175deg,#0F172A 0%,#1E293B 100%);padding:82px 44px;color:#F8FAFC;z-index:15;display:flex;flex-direction:column;justify-content:flex-start;border-right:1px solid rgba(148,163,184,0.18);">
+      <div style="font-size:15px;font-weight:800;letter-spacing:0.1em;color:#38BDF8;margin-bottom:16px;">GROUNDED Q&amp;A</div>
+      <h1 style="font-size:46px;font-weight:900;line-height:1.2;color:#FFFFFF;">提問即附<br>引用編號<br><span style="color:#38BDF8;">絕不硬猜</span></h1>
+      <p style="font-size:21px;color:#CBD5E1;line-height:1.6;margin-top:24px;font-weight:500;">
+        每次回答皆由 SQLite FTS5 優先檢索已確認知識，清楚標示「證據充分」與採用／檢索筆數。
+      </p>
+      <div style="margin-top:34px;display:flex;flex-direction:column;gap:14px;">
+        <div style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);border-radius:14px;padding:14px 18px;">
+          <div style="font-size:14px;color:#7DD3FC;font-weight:800;">檢索驗證</div>
+          <div style="font-size:22px;font-weight:900;color:#fff;margin-top:2px;">採用 1 / 檢索 7</div>
+        </div>
+        <div style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.35);border-radius:14px;padding:14px 18px;">
+          <div style="font-size:14px;color:#6EE7B7;font-weight:800;">無依據處理</div>
+          <div style="font-size:22px;font-weight:900;color:#fff;margin-top:2px;">誠實拒答・零腦補</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右側實機問答視窗（精準對齊右緣，100% 完整保留 `462 條關係` 與 `[X]` 按鈕） -->
+    <div class="window-frame" id="s06-win" style="left:506px;top:56px;width:1358px;height:894px;border-color:rgba(148,163,184,0.28);">
+      <div class="window-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="win-url">127.0.0.1:8765/ · 帶引用知識問答</span></div>
+      <div class="window-body" style="background:#FFFFFF;">
+        <img id="s06-img" src="../assets/screens/chat.png" style="position:absolute;top:0;left:-24.2%;width:124.2%;height:auto;display:block;transform-origin:top center;" alt="知識問答">
+        <div class="sheen-sweep" id="s06-sheen"></div>
+      </div>
+    </div>
+
+    <!-- 持久主角：[1] 引用徽章 -->
+    <div id="s06-badge" style="position:absolute;left:640px;top:610px;display:flex;align-items:center;gap:18px;background:#2563EB;color:#fff;padding:18px 30px;border-radius:20px;box-shadow:0 24px 56px rgba(37,99,235,0.48);border:3px solid #93C5FD;z-index:25;">
+      <span style="font-size:38px;font-weight:900;background:#fff;color:#2563EB;padding:2px 18px;border-radius:12px;">[1]</span>
+      <div>
+        <div style="font-size:23px;font-weight:900;">證據充分 · 採用 1 / 檢索 7</div>
+        <div style="font-size:17px;font-weight:600;opacity:0.94;">點擊核對原文：工單狀態與流轉 · 字元 566–598</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S07: 標誌轉場 2 落地（左 [1] 鎖定卡＋右滿版清晰反白原文抽屜） ==================== -->
+  <section class="scene" id="S07">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-b" data-orbb></div>
+    <div class="ed-head" id="s07-head">
+      <div>
+        <div class="kicker">CHARACTER-LEVEL EVIDENCE AUDIT</div>
+        <h1>一鍵點開編號・直達原文精確字元高亮</h1>
+      </div>
+      <div class="ed-pill">charStart / charEnd 精準反白</div>
+    </div>
+    <div id="s07-anchor" style="position:absolute;left:80px;top:248px;width:430px;background:linear-gradient(155deg,#1D4ED8,#2563EB);color:#fff;padding:32px;border-radius:26px;box-shadow:0 26px 60px rgba(37,99,235,0.34);z-index:16;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <span style="font-size:38px;font-weight:900;background:#fff;color:#2563EB;padding:4px 20px;border-radius:14px;">[1]</span>
+        <span id="s07-ping" style="font-size:16px;font-weight:800;background:rgba(255,255,255,0.22);padding:6px 14px;border-radius:99px;">● 即時定位中</span>
+      </div>
+      <div style="font-size:34px;font-weight:900;line-height:1.28;">原文證據精準鎖定</div>
+      <div style="font-size:21px;margin-top:14px;opacity:0.95;line-height:1.58;font-weight:500;">直接跳轉並反白原始文檔上下段落，AI 回答有沒有看錯、有沒有腦補，一眼就能親自核對。</div>
+      <div style="margin-top:24px;background:rgba(15,23,42,0.32);border:1px solid rgba(255,255,255,0.24);padding:14px 18px;border-radius:14px;font-size:19px;font-weight:800;">✓ 原文可存取 · 精確標註上下文</div>
+    </div>
+    <div class="window-frame" id="s07-win" style="left:552px;top:146px;width:1288px;height:812px;">
+      <div class="window-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="win-url">來源證據抽屜 · 大模型面試題庫 原文上下文反白</span></div>
+      <div class="window-body" style="background:#FFFFFF;">
+        <img id="s07-img" src="../assets/screens/evidence.png" style="position:absolute;top:0;left:-67.1%;width:168.6%;height:auto;display:block;" alt="原文高亮">
+        <div class="sheen-sweep" id="s07-sheen"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S08: 100% 全螢幕深色 3D 知識圖譜（徹底遮除原生標題防撞字＋裁除右側白捲軸） ==================== -->
+  <section class="scene dark-scene" id="S08">
+    <div style="position:absolute;inset:0;overflow:hidden;background:#0B1120;">
+      <!-- 向右微幅放大裁切並上移 -84px，徹底裁除最右白捲軸與右上搜尋欄切邊 -->
+      <img id="s08-img" src="../assets/screens/graph.png" style="position:absolute;top:-84px;left:-25.6%;width:128%;height:auto;display:block;transform-origin:48% 50%;" alt="3D 知識圖譜">
+      <!-- 全畫幅無縫羽化漸層遮罩（inset:0，數學上杜絕任何容器硬切邊） -->
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 960px 420px at 14% 9%, #0B1120 0%, #0B1120 34%, rgba(11,17,32,0.78) 54%, rgba(11,17,32,0) 84%);pointer-events:none;z-index:12;"></div>
+      <!-- 底部柔和深色暗角 -->
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,17,32,0.18) 0%, transparent 32%, transparent 74%, rgba(11,17,32,0.82) 100%);pointer-events:none;z-index:12;"></div>
+      <div id="s08-aura" style="position:absolute;left:180px;top:260px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 70%);pointer-events:none;z-index:11;"></div>
+    </div>
+
+    <!-- 左上俐落無撞字標題 -->
+    <div id="s08-head" style="position:absolute;top:48px;left:80px;z-index:20;">
+      <div style="font-size:16px;font-weight:800;letter-spacing:0.10em;color:#38BDF8;margin-bottom:6px;">WEBGL 3D FORCE-DIRECTED GRAPH</div>
+      <h1 style="font-size:48px;font-weight:900;color:#F8FAFC;text-shadow:0 4px 20px rgba(0,0,0,0.5);">三維知識圖譜・俯瞰全局關聯網路</h1>
+    </div>
+
+    <div id="s08-pills" style="position:absolute;left:80px;bottom:108px;display:flex;gap:20px;z-index:22;">
+      <div style="background:rgba(15,23,42,0.88);border:2px solid #38BDF8;color:#fff;padding:18px 30px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,0.45);">
+        <div style="font-size:16px;color:#93C5FD;font-weight:800;">已收錄知識節點</div>
+        <div style="font-size:46px;font-weight:900;margin-top:2px;">168 條</div>
+      </div>
+      <div style="background:rgba(15,23,42,0.88);border:2px solid #34D399;color:#fff;padding:18px 30px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,0.45);">
+        <div style="font-size:16px;color:#6EE7B7;font-weight:800;">可追溯關聯邊</div>
+        <div style="font-size:46px;font-weight:900;margin-top:2px;">462 條</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S09: 標誌轉場 3 — 雙進程安全隔離（加白底墊片防虛線切字＋全正交折線） ==================== -->
+  <section class="scene" id="S09">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-a" data-orba></div>
+    <div class="ed-head" id="s09-head">
+      <div>
+        <div class="kicker">ZERO-TRUST DUAL-PROCESS ARCHITECTURE</div>
+        <h1>雙進程安全隔離・金鑰絕不外洩至前端</h1>
+      </div>
+      <div class="ed-pill">FastAPI :8765 ↔ pi-ai :8766</div>
+    </div>
+    <div style="position:absolute;left:80px;top:146px;width:1760px;height:812px;background:#fff;border:1.5px solid #DCE3F0;border-radius:26px;box-shadow:0 24px 60px rgba(15,23,42,0.08);overflow:hidden;z-index:12;">
+      <svg viewBox="0 0 1760 812" width="1760" height="812">
+        <!-- 兩側邊界框適度拉開間距，給中央通道標籤充足呼吸空間 -->
+        <rect id="s09-box1" x="44" y="72" width="738" height="644" rx="26" fill="rgba(5,150,105,0.045)" stroke="#059669" stroke-width="3" stroke-dasharray="14 10"/>
+        <text x="78" y="122" font-size="23" font-weight="800" fill="#059669">Python 核心服務與本地資料區（:8765）</text>
+
+        <rect id="s09-box2" x="978" y="72" width="738" height="644" rx="26" fill="rgba(225,29,72,0.045)" stroke="#E11D48" stroke-width="3" stroke-dasharray="14 10"/>
+        <text x="1012" y="122" font-size="23" font-weight="800" fill="#E11D48">Node.js AI Bridge 憑證隔離區（:8766）</text>
+
+        <!-- 左側四模組 -->
+        <rect x="80" y="170" width="308" height="156" rx="20" fill="#E8F0FE" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="108" y="232" font-size="28" font-weight="900" fill="#1E3A8A">React 19 SPA</text>
+        <text x="108" y="280" font-size="21" font-weight="700" fill="#2563EB">REST / SSE 即時串流</text>
+
+        <rect x="440" y="170" width="308" height="156" rx="20" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+        <text x="468" y="232" font-size="27" font-weight="900" fill="#065F46">FastAPI + asyncio</text>
+        <text x="468" y="280" font-size="21" font-weight="700" fill="#059669">編譯排程 · 引用校驗</text>
+
+        <rect x="80" y="446" width="308" height="210" rx="20" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+        <text x="108" y="514" font-size="28" font-weight="900" fill="#4C1D95">SQLite + FTS5</text>
+        <text x="108" y="562" font-size="21" font-weight="700" fill="#6D28D9">WAL 並發 · 快照檢索</text>
+        <text x="108" y="610" font-size="18" font-weight="700" fill="#7C3AED">● 毫秒級全文索引</text>
+
+        <rect x="440" y="446" width="308" height="210" rx="20" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+        <text x="468" y="514" font-size="28" font-weight="900" fill="#4C1D95">data/sources/</text>
+        <text x="468" y="562" font-size="21" font-weight="700" fill="#6D28D9">不可變原始檔倉儲</text>
+        <text x="468" y="610" font-size="18" font-weight="700" fill="#7C3AED">● SHA-256 唯讀保護</text>
+
+        <!-- 全正交直角內部連線 -->
+        <line x1="388" y1="248" x2="440" y2="248" stroke="#2563EB" stroke-width="4.5"/>
+        <circle id="s09-pkt3" cx="414" cy="248" r="8" fill="#2563EB"/>
+
+        <line x1="610" y1="326" x2="610" y2="446" stroke="#7C3AED" stroke-width="4.5"/>
+        <polyline points="545,326 545,386 234,386 234,446" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle id="s09-pkt4" cx="610" cy="380" r="8" fill="#7C3AED"/>
+
+        <!-- 跨進程連線與帶實心白底墊片的通道標籤（絕不被虛線切字） -->
+        <line x1="748" y1="248" x2="1012" y2="248" stroke="#E11D48" stroke-width="5"/>
+        <circle id="s09-pkt1" cx="840" cy="248" r="11" fill="#E11D48"/>
+        <circle id="s09-pkt1b" cx="920" cy="248" r="9" fill="#FB7185"/>
+        <rect x="796" y="182" width="168" height="42" rx="11" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+        <text x="880" y="210" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">X-Bridge-Token</text>
+        <rect x="794" y="272" width="172" height="36" rx="10" fill="#FFFFFF" stroke="#FECDD3" stroke-width="2"/>
+        <text x="880" y="296" text-anchor="middle" font-size="15" font-weight="800" fill="#BE123C">127.0.0.1 內網通道</text>
+
+        <!-- 右側模組 -->
+        <rect x="1012" y="170" width="308" height="156" rx="20" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+        <text x="1040" y="232" font-size="28" font-weight="900" fill="#881337">pi-ai Sidecar</text>
+        <text x="1040" y="280" font-size="21" font-weight="700" fill="#E11D48">統一協定 · 推論串流</text>
+
+        <rect x="1372" y="170" width="308" height="156" rx="20" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+        <text x="1400" y="232" font-size="27" font-weight="900" fill="#78350F">AES-256-GCM</text>
+        <text x="1400" y="280" font-size="21" font-weight="700" fill="#B45309">data/ai-vault/ 保險庫</text>
+
+        <defs>
+          <clipPath id="s09-prov-clip"><rect x="1012" y="446" width="668" height="210" rx="20"/></clipPath>
+          <linearGradient id="s09-bar-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="1012" y="446" width="668" height="210" rx="20" fill="#0F172A"/>
+        <rect id="s09-sweep" x="1012" y="446" width="220" height="210" fill="url(#s09-bar-grad)" clip-path="url(#s09-prov-clip)"/>
+        <text x="1046" y="508" font-size="25" font-weight="900" fill="#F8FAFC">15 家模型供應商 · OAuth 訂閱 · 自訂端點</text>
+        <text x="1046" y="562" font-size="20" font-weight="700" fill="#38BDF8">OpenAI (GPT-6 Luna 1M) · Anthropic · Google Gemini</text>
+        <text x="1046" y="606" font-size="20" font-weight="700" fill="#6EE7B7">DeepSeek · Groq · OpenRouter · ChatGPT Codex OAuth</text>
+
+        <line x1="1320" y1="248" x2="1372" y2="248" stroke="#D97706" stroke-width="4.5"/>
+        <circle id="s09-pkt5" cx="1346" cy="248" r="8" fill="#D97706"/>
+
+        <line x1="1166" y1="326" x2="1166" y2="446" stroke="#38BDF8" stroke-width="4.5"/>
+        <circle id="s09-pkt2" cx="1166" cy="360" r="10" fill="#38BDF8"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== S10: 鏡像反轉不對稱版面（左敘事＋指標，右放大設定視窗，打破與 S02 同構） ==================== -->
+  <section class="scene" id="S10">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-b" data-orbb></div>
+
+    <!-- 左側標題與三組核心規格（獨立無頂條母版） -->
+    <div id="s10-left" style="position:absolute;left:80px;top:74px;width:490px;z-index:15;">
+      <div style="display:inline-block;font-size:17px;font-weight:800;color:#1D4ED8;background:#E8F0FE;padding:7px 18px;border-radius:99px;margin-bottom:16px;">pi-ai 多選型整合</div>
+      <h1 style="font-size:52px;font-weight:900;line-height:1.16;color:#0F172A;letter-spacing:-0.02em;">多模型自由切換<br><span style="color:#2563EB;">百萬上下文編譯</span></h1>
+      <div class="stat-col" style="position:static;margin-top:30px;gap:16px;">
+        <div class="info-card" id="s10-c1"><div class="k">供應商覆蓋</div><div class="v blue">15 家供應商</div><div class="d">主流 API 金鑰與自訂本機端點</div></div>
+        <div class="info-card" id="s10-c2"><div class="k">免額外購 Key 方案</div><div class="v green">OAuth 訂閱授權</div><div class="d">Codex · Ultra · Copilot · Kimi</div></div>
+        <div class="info-card" id="s10-c3"><div class="k">長文件編譯實測</div><div class="v">1M 上下文</div><div class="d">GPT-6 Luna 完整吃下 185 頁 PDF</div></div>
+      </div>
+    </div>
+
+    <!-- 右側大面積設定實拍視窗 -->
+    <div class="window-frame" id="s10-win" style="left:610px;top:64px;width:1230px;height:892px;">
+      <div class="window-bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="win-url">127.0.0.1:8765/settings · AI 模型服務（pi-ai 多選型）</span></div>
+      <div class="window-body">
+        <img id="s10-img" class="crop-main" style="top:-84px;" src="../assets/screens/settings.png" alt="模型設定">
+        <div class="sheen-sweep" id="s10-sheen"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S11: 一鍵本機啟閉（深色終端沉浸主體） ==================== -->
+  <section class="scene" id="S11">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-a" data-orba></div>
+    <div class="ed-head" id="s11-head">
+      <div>
+        <div class="kicker">LOCAL-FIRST ONE-CLICK LAUNCH</div>
+        <h1>雙擊腳本一鍵啟停・資料留在自己手中</h1>
+      </div>
+      <div class="ed-pill">本機優先 · 零雲端鎖定</div>
+    </div>
+    <div id="s11-term" style="position:absolute;left:180px;top:164px;width:1560px;height:774px;background:#0F172A;border-radius:26px;border:2px solid #334155;box-shadow:0 32px 84px rgba(15,23,42,0.28);overflow:hidden;color:#E2E8F0;z-index:12;">
+      <div style="height:56px;background:#1E293B;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:space-between;padding:0 24px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+          <span style="margin-left:14px;font-size:20px;font-weight:700;color:#F8FAFC;font-family:Consolas,monospace;">平台快速啟閉.bat — FF - LLM Wiki 知識庫快速啟閉工具</span>
+        </div>
+        <span id="s11-clock" style="font-size:16px;font-family:Consolas,monospace;color:#94A3B8;">BOOT 0.0s</span>
+      </div>
+      <div style="padding:42px 54px;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:27px;line-height:1.85;position:relative;">
+        <div id="s11-l1" style="color:#CBD5E1;">&gt; 選擇 [1] 啟動平台並自動開啟瀏覽器</div>
+        <div id="s11-l2" style="color:#38BDF8;margin-top:10px;">[1/3] 清理殘留連接埠 (8765 / 8766)... OK</div>
+        <div id="s11-l3" style="color:#38BDF8;">[2/3] 啟動 FastAPI (:8765) 與 pi-ai Sidecar (:8766)... OK</div>
+        <div id="s11-l4" style="color:#34D399;">[3/3] 健康檢查 /api/v1/health 200 OK</div>
+
+        <div style="margin-top:26px;height:12px;width:100%;background:#1E293B;border-radius:99px;overflow:hidden;">
+          <div id="s11-prog" style="width:0%;height:100%;background:linear-gradient(90deg,#2563EB,#38BDF8,#34D399);border-radius:99px;"></div>
+        </div>
+
+        <div id="s11-ready" style="margin-top:38px;background:rgba(16,185,129,0.16);border:2px solid #10B981;border-radius:20px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:20px;color:#6EE7B7;font-weight:700;">本機知識庫服務已就緒 · 隨時可選 [2] 優雅關閉</div>
+            <div style="font-size:42px;font-weight:900;color:#FFFFFF;margin-top:4px;">http://127.0.0.1:8765</div>
+          </div>
+          <div id="s11-live" style="font-size:26px;font-weight:900;color:#065F46;background:#34D399;padding:14px 30px;border-radius:14px;display:flex;align-items:center;gap:10px;">
+            <span id="s11-dot" style="width:14px;height:14px;border-radius:50%;background:#065F46;display:inline-block;"></span>
+            運行中
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S12: 品牌片尾（高對比規格列＋流動光澤 CTA） ==================== -->
+  <section class="scene" id="S12">
+    <div class="bg-grid" data-grid></div>
+    <div class="bg-orb-a" data-orba></div>
+    <div class="bg-orb-b" data-orbb></div>
+    <div id="s12-wrap" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px;z-index:12;">
+      <div id="s12-logo" style="width:118px;height:118px;border-radius:30px;background:linear-gradient(135deg,#2563EB,#059669);color:#fff;font-size:64px;font-weight:900;display:grid;place-items:center;box-shadow:0 24px 60px rgba(37,99,235,0.34);margin-bottom:32px;">W</div>
+      <div style="font-size:86px;font-weight:900;color:#0F172A;letter-spacing:-0.025em;">FF - LLM Wiki 知識庫</div>
+      <div style="font-size:40px;font-weight:700;color:#334155;margin-top:16px;">讓每份資料，都能說出證據</div>
+      <div id="s12-cta" style="position:relative;overflow:hidden;margin-top:46px;background:linear-gradient(90deg,#1D4ED8,#2563EB);color:#FFFFFF;font-size:42px;font-weight:900;padding:24px 54px;border-radius:99px;box-shadow:0 22px 54px rgba(37,99,235,0.38);letter-spacing:0.01em;">
+        雙擊 平台快速啟閉.bat → 開啟 127.0.0.1:8765
+        <div id="s12-cta-sheen" style="position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,0.35) 50%,transparent 70%);transform:translateX(-120%);"></div>
+      </div>
+      <div style="margin-top:28px;font-size:24px;font-weight:700;color:#334155;">本機優先 · 繁體中文全介面 · 支援 15 家供應商與百萬上下文</div>
+    </div>
+  </section>
+
+  <!-- 底部同步字幕與極簡進度髮絲線 -->
+  <div id="caption-wrap"><div id="caption"></div></div>
+  <div id="bottom-progress"><div id="bottom-progress-fill"></div></div>
+</div>
+
+<script>
+// 100% 確定性純函數時間軸（零 requestAnimationFrame、零 Date.now、零亂數）
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const norm = (t, a, b) => clamp((t - a) / Math.max(0.0001, b - a));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = (x) => { const c = clamp(x); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c + 2, 3)/2; };
+const smoother = (x) => { const c = clamp(x); return c * c * c * (c * (c * 6 - 15) + 10); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+let TIMING = null;
+const grids = Array.from(document.querySelectorAll('[data-grid]'));
+const orbas = Array.from(document.querySelectorAll('[data-orba]'));
+const orbbs = Array.from(document.querySelectorAll('[data-orbb]'));
+
+// 實體整頁滑移轉場（取代裸 clip-path 切字，附明確景深邊界，徹底杜絕前後標題拼字）
+const TRANS_MODE = {
+  S01: 'none',
+  S02: 'pushLeft',
+  S03: 'pushUp',
+  S04: 'pushLeft',
+  S05: 'pushRight',
+  S06: 'pushLeft',
+  S07: 'pushLeft',
+  S08: 'iris',
+  S09: 'pushUp',
+  S10: 'pushLeft',
+  S11: 'pushUp',
+  S12: 'pushLeft',
+};
+
+window.__initTiming = function(data) {
+  TIMING = data;
+};
+
+function applySceneEnter(el, mode, w) {
+  el.style.clipPath = 'none';
+  if (w >= 0.999 || mode === 'none') {
+    el.style.transform = 'none';
+    el.style.boxShadow = 'none';
+    return;
+  }
+  const rem = 1 - w;
+  if (mode === 'pushLeft') {
+    el.style.transform = `translateX(${(rem * 1920).toFixed(1)}px)`;
+    el.style.boxShadow = '-28px 0 64px rgba(15,23,42,0.28)';
+  } else if (mode === 'pushRight') {
+    el.style.transform = `translateX(${(-rem * 1920).toFixed(1)}px)`;
+    el.style.boxShadow = '28px 0 64px rgba(15,23,42,0.28)';
+  } else if (mode === 'pushUp') {
+    el.style.transform = `translateY(${(rem * 1080).toFixed(1)}px)`;
+    el.style.boxShadow = '0 -28px 64px rgba(15,23,42,0.28)';
+  } else if (mode === 'iris') {
+    el.style.transform = 'none';
+    el.style.boxShadow = 'none';
+    const r = (w * 118).toFixed(2);
+    el.style.clipPath = `circle(${r}% at 50% 50%)`;
+  }
+}
+
+window.__seek = function(t) {
+  if (!TIMING) return;
+  const total = TIMING.totalDuration;
+  const beats = TIMING.beats;
+
+  document.getElementById('bottom-progress-fill').style.width = (clamp(t / total) * 100).toFixed(2) + '%';
+
+  let activeIdx = beats.length - 1;
+  for (let i = 0; i < beats.length; i++) {
+    if (t >= beats[i].start && t < beats[i].end) { activeIdx = i; break; }
+  }
+  const active = beats[activeIdx];
+  const transDur = 0.24;
+
+  // 背景細微持續漂移
+  const gx = ((-t * 22) % 64).toFixed(1);
+  const gy = ((-t * 14) % 64).toFixed(1);
+  const ox = (Math.sin(t * 0.85) * 42).toFixed(1);
+  const oy = (Math.cos(t * 0.72) * 32).toFixed(1);
+  grids.forEach((g) => { g.style.transform = `translate(${gx}px, ${gy}px)`; });
+  orbas.forEach((o) => { o.style.transform = `translate(${ox}px, ${oy}px)`; });
+  orbbs.forEach((o) => { o.style.transform = `translate(${(-ox).toFixed(1)}px, ${(-oy).toFixed(1)}px)`; });
+
+  // 底部同步字幕（與語音精準貼合，於轉場當下乾淨收束）
+  const capEl = document.getElementById('caption');
+  const spStart = active.speechStart;
+  const spEnd = Math.min(active.end - 0.04, active.speechStart + active.speechDuration + 0.08);
+  if (t >= spStart && t <= spEnd) {
+    const fin = easeOut(norm(t, spStart, spStart + 0.12));
+    const fout = 1 - easeOut(norm(t, spEnd - 0.12, spEnd));
+    capEl.textContent = active.text;
+    capEl.style.opacity = String(Math.min(fin, fout));
+    capEl.style.transform = `translateY(${lerp(8, 0, fin).toFixed(1)}px)`;
+  } else {
+    capEl.style.opacity = '0';
+  }
+
+  for (let i = 0; i < beats.length; i++) {
+    const b = beats[i];
+    const el = document.getElementById(b.id);
+    if (!el) continue;
+
+    const isActive = i === activeIdx;
+    const isPrevDuringTrans = (i === activeIdx - 1) && (t - active.start < transDur);
+
+    if (!isActive && !isPrevDuringTrans) {
+      el.style.opacity = '0';
+      el.style.zIndex = '1';
+      el.style.transform = 'none';
+      el.style.clipPath = 'none';
+      continue;
+    }
+
+    el.style.opacity = '1';
+    if (isActive) {
+      el.style.zIndex = '20';
+      const w = i === 0 ? 1 : easeInOut(norm(t, b.start, b.start + transDur));
+      applySceneEnter(el, TRANS_MODE[b.id] || 'pushLeft', w);
+    } else {
+      // 前一場景在被推過時微微退後縮放，強化真實攝影機層次感且無半透明鬼影
+      const w = easeInOut(norm(t, active.start, active.start + transDur));
+      el.style.zIndex = '10';
+      el.style.clipPath = 'none';
+      el.style.boxShadow = 'none';
+      el.style.transform = `scale(${lerp(1.0, 0.97, w).toFixed(4)})`;
+    }
+
+    const lt = clamp(t - b.start, 0, b.duration);
+    const p = clamp(lt / b.duration);
+
+    // 標題在推入完成前後俐落進場，絕不卡在半透明殘影中
+    const head = document.getElementById(b.id.toLowerCase() + '-head');
+    if (head) {
+      const hIn = easeOut(norm(lt, 0.14, 0.42));
+      head.style.opacity = String(hIn);
+      head.style.transform = `translateY(${lerp(14, 0, hIn).toFixed(1)}px)`;
+    }
+
+    if (b.id === 'S01') {
+      const conv = smoother(p);
+      document.getElementById('s01-left').style.transform = `translateX(${lerp(0, -18, p).toFixed(1)}px) scale(${lerp(1.0, 1.035, p).toFixed(4)})`;
+      document.getElementById('s01-doc1').style.transform = `translate(${lerp(0, 74, conv).toFixed(1)}px, ${lerp(0, 62, conv).toFixed(1)}px) rotate(${lerp(-3.2, -0.6, conv).toFixed(2)}deg)`;
+      document.getElementById('s01-doc2').style.transform = `translate(${lerp(0, -68, conv).toFixed(1)}px, ${lerp(0, 56, conv).toFixed(1)}px) rotate(${lerp(3.0, 0.5, conv).toFixed(2)}deg)`;
+      document.getElementById('s01-doc3').style.transform = `translate(${lerp(0, 66, conv).toFixed(1)}px, ${lerp(0, -64, conv).toFixed(1)}px) rotate(${lerp(-2.2, 0, conv).toFixed(2)}deg)`;
+      document.getElementById('s01-hub').style.transform = `scale(${lerp(0.96, 1.06, conv).toFixed(4)})`;
+      const dash = (-lt * 68).toFixed(1);
+      ['s01-beam1', 's01-beam2', 's01-beam3'].forEach((id) => document.getElementById(id).setAttribute('stroke-dashoffset', dash));
+      const pr = lerp(135, 225, (lt * 0.75) % 1);
+      document.getElementById('s01-pulse').setAttribute('r', pr.toFixed(1));
+      document.getElementById('s01-pulse').setAttribute('opacity', (0.36 * (1 - ((lt * 0.75) % 1))).toFixed(3));
+
+    } else if (b.id === 'S02') {
+      document.getElementById('s02-img').style.transform = `scale(${lerp(1.0, 1.045, p).toFixed(4)}) translateY(${lerp(0, -88, p).toFixed(1)}px)`;
+      document.getElementById('s02-sheen').style.transform = `translateX(${lerp(-110, 140, p).toFixed(1)}%)`;
+      ['s02-c1', 's02-c2', 's02-c3'].forEach((cid, idx) => {
+        const k = easeOut(norm(lt, 0.16 + idx * 0.16, 0.54 + idx * 0.16));
+        const c = document.getElementById(cid);
+        c.style.opacity = String(k);
+        c.style.transform = `translateX(${lerp(34, 0, k).toFixed(1)}px)`;
+      });
+
+    } else if (b.id === 'S03') {
+      const cnt = Math.round(lerp(12, 185, easeOut(norm(lt, 0.0, b.duration * 0.88))));
+      document.getElementById('s03-counter').textContent = `${cnt} 段`;
+      const progW = lerp(18, 312, easeOut(p));
+      document.getElementById('s03-prog').setAttribute('width', progW.toFixed(1));
+      document.getElementById('s03-pct').textContent = `段落定位進度 ${Math.round(lerp(8, 100, easeOut(p)))}%`;
+
+      ['s03-r1', 's03-r2', 's03-r3', 's03-r4', 's03-r5'].forEach((rid, idx) => {
+        const dx = Math.sin(lt * 2.8 + idx * 0.85) * 14;
+        document.getElementById(rid).setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
+      });
+      const pdash = (-lt * 95).toFixed(1);
+      ['s03-pipe1', 's03-pipe2', 's03-pipe3'].forEach((pid) => document.getElementById(pid).setAttribute('stroke-dashoffset', pdash));
+      document.getElementById('s03-dot1').setAttribute('cx', lerp(872, 972, (lt * 0.95) % 1).toFixed(1));
+      document.getElementById('s03-dot2').setAttribute('cx', lerp(872, 972, (lt * 0.95 + 0.33) % 1).toFixed(1));
+      document.getElementById('s03-dot3').setAttribute('cx', lerp(872, 972, (lt * 0.95 + 0.66) % 1).toFixed(1));
+      document.getElementById('s03-scan').setAttribute('y', lerp(80, 580, (lt * 0.55) % 1).toFixed(1));
+
+      ['s03-g1', 's03-g2', 's03-g3'].forEach((gid, idx) => {
+        const k = easeOut(norm(lt, 0.24 + idx * 0.36, 0.64 + idx * 0.36));
+        const g = document.getElementById(gid);
+        g.setAttribute('opacity', String(k));
+        g.setAttribute('transform', `translate(${lerp(28, 0, k).toFixed(1)}, 0)`);
+      });
+
+    } else if (b.id === 'S04') {
+      document.getElementById('s04-img').style.transform = `translateY(${lerp(0, -255, smoother(p)).toFixed(1)}px)`;
+      document.getElementById('s04-sheen').style.transform = `translateX(${lerp(-110, 140, p).toFixed(1)}%)`;
+      document.getElementById('s04-n1').textContent = `${Math.round(lerp(60, 185, easeOut(norm(lt, 0.05, 1.3))))} 段`;
+      document.getElementById('s04-n2').textContent = `${Math.round(lerp(1, 18, easeOut(norm(lt, 0.25, 1.5))))} 條`;
+      document.getElementById('s04-n3').textContent = `${Math.round(lerp(1, 12, easeOut(norm(lt, 0.45, 1.7))))} 條`;
+      const barK = easeOut(norm(lt, 0.48, 0.96));
+      document.getElementById('s04-bar').style.opacity = String(barK);
+      document.getElementById('s04-bar').style.transform = `translateY(${lerp(22, 0, barK).toFixed(1)}px)`;
+      document.getElementById('s04-badge-ok').style.transform = `scale(${(1 + Math.sin(lt * 5.0) * 0.035).toFixed(3)})`;
+
+    } else if (b.id === 'S05') {
+      document.getElementById('s05-img').style.transform = `scale(${lerp(1.0, 1.038, p).toFixed(4)}) translateY(${lerp(0, -56, p).toFixed(1)}px)`;
+      document.getElementById('s05-sheen').style.transform = `translateX(${lerp(-110, 140, p).toFixed(1)}%)`;
+
+    } else if (b.id === 'S06') {
+      // 僅垂直微推與極輕微縮放，確保右緣 `462 條關係` 與 `[X]` 100% 完整顯示不切字
+      document.getElementById('s06-img').style.transform = `scale(${lerp(1.0, 1.022, p).toFixed(4)}) translateY(${lerp(0, -28, p).toFixed(1)}px)`;
+      document.getElementById('s06-sheen').style.transform = `translateX(${lerp(-110, 140, p).toFixed(1)}%)`;
+      const bIn = easeOut(norm(lt, 0.24, 0.64));
+      const bGlide = smoother(norm(lt, b.duration - 0.52, b.duration));
+      const badge = document.getElementById('s06-badge');
+      badge.style.opacity = String(bIn);
+      // 嚴格保持在右側白視窗範圍內俐落上浮聚焦，絕不越線壓住左側深色欄文字
+      badge.style.transform = `translate(${lerp(0, -68, bGlide).toFixed(1)}px, ${lerp(18, -92, bGlide).toFixed(1)}px) scale(${lerp(0.94, 1.06, Math.max(bIn, bGlide)).toFixed(3)})`;
+
+    } else if (b.id === 'S07') {
+      const aIn = easeOut(norm(lt, 0.08, 0.40));
+      document.getElementById('s07-anchor').style.transform = `translateY(${lerp(10, -12, p).toFixed(1)}px) scale(${lerp(0.97, 1.0, aIn).toFixed(3)})`;
+      document.getElementById('s07-ping').style.opacity = String((0.68 + 0.32 * Math.sin(lt * 6)).toFixed(2));
+      document.getElementById('s07-img').style.transform = `translateY(${lerp(0, -240, smoother(p)).toFixed(1)}px) scale(${lerp(1.0, 1.03, p).toFixed(4)})`;
+      document.getElementById('s07-sheen').style.transform = `translateX(${lerp(-110, 140, p).toFixed(1)}%)`;
+
+    } else if (b.id === 'S08') {
+      document.getElementById('s08-img').style.transform = `scale(${lerp(1.0, 1.075, p).toFixed(4)}) translate(${lerp(0, -34, p).toFixed(1)}px, ${lerp(0, -42, p).toFixed(1)}px)`;
+      document.getElementById('s08-aura').style.transform = `translate(${(Math.sin(lt * 1.4) * 55).toFixed(1)}px, ${(Math.cos(lt * 1.1) * 35).toFixed(1)}px) scale(${(1 + Math.sin(lt * 2.0) * 0.12).toFixed(3)})`;
+      const pIn = easeOut(norm(lt, 0.28, 0.72));
+      document.getElementById('s08-pills').style.opacity = String(pIn);
+      document.getElementById('s08-pills').style.transform = `translateY(${lerp(24, 0, pIn).toFixed(1)}px)`;
+
+    } else if (b.id === 'S09') {
+      const bDash = (-lt * 60).toFixed(1);
+      document.getElementById('s09-box1').setAttribute('stroke-dashoffset', bDash);
+      document.getElementById('s09-box2').setAttribute('stroke-dashoffset', String((lt * 60).toFixed(1)));
+      document.getElementById('s09-pkt1').setAttribute('cx', lerp(758, 1002, (lt * 0.85) % 1).toFixed(1));
+      document.getElementById('s09-pkt1b').setAttribute('cx', lerp(1002, 758, (lt * 0.85 + 0.5) % 1).toFixed(1));
+      document.getElementById('s09-pkt2').setAttribute('cy', lerp(334, 438, (lt * 1.05) % 1).toFixed(1));
+      document.getElementById('s09-pkt3').setAttribute('cx', lerp(394, 434, (lt * 1.4) % 1).toFixed(1));
+      document.getElementById('s09-pkt4').setAttribute('cy', lerp(334, 438, (lt * 0.9 + 0.4) % 1).toFixed(1));
+      document.getElementById('s09-pkt5').setAttribute('cx', lerp(1326, 1366, (lt * 1.3 + 0.2) % 1).toFixed(1));
+      document.getElementById('s09-sweep').setAttribute('x', lerp(840, 1700, (lt * 0.55) % 1).toFixed(1));
+
+    } else if (b.id === 'S10') {
+      document.getElementById('s10-img').style.transform = `scale(${lerp(1.0, 1.042, p).toFixed(4)}) translateY(${lerp(0, -44, p).toFixed(1)}px)`;
+      document.getElementById('s10-sheen').style.transform = `translateX(${lerp(-110, 140, p).toFixed(1)}%)`;
+      ['s10-c1', 's10-c2', 's10-c3'].forEach((cid, idx) => {
+        const k = easeOut(norm(lt, 0.16 + idx * 0.18, 0.54 + idx * 0.18));
+        const c = document.getElementById(cid);
+        c.style.opacity = String(k);
+        c.style.transform = `translateX(${lerp(-32, 0, k).toFixed(1)}px)`;
+      });
+
+    } else if (b.id === 'S11') {
+      document.getElementById('s11-term').style.transform = `scale(${lerp(0.985, 1.022, p).toFixed(4)})`;
+      document.getElementById('s11-clock').textContent = `BOOT ${lt.toFixed(1)}s`;
+      document.getElementById('s11-prog').style.width = `${(easeOut(norm(lt, 0.1, b.duration * 0.72)) * 100).toFixed(1)}%`;
+      ['s11-l1', 's11-l2', 's11-l3', 's11-l4', 's11-ready'].forEach((lid, idx) => {
+        const k = easeOut(norm(lt, 0.14 + idx * 0.30, 0.46 + idx * 0.30));
+        const elL = document.getElementById(lid);
+        elL.style.opacity = String(k);
+        elL.style.transform = `translateY(${lerp(16, 0, k).toFixed(1)}px)`;
+      });
+      document.getElementById('s11-dot').style.opacity = (0.35 + 0.65 * Math.abs(Math.sin(lt * 5.2))).toFixed(2);
+      document.getElementById('s11-live').style.transform = `scale(${(1 + Math.sin(lt * 4.5) * 0.025).toFixed(3)})`;
+
+    } else if (b.id === 'S12') {
+      document.getElementById('s12-wrap').style.transform = `scale(${lerp(0.975, 1.032, p).toFixed(4)})`;
+      document.getElementById('s12-logo').style.transform = `translateY(${(Math.sin(lt * 2.2) * 5).toFixed(1)}px)`;
+      const ctaIn = easeOut(norm(lt, 0.18, 0.62));
+      document.getElementById('s12-cta').style.opacity = String(ctaIn);
+      document.getElementById('s12-cta').style.transform = `translateY(${lerp(18, 0, ctaIn).toFixed(1)}px)`;
+      document.getElementById('s12-cta-sheen').style.transform = `translateX(${lerp(-120, 140, (lt * 0.55) % 1).toFixed(1)}%)`;
+    }
+  }
+};
+</script>
+</body>
+</html>

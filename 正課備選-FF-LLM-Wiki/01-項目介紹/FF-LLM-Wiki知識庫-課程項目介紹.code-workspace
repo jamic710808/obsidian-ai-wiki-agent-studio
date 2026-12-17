@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "FF - LLM Wiki知識庫課程項目介紹",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "markdown.preview.security.level": "allowInsecureLocalContent"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "model": "gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "clips": [
+    {
+      "id": "opening-amnesia",
+      "responseId": "resp_Ew5hHv2BPqueZ6OXbQerh",
+      "durationSeconds": 17.07,
+      "file": "audio/opening-amnesia.wav",
+      "audioSha256": "3c6a811752b704bbfc4e1e747c65acd905ab8b5fa60f29943b2a911bf732d522"
+    },
+    {
+      "id": "chaos-folders",
+      "responseId": "resp_Ew5hNPgAiaWQZaJXWaEtZ",
+      "durationSeconds": 16.693,
+      "file": "audio/chaos-folders.wav",
+      "audioSha256": "852930fd1bf503a93c7ea411825dec85191bfcc23d472b15401a2b1a28675235"
+    },
+    {
+      "id": "house-rules",
+      "responseId": "resp_Ew5hU3xu96vuKhKHsZXyE",
+      "durationSeconds": 18.702,
+      "file": "audio/house-rules.wav",
+      "audioSha256": "0f2b4624802c808dfb76f01fd2bf56548b2114bab90ebd361eafbf7e0b5aa44a"
+    },
+    {
+      "id": "immutable-raw",
+      "responseId": "resp_Ew5hb7kUzK5dlhy9aHtcn",
+      "durationSeconds": 16.421,
+      "file": "audio/immutable-raw.wav",
+      "audioSha256": "9fe081645bd2946448c29c20c322990d8746c3ef6d95b516f72c9749897dd8b9"
+    },
+    {
+      "id": "compile-wiki",
+      "responseId": "resp_Ew5hiH42qA6H88Rppp1Ej",
+      "durationSeconds": 21.839,
+      "file": "audio/compile-wiki.wav",
+      "audioSha256": "efb109be43aa8c035cb17bd41d49fc9016759ccb324514d7635d5a7af8a78505"
+    },
+    {
+      "id": "graph-truth",
+      "responseId": "resp_Ew5hpQQBOldeZr0iW7tGt",
+      "durationSeconds": 18.63,
+      "file": "audio/graph-truth.wav",
+      "audioSha256": "13ba15642ce77468e2a3564c2f71da6baee6595c994c63dea05b75a9e8dbab6e"
+    },
+    {
+      "id": "real-task-pivot",
+      "responseId": "resp_Ew5hvzDsSmg64s7ijzQQO",
+      "durationSeconds": 21.095,
+      "file": "audio/real-task-pivot.wav",
+      "audioSha256": "6833c107c501a64ba057cdc824c2ca252a9be1e938aee31237734d640bda784c"
+    },
+    {
+      "id": "curated-deposit",
+      "responseId": "resp_Ew5i2gEdFkKSN8R3la4Nj",
+      "durationSeconds": 20.951,
+      "file": "audio/curated-deposit.wav",
+      "audioSha256": "61947da0576d06824f5d616f0f7711a2e20485036f394bc3cb3cddac0c7bd40c"
+    },
+    {
+      "id": "monday-magic",
+      "responseId": "resp_Ew5i9tAsbesf3mRkVHHqy",
+      "durationSeconds": 22.087,
+      "file": "audio/monday-magic.wav",
+      "audioSha256": "8fa73de7c5e904805b95f18b8f90ec99e0e0fba96bc8c3d90c3e39a9f925ead6"
+    }
+  ]
+}

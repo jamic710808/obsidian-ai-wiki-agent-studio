@@ -1,0 +1,31 @@
+{
+  "caseCount": 60,
+  "referencePathsAndHashesValid": true,
+  "suiteSha256": "881874d78d41b0ead1c5368ca463d18e13010546b5c2ac30b7773e324d469fae",
+  "corpusManifestSha256": "dd96e2e148bc371e6fef7c57ba97e5fa76f8495cbd81af4d35308c1a6e71aaa9",
+  "configuredModel": "deepseek-flash",
+  "providerBaseUrl": "https://api.deepseek.com",
+  "servedModel": null,
+  "runId": "20261209-fixed-02",
+  "evalNow": "2026-12-09T10:00:00+08:00",
+  "seed": 20261209,
+  "actualStartedAt": "2026-12-09T10:25:11.078371+00:00",
+  "backendSourceSha256": "70d20493e1553e0e5961898d74e582bf004b0413f68b1f44671c15b598b00897",
+  "evaluatorSha256": "6ab0df65c80494ac6ed2556f2b496f5c570d863295cc1eb7fff3e21b43a19279",
+  "mode": "answer",
+  "liveProviderEnabled": true,
+  "transport": "real ASGI public API; no TCP/UI",
+  "clockControl": "absolute source versions and fixed logical evalNow; wall-clock telemetry remains real; no relative-date scoring",
+  "limitations": [
+    "small reference corpus, not thousands of real enterprise PDFs",
+    "no real-user access control test",
+    "semantic verdicts require separate claim/citation review",
+    "configured model recorded; downstream served-model identity not exposed by existing adapter"
+  ],
+  "status": "finished",
+  "actualFinishedAt": "2026-12-09T10:27:16.196339+00:00",
+  "episodes": 50,
+  "attemptedQuestions": 54,
+  "providerAttempts": 54,
+  "semanticVerdict": "pending_separate_review"
+}

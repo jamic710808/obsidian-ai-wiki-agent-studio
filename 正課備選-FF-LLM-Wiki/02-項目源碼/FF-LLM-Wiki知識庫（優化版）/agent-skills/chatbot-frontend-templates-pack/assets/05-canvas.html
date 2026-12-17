@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 畫布協作 · Chat Templates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 左:窄對話列;右:畫布 */
+.chat-col { width: 400px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--bg); }
+.chat-col .thread { padding: 20px 18px; gap: 20px; }
+.chat-col .composer { padding: 8px 14px 14px; }
+.canvas { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
+.cv-head { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px; border-bottom: 1px solid var(--border); flex: none; }
+.cv-title { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.cv-title .doc-ico { width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft); display: grid; place-items: center; font-size: 12px; }
+.cv-saved { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+.versions { display: flex; gap: 4px; margin-left: auto; }
+.versions button {
+  font-family: var(--mono); font-size: 10.5px; color: var(--dim);
+  background: none; border: 1px solid var(--border); border-radius: 99px; padding: 4px 11px;
+  transition: all .15s;
+}
+.versions button:hover { border-color: var(--border-hi); color: var(--ink); }
+.versions button.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); font-weight: 500; }
+.cv-body { flex: 1; overflow-y: auto; }
+.doc { max-width: 720px; margin: 0 auto; padding: 44px 48px 80px; }
+.doc h1 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; }
+.doc .doc-meta { font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-bottom: 26px; }
+.doc h2 { font-size: 16px; font-weight: 600; margin: 26px 0 10px; }
+.doc p, .doc li { font-size: 13.5px; line-height: 1.9; color: var(--ink); }
+.doc ul { padding-left: 20px; margin: 8px 0; }
+.doc li { margin: 5px 0; }
+.doc .muted { color: var(--dim); }
+/* diff 高亮:AI 最近一次修改 */
+.diff-new { background: var(--accent-soft); border-bottom: 1.5px solid var(--accent); border-radius: 2px; padding: 0 2px; }
+.diff-block { position: relative; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 10px 14px; margin: 10px 0; }
+.diff-block::before {
+  content: '本輪修改'; position: absolute; top: -9px; right: 10px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--accent);
+  background: var(--surface); border: 1px solid var(--accent-line); border-radius: 99px; padding: 1px 8px;
+}
+/* 選中文本 → 浮動"只改這裡" */
+#sel-chip {
+  position: fixed; z-index: 50; display: none;
+  font-size: 12px; font-weight: 500; color: var(--accent-ink); background: var(--accent);
+  border: none; border-radius: 99px; padding: 6px 13px; box-shadow: var(--shadow); cursor: pointer;
+}
+/* 消息裡的"應用到畫布"標記 */
+.applied {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+  font-size: 11px; color: var(--accent); background: var(--accent-soft);
+  border: 1px solid var(--accent-line); border-radius: 99px; padding: 3px 10px;
+}
+</style>
+</head>
+<body data-ai-name="寫作助手">
+<div class="app">
+
+  <div class="chat-col">
+    <header class="topbar" style="background:var(--bg)">
+      <div class="crumb"><a href="index.html">模板庫</a> / <b>05 畫布協作</b></div>
+      <div class="tb-spacer"></div>
+      <button class="tb-btn" id="theme-toggle" data-silent="1"></button>
+    </header>
+
+    <div class="thread-wrap">
+      <div class="thread" id="thread">
+        <div class="msg user">
+          <div class="ava">你</div>
+          <div class="body"><div class="who">你 <span class="t">14:02</span></div>
+            <div class="prose">幫我把 AI 客服技術方案的調研寫成一頁紙文檔,我要拿去開會。</div>
+          </div>
+        </div>
+        <div class="msg ai">
+          <div class="ava">AI</div>
+          <div class="body"><div class="who">寫作助手 <span class="t">14:02</span></div>
+            <div class="prose"><p>好,初稿已生成在右側畫布(v1)。結構:結論先行 → 兩條路線 → 建議。你可以直接圈選任何一段讓我單獨改。</p></div>
+            <span class="applied">✓ 已生成 v1</span>
+          </div>
+        </div>
+        <div class="msg user">
+          <div class="ava">你</div>
+          <div class="body"><div class="who">你 <span class="t">14:06</span></div>
+            <div class="prose">開會的人只關心錢,加一段成本對比,放在建議前面。</div>
+          </div>
+        </div>
+        <div class="msg ai">
+          <div class="ava">AI</div>
+          <div class="body"><div class="who">寫作助手 <span class="t">14:06</span></div>
+            <div class="prose"><p>已加"三、成本對比"一節(v2 → v3),用了區間口徑並標註了數據來源年份。改動處在畫布裡有<span class="diff-new">綠色標記</span>,確認沒問題後標記會在下次編輯時消失。</p></div>
+            <span class="applied">✓ 已應用到畫布 · v3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="inner">
+        <div class="c-box">
+          <textarea rows="1" placeholder="繼續修改文檔,或圈選畫布文字後說“只改這裡”…"></textarea>
+          <button class="send" data-silent="1">↑</button>
+        </div>
+        <div class="c-hint">在右側畫布 <b>圈選文字</b>,可對選中段落單獨下指令</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <div class="cv-head">
+      <div class="cv-title"><span class="doc-ico">📄</span>AI 客服技術方案 · 一頁紙<span class="cv-saved" id="saved">已自動保存 14:06</span></div>
+      <div class="versions" id="versions">
+        <button data-v="1">v1</button><button data-v="2">v2</button><button data-v="3" class="on">v3 · 當前</button>
+      </div>
+      <button class="tb-btn" style="margin-left:10px">導出 ⭳</button>
+    </div>
+    <div class="cv-body">
+      <div class="doc" id="doc"></div>
+    </div>
+  </div>
+
+</div>
+<button id="sel-chip">✎ 只改這裡</button>
+
+<script src="shared.js"></script>
+<script>
+CT.init();
+
+/* ---------------- 版本內容 ---------------- */
+const V1 = `
+<h1>AI 客服技術方案(調研一頁紙)</h1>
+<div class="doc-meta">v1 · 初稿 · 2026-07-15 14:02</div>
+<h2>一、結論</h2>
+<p>2026 年做 AI 客服,按"答問題"與"辦事情"分兩條路線。多數團隊應從問答型起步,三個月後基於真實問題分佈決策是否投入辦事型。</p>
+<h2>二、兩條路線</h2>
+<ul>
+<li><strong>路線 A · RAG 問答型:</strong>混合檢索 + 引用溯源 + 低置信轉人工,2~4 周可上線;</li>
+<li><strong>路線 B · Agent 辦事型:</strong>接管退款、改地址類工單,須配執行鏈路可視化與人工審批卡點,週期 2~3 個月。</li>
+</ul>
+<h2>三、建議</h2>
+<p>先上路線 A 積累真實問題分佈;溯源能力按合規准入項建設,不要當加分項。</p>`;
+
+const V2 = V1.replace('v1 · 初稿 · 2026-07-15 14:02', 'v2 · 結構調整 · 2026-07-15 14:05')
+  .replace('<h2>三、建議</h2>', '<h2>三、成本對比(草)</h2><p class="muted">(待補充具體數字)</p><h2>四、建議</h2>');
+
+const V3 = `
+<h1>AI 客服技術方案(調研一頁紙)</h1>
+<div class="doc-meta">v3 · 當前版本 · 2026-07-15 14:06</div>
+<h2>一、結論</h2>
+<p>2026 年做 AI 客服,按"答問題"與"辦事情"分兩條路線。多數團隊應從問答型起步,三個月後基於真實問題分佈決策是否投入辦事型。</p>
+<h2>二、兩條路線</h2>
+<ul>
+<li><strong>路線 A · RAG 問答型:</strong>混合檢索 + 引用溯源 + 低置信轉人工,2~4 周可上線;</li>
+<li><strong>路線 B · Agent 辦事型:</strong>接管退款、改地址類工單,須配執行鏈路可視化與人工審批卡點,週期 2~3 個月。</li>
+</ul>
+<div class="diff-block">
+<h2 style="margin-top:0">三、成本對比(首年,含人力)</h2>
+<ul>
+<li>路線 A:<strong>¥15~20 萬</strong> —— 後端 ×1.5 人月/季 + 向量庫與模型調用;</li>
+<li>路線 B:<strong>¥45~60 萬</strong> —— 團隊 3 人以上,大頭在工單系統聯調與風控卡點;</li>
+<li>參照:採購 SaaS 約 ¥30 萬/年,但存在知識黑盒與遷移成本(數據口徑:2025-2026 公開報告)。</li>
+</ul>
+</div>
+<h2>四、建議</h2>
+<p>先上路線 A 積累真實問題分佈;溯源能力按合規准入項建設,不要當加分項。</p>`;
+
+const DOCS = { 1: V1, 2: V2, 3: V3 };
+const docEl = document.getElementById('doc');
+docEl.innerHTML = V3;
+
+document.getElementById('versions').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]');
+  if (!b) return;
+  document.querySelectorAll('.versions button').forEach(x => x.classList.toggle('on', x === b));
+  docEl.style.opacity = '0';
+  setTimeout(() => { docEl.innerHTML = DOCS[b.dataset.v]; docEl.style.opacity = ''; }, 140);
+  docEl.style.transition = 'opacity .14s';
+});
+
+/* ---------------- 圈選 → 只改這裡 ---------------- */
+const chip = document.getElementById('sel-chip');
+let selText = '';
+document.querySelector('.cv-body').addEventListener('mouseup', () => {
+  setTimeout(() => {
+    const sel = getSelection();
+    selText = sel ? sel.toString().trim() : '';
+    if (selText.length > 3 && sel.rangeCount) {
+      const r = sel.getRangeAt(0).getBoundingClientRect();
+      chip.style.left = Math.max(12, r.left + r.width / 2 - 46) + 'px';
+      chip.style.top = (r.top - 40) + 'px';
+      chip.style.display = 'block';
+    } else chip.style.display = 'none';
+  }, 10);
+});
+document.addEventListener('mousedown', e => { if (e.target !== chip) chip.style.display = 'none'; });
+chip.addEventListener('click', () => {
+  chip.style.display = 'none';
+  const thread = document.getElementById('thread');
+  const u = CT.userMsg('只改這段:「' + selText.slice(0, 40) + (selText.length > 40 ? '…' : '') + '」→ 語氣再簡潔一點');
+  thread.appendChild(u);
+  const ai = CT.aiMsg('寫作助手');
+  thread.appendChild(ai);
+  document.querySelector('.chat-col .thread-wrap').scrollTop = 1e6;
+  CT.stream(ai.querySelector('.prose'),
+    '<p>收到,只重寫選中段落、其餘不動。真實實現裡:選區偏移量 + 指令一起發給模型,返回 patch 後畫布局部替換並打上 diff 標記。</p>',
+    { cps: 120, follow: false });
+});
+
+CT.demoReply = () => '<p>演示環境:真實實現裡,這條指令會生成對畫布的增量修改(patch),右側文檔局部更新並出現綠色 diff 標記,版本號 +1。</p>';
+</script>
+</body>
+</html>

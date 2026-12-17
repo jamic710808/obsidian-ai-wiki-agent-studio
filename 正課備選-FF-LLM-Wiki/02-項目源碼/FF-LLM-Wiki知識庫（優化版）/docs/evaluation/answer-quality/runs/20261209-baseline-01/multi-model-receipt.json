@@ -1,0 +1,102 @@
+{
+  "multi_model_receipt": {
+    "mode": "verification",
+    "mode_source": "automatic",
+    "level": "L1",
+    "roster": {
+      "source": "ocx_runtime",
+      "checked_at": "2026-12-09T09:42:54.317354Z",
+      "chosen": [
+        "alibaba-token-plan/deepseek-v4.1-flash-1017",
+        "alibaba-token-plan/qwen3.8-flash",
+        "alibaba-token-plan/qwen3.8-max",
+        "alibaba-token-plan/qwen4-max",
+        "Tongba/glm-5.3-flash"
+      ],
+      "session_surface": "verified",
+      "unregistered_chosen": [],
+      "uncalibrated_chosen": [
+        "alibaba-token-plan/deepseek-v4.1-flash-1017",
+        "alibaba-token-plan/qwen3.8-flash",
+        "alibaba-token-plan/qwen4-max",
+        "Tongba/glm-5.3-flash"
+      ]
+    },
+    "ownership": {
+      "main_model": "unverified",
+      "main_model_source": "unverified",
+      "default_deputy": "alibaba-token-plan/qwen3.8-max",
+      "deputy_source": "first_eligible_chosen",
+      "auxiliary_pool": [
+        "alibaba-token-plan/deepseek-v4.1-flash-1017",
+        "alibaba-token-plan/qwen3.8-flash",
+        "alibaba-token-plan/qwen4-max",
+        "Tongba/glm-5.3-flash"
+      ]
+    },
+    "task_features": {
+      "complexity": 1,
+      "uncertainty": 1,
+      "impact": 0,
+      "verification": 1,
+      "decomposition_value": 1,
+      "total": 4
+    },
+    "roles": [
+      {
+        "role": "source-oracle-review",
+        "requested_model": "alibaba-token-plan/qwen3.8-max",
+        "requested_reasoning_effort": "unverified",
+        "resolved_provider": "openai (runtime wrapper; downstream provider not inferred)",
+        "resolved_model_raw": "alibaba-token-plan/qwen3.8-max",
+        "resolved_model": "alibaba-token-plan/qwen3.8-max",
+        "attribution": "runtime_metadata",
+        "provider_identity_conflict": null,
+        "child_thread_id": "01a25a24-a022-7401-b186-b2e69f01bcad",
+        "turn_id": "01a25a24-a02f-7a01-9446-0e50bb3520c6",
+        "provider_request_count": "unverified",
+        "transient_error_count": "unverified",
+        "roster_selected": true,
+        "spawn_accepted": true,
+        "provider_succeeded": true,
+        "served_model": "unverified",
+        "reason": "Read-only source truth and blinded result review; main model retained final adjudication responsibility.",
+        "resolved_reasoning_effort": "xhigh"
+      },
+      {
+        "role": "blind-semantic-review",
+        "requested_model": "alibaba-token-plan/qwen3.8-max",
+        "requested_reasoning_effort": "unverified",
+        "resolved_provider": "openai (runtime wrapper; downstream provider not inferred)",
+        "resolved_model_raw": "alibaba-token-plan/qwen3.8-max",
+        "resolved_model": "alibaba-token-plan/qwen3.8-max",
+        "attribution": "runtime_metadata",
+        "provider_identity_conflict": null,
+        "child_thread_id": "01a25a24-a022-7401-b186-b2e69f01bcad",
+        "turn_id": "01a25a2f-3c67-76d0-8242-62ac94ae2e8e",
+        "provider_request_count": "unverified",
+        "transient_error_count": "unverified",
+        "roster_selected": true,
+        "spawn_accepted": true,
+        "provider_succeeded": true,
+        "served_model": "unverified",
+        "reason": "Read-only source truth and blinded result review; main model retained final adjudication responsibility.",
+        "resolved_reasoning_effort": "xhigh"
+      }
+    ],
+    "independence": {
+      "author_family": "OpenAI GPT",
+      "final_reviewer_family": "Qwen",
+      "cross_family_review": true,
+      "family_diversity": 2,
+      "transport_diversity": 1,
+      "identity_basis": "runtime routed model metadata; downstream served identity unverified"
+    },
+    "agents_completed": 1,
+    "verification": "Main reviewed all 50 final answers, actual evidence and prior-turn context; 12 baseline answers received blind secondary review; 14 evaluator controls, lint, corpus and project-data checks passed.",
+    "conflicts": "No unresolved core source conflict. Main separately flagged an unsupported payment-close instruction in serial-2 Q-011, outside the blind serial-1 review packet.",
+    "fallbacks": "none",
+    "review_packet_sha256": "c4057b8fa3fecf67951bf9325c9a4adfeb3c078a345f863a89bb6ddd51081e92",
+    "raw_episodes_sha256": "daa7fdab0762d52511d5344be17cf5d477bf4bd7871d74c1ab0b0cfca61d80f8"
+  }
+}

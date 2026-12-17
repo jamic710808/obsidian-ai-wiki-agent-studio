@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "接著，小艾不會偷懶把原檔換個名字照抄，而是按主題編譯成真正的 wiki 知識頁，順手更新目錄 index.md 和日誌 log.md。更重要的是，事實、推斷和未知分開寫，查不到就誠實說不知道。",
+  "responseId": "resp_Ew5hiH42qA6H88Rppp1Ej",
+  "durationSeconds": 21.839,
+  "audioSha256": "efb109be43aa8c035cb17bd41d49fc9016759ccb324514d7635d5a7af8a78505"
+}

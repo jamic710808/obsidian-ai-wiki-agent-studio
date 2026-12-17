@@ -1,0 +1,49 @@
+# 敏感憑證與環境設定（嚴禁上傳）
+.env
+.env.local
+.env.*.local
+*.key
+**/data/ai-vault/
+**/data/ai-vault/**
+**/ai-vault/
+
+# 作業系統與暫存檔
+__MACOSX/
+.DS_Store
+Thumbs.db
+._*
+*.log
+*.tmp
+
+# Python / Node 相依與建置暫存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+build/
+.vite/
+
+# SQLite 運行時暫存檔
+*.db-wal
+*.db-shm
+
+# 影音製作可重算大型中間產物（保留最終成片 MP4 與封面圖）
+FF-LLM-Wiki_介紹影片/renders/older versions/
+FF-LLM-Wiki_介紹影片/renders/FF-LLM-Wiki_純配樂備援_FINAL.mp4
+FF-LLM-Wiki_介紹影片/assets/audio/
+FF-LLM-Wiki_介紹影片/assets/bgm/
+FF-LLM-Wiki_介紹影片/assets/sfx/
+FF-LLM-Wiki_介紹影片/assets/voice/raw/
+FF-LLM-Wiki_介紹影片/assets/voice/clean/
+FF-LLM-Wiki_介紹影片/assets/voice/paced/
+
+Obsidian_AI知識庫與Agent_動畫工坊/silent.mp4
+Obsidian_AI知識庫與Agent_動畫工坊/audio/mix-master.wav
+Obsidian_AI知識庫與Agent_動畫工坊/audio/bgm-warm.wav
+Obsidian_AI知識庫與Agent_動畫工坊/audio/raw/
+Obsidian_AI知識庫與Agent_動畫工坊/audio/*.mp3
+Obsidian_AI知識庫與Agent_動畫工坊/audio/*.wav
+Obsidian_AI知識庫與Agent_動畫工坊/render-ffmpeg.log

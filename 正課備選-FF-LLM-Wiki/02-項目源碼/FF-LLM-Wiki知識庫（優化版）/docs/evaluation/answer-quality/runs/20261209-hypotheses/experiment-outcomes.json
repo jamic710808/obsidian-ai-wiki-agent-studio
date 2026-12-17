@@ -1,0 +1,140 @@
+{
+  "method": "Y-model hypotheses, one-factor diagnostic stages, source and real-model evidence, revise failed explanations before final regression",
+  "methodAuthority": "/Users/mac/本地知識庫/01-底層方法論/學習成長/一堂科學理念課：Y模型與科學成事道路.md",
+  "runs": [
+    {
+      "runId": "20261209-h1-version",
+      "episodes": 8,
+      "submittedQuestions": 10,
+      "providerRequests": 9,
+      "sourceSha256": "c2634ad55ab9ce86c18139c63bbe4a40682df8a0a86cf09eb2f5667967668fe6",
+      "rawEpisodesSha256": "f4bd2a0b0ffcaab2c9a04eb7b092e8c4b1ee5f05d4ab208d6ccc049a4d5d9ce1"
+    },
+    {
+      "runId": "20261209-h1-direction",
+      "episodes": 4,
+      "submittedQuestions": 6,
+      "providerRequests": 5,
+      "sourceSha256": "86e9413af289d228f755282d982c8314e798fc5d7bf01744506173f5f6be5e7f",
+      "rawEpisodesSha256": "c77d11953b4441aef749d59aeec3822d3ff52cede3616420454d426d92649cbc"
+    },
+    {
+      "runId": "20261209-h2-context",
+      "episodes": 8,
+      "submittedQuestions": 10,
+      "providerRequests": 10,
+      "sourceSha256": "5a46f166ce2364d9fda4872e924349bfbb857ccff3660aec2f1f82f5237eee4b",
+      "rawEpisodesSha256": "14e6e0f3ddfaabc0110c40c8d6be5f187577f1fbea720846dda05304de61b331"
+    },
+    {
+      "runId": "20261209-h3-retrieval",
+      "episodes": 4,
+      "submittedQuestions": 4,
+      "providerRequests": 4,
+      "sourceSha256": "d58a35e7053183846294f75847867b716986c0e3121d8895bc0abf1565fd9c70",
+      "rawEpisodesSha256": "b6b05ef5d7728d79714f16fdc1b5264c5a3b42110792686646d5bf291c7de32a"
+    },
+    {
+      "runId": "20261209-h1-retained-clause",
+      "episodes": 2,
+      "submittedQuestions": 2,
+      "providerRequests": 2,
+      "sourceSha256": "192f97117e64c34fd4a92e435ee3e8f367369778298bf76af3fd8b0c3d46dfaf",
+      "rawEpisodesSha256": "3427b8712aad15e37aa53f09918601286dfc1f7f81cf3124245bfb9967ab418d"
+    },
+    {
+      "runId": "20261209-fixed-01",
+      "episodes": 50,
+      "submittedQuestions": 54,
+      "providerRequests": 54,
+      "sourceSha256": "8c7d5fbc9db7178ebbf87763b3af439eb901e7a270fb0591289e9ee9ac48637e",
+      "rawEpisodesSha256": "cfc954c712e53875a641e28591f2ed1205071cba1dc501e93a79db574a04a022"
+    },
+    {
+      "runId": "20261209-h3-paraphrase-before",
+      "episodes": 1,
+      "submittedQuestions": 1,
+      "providerRequests": 1,
+      "sourceSha256": "8c7d5fbc9db7178ebbf87763b3af439eb901e7a270fb0591289e9ee9ac48637e",
+      "rawEpisodesSha256": "461b601ee8368acd98f67be38de7f45494c8f4edc805a07c50c31a3d630261a7"
+    },
+    {
+      "runId": "20261209-fixed-02",
+      "episodes": 50,
+      "submittedQuestions": 54,
+      "providerRequests": 54,
+      "sourceSha256": "70d20493e1553e0e5961898d74e582bf004b0413f68b1f44671c15b598b00897",
+      "rawEpisodesSha256": "0f721a9f2e5eb559a3f4d6cb5cab19fabd2fafba05d77699a221880744120c33"
+    },
+    {
+      "runId": "20261209-h3-paraphrase-after",
+      "episodes": 3,
+      "submittedQuestions": 3,
+      "providerRequests": 3,
+      "sourceSha256": "70d20493e1553e0e5961898d74e582bf004b0413f68b1f44671c15b598b00897",
+      "rawEpisodesSha256": "bf89bb46c06ce20252a4f90a87cbeda1ef415062658f3e461c48fa969ab72320"
+    }
+  ],
+  "submittedQuestions": 144,
+  "providerRequests": 142,
+  "tokenUsage": null,
+  "budgetQuestions": 144,
+  "outcomes": [
+    {
+      "id": "H1",
+      "status": "supported_with_revised_boundary",
+      "evidence": "Version-only Q-031/F-001 became explicit 30/20; M follow-ups still failed. Source revision 2.0 differs from knowledge release 1.1.",
+      "failedAttempt": "h1-version M-001 reversed a supersedes direction; h1-direction made identity/direction explicit.",
+      "revisedBoundary": "h3-retrieval Q-011 wrongly refused inventory release after document-level invalidation. Retained unchanged clauses must be assessed within the accepted knowledge unit; h1-retained-clause Q-011 passed."
+    },
+    {
+      "id": "H2",
+      "status": "supported_for_tested_followups",
+      "evidence": "h1-direction M-002 had no evidence; h2-context retrieved the actual return-window definitions and answered 7 natural days. M-001 became specific to cancellation 30 minutes.",
+      "revisedBoundary": "Full questions starting with 那/之前/原來/這個月 must switch topics; failing counterexamples were added and then passed. Bound: short follow-ups and the last four prior user messages."
+    },
+    {
+      "id": "H3",
+      "status": "supported_for_tested_retrieval_gaps",
+      "evidence": "Three-character FTS had zero hits for Q-003 and I-002; two-character title/summary candidates with ranking bring direct definitions into top8. F-003 compensation also recalled.",
+      "alternativeNotUsed": "No synonym table, graph database or model switch needed for these cases.",
+      "costBoundary": "Supplemental LIKE scans matching title/summary and scores at most96 candidates. Larger-corpus latency and candidate-cap recall remain unverified."
+    },
+    {
+      "id": "H3b",
+      "status": "supported_for_tested_paraphrase",
+      "evidence": "P-002 actual pre-fix answer omitted usable price and the four-condition rule; multiplying lexical relevance by distinct query-facet coverage restored the rule without adding synonyms. The final core20 repeated twice and10concurrent remained correct.",
+      "scope": "P-002 became a tuning example after this diagnosis, not an untouched final holdout."
+    }
+  ],
+  "independentReviewDisposition": {
+    "initialRetrievalRole": "deadline reached; closed before completed review; not counted as validation",
+    "codeReview": "completed on the earlier H1/H2 revision only, saved as independent-review.json",
+    "accepted": "Prefix false positives reproduced and fixed with tests.",
+    "qualified": "Global document supersedes cannot imply every retained clause is invalid; narrowed metadata to per-knowledge evidence retention.",
+    "notTreatedAsCurrentFailure": "accepted_at is NOT NULL in current schema; same-time release ordering remains an untested boundary, not proof of current failure."
+  },
+  "remaining": [
+    "real representative enterprise PDFs and end-to-end compilation",
+    "long multi-turn histories and broad paraphrases outside tuned cases",
+    "source conflicts with no defined precedence",
+    "user authorization",
+    "sustained production load"
+  ],
+  "finalRun": "20261209-fixed-02",
+  "budgetRevision": {
+    "original": 90,
+    "revised": 144,
+    "reason": "Transfer check found P-002 lost the sellable-rule evidence after short-term reranking. Added a failing regression, query-facet coverage ranking and a new full two-serial-plus-ten-concurrent regression. Original runs retained."
+  },
+  "supplementalFindings": [
+    "Q-021 reference recovery sequence lacks raw-source support; do not score against an ungrounded oracle.",
+    "Q-026 overstates the causal effect of separate ledgers; only partial correctness/citation support, further improvement remains."
+  ],
+  "finalChecks": {
+    "backendTests": 38,
+    "lint": "passed",
+    "corpusHashes": "72/72 unchanged",
+    "coreFinalAnswersReviewed": 50
+  }
+}

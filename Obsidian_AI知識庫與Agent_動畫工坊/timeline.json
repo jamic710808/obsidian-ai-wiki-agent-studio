@@ -1,0 +1,608 @@
+{
+  "schema": "code-animation/v1",
+  "locked": true,
+  "filmSha256": "651a17813b9f08d7b74548b3491ab267d91bb87b89cc660edc7518f801c645da",
+  "assetSha256": {
+    "audio/opening-amnesia.wav": "3c6a811752b704bbfc4e1e747c65acd905ab8b5fa60f29943b2a911bf732d522",
+    "audio/chaos-folders.wav": "852930fd1bf503a93c7ea411825dec85191bfcc23d472b15401a2b1a28675235",
+    "audio/house-rules.wav": "0f2b4624802c808dfb76f01fd2bf56548b2114bab90ebd361eafbf7e0b5aa44a",
+    "audio/immutable-raw.wav": "9fe081645bd2946448c29c20c322990d8746c3ef6d95b516f72c9749897dd8b9",
+    "audio/compile-wiki.wav": "efb109be43aa8c035cb17bd41d49fc9016759ccb324514d7635d5a7af8a78505",
+    "audio/graph-truth.wav": "13ba15642ce77468e2a3564c2f71da6baee6595c994c63dea05b75a9e8dbab6e",
+    "audio/real-task-pivot.wav": "6833c107c501a64ba057cdc824c2ca252a9be1e938aee31237734d640bda784c",
+    "audio/curated-deposit.wav": "61947da0576d06824f5d616f0f7711a2e20485036f394bc3cb3cddac0c7bd40c",
+    "audio/monday-magic.wav": "8fa73de7c5e904805b95f18b8f90ec99e0e0fba96bc8c3d90c3e39a9f925ead6",
+    "audio/bgm-warm.wav": "48b08daf7f7de0eb63f329d0c7b11f30a1b21c89b29baf6ad648972dddb6d780",
+    "audio/sfx-pop.wav": "d670e9f841835217d403edf8be37c7f0cec36f31c798c78fdf85f7978953beeb",
+    "audio/sfx-lock.wav": "92bf2fa9d88263afcc2a1de424e05a267ca5af6943b4adde7deb9fb94f756984",
+    "audio/sfx-stamp.wav": "dc97902ef88fb1d0e0639e8f8e3474cbe6210fd2b29f2e640f6ab310a999f48e",
+    "audio/sfx-chime.wav": "002d0adddce58195512bcf8fa1205674aed76091faa0e74d50f8b480f27184f2"
+  },
+  "title": "別再逼 AI 靠通靈上班了：阿哲與小艾的知識庫搬家記",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "totalFrames": 5491,
+  "durationSeconds": 183.03333333333333,
+  "seed": 202612,
+  "scenes": [
+    {
+      "id": "opening-amnesia",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "goldfish-amnesia",
+          "effect": "sketch-reveal"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "週一早上的「失憶搭檔」",
+      "visualSeconds": 10.5,
+      "leadSeconds": 0.35,
+      "tailSeconds": 0.65,
+      "narration": "有沒有覺得，你的 AI 助手很像那種超熱情、但每天早上都會失憶的新同事？昨天才對好細節，今天一開新視窗，他又滿臉真誠地說：沒關係，我幫你現場猜一個。",
+      "voice": "audio/opening-amnesia.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 0,
+      "durationFrames": 544,
+      "endFrame": 544,
+      "voiceStartFrame": 11,
+      "voiceFrames": 513
+    },
+    {
+      "id": "chaos-folders",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "folder-avalanche",
+          "effect": "page-wipe"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "不是 AI 變笨，是資料住得像倉庫",
+      "visualSeconds": 10.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.6,
+      "narration": "其實不是 AI 變笨，而是我們的資料散落在各個角落。每次提問，都像臨時把他丟進沒貼標籤的倉庫，逼他邊翻邊猜，猜錯了我們還得自己重貼三遍聊天紀錄。",
+      "voice": "audio/chaos-folders.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 544,
+      "durationFrames": 528,
+      "endFrame": 1072,
+      "voiceStartFrame": 553,
+      "voiceFrames": 501
+    },
+    {
+      "id": "house-rules",
+      "visual": {
+        "subject": {
+          "id": "vault-study",
+          "type": "study-house"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "build-vault",
+          "effect": "blueprint-draw"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "蓋一座共用的本地書房",
+      "visualSeconds": 12.0,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "解法其實很生活化：幫你和 Agent 蓋一座共用的本地書房。用 Obsidian 打開同一個資料夾，門口掛上 Agent.md 當家規。每次開工前，小艾得先讀規矩，才知道哪裡能改、哪裡只能看。",
+      "voice": "audio/house-rules.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 1072,
+      "durationFrames": 591,
+      "endFrame": 1663,
+      "voiceStartFrame": 1081,
+      "voiceFrames": 562
+    },
+    {
+      "id": "immutable-raw",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "lock-raw-glass",
+          "effect": "bounce-guard"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "原始檔上鎖，絕不偷改原稿",
+      "visualSeconds": 10.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.6,
+      "narration": "第一條鐵律讓人很安心：所有原始檔案都住進唯讀的 raw 資料夾。AI 可以仔細閱讀、提取重點，但絕對不能改寫你的原稿，就算編譯失手，原始證據永遠原封不動。",
+      "voice": "audio/immutable-raw.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 1663,
+      "durationFrames": 520,
+      "endFrame": 2183,
+      "voiceStartFrame": 1672,
+      "voiceFrames": 493
+    },
+    {
+      "id": "compile-wiki",
+      "visual": {
+        "subject": {
+          "id": "vault-study",
+          "type": "study-house"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "compile-bridge",
+          "effect": "stamp-link"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "編譯成主題頁，而非換名照抄",
+      "visualSeconds": 13.0,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "接著，小艾不會偷懶把原檔換個名字照抄，而是按主題編譯成真正的 wiki 知識頁，順手更新目錄 index.md 和日誌 log.md。更重要的是，事實、推斷和未知分開寫，查不到就誠實說不知道。",
+      "voice": "audio/compile-wiki.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 2183,
+      "durationFrames": 685,
+      "endFrame": 2868,
+      "voiceStartFrame": 2192,
+      "voiceFrames": 656
+    },
+    {
+      "id": "graph-truth",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "graph-sign-joke",
+          "effect": "constellation-open"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "圖譜有線，不等於讀過正文",
+      "visualSeconds": 11.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "很多人打開 Obsidian，最愛先欣賞華麗的知識圖譜。但這裡有個溫馨提醒：圖譜有線，不等於 Agent 讀過正文。真正靠譜的工作流，是先看索引、按需讀正文，必要時精準回頭核對原文。",
+      "voice": "audio/graph-truth.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 2868,
+      "durationFrames": 588,
+      "endFrame": 3456,
+      "voiceStartFrame": 2877,
+      "voiceFrames": 559
+    },
+    {
+      "id": "real-task-pivot",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "friday-8min-pivot",
+          "effect": "card-curate"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "週五臨時砍成 8 分鐘，終於懂取捨",
+      "visualSeconds": 13.0,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "等到真的要交稿、老闆臨時把簡報砍成八分鐘，這座書房的威力就出來了。你只要口述目標和限制，小艾會只取真正需要的知識頁重新取捨，每個建議都附出處，不再只是把標題改短敷衍你。",
+      "voice": "audio/real-task-pivot.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 3456,
+      "durationFrames": 662,
+      "endFrame": 4118,
+      "voiceStartFrame": 3465,
+      "voiceFrames": 633
+    },
+    {
+      "id": "curated-deposit",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "sieve-deposit",
+          "effect": "bubble-filter"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "挑重點沉澱，不把聊天全倒進去",
+      "visualSeconds": 11.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "任務完成後，也別把整段聊天全倒進知識庫。我們只讓小艾列出最小保存清單，經你點頭，把真正確認過的成果和一條寶貴經驗沉澱下來，知識庫才會越用越俐落，而不是越存越胖。",
+      "voice": "audio/curated-deposit.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 4118,
+      "durationFrames": 658,
+      "endFrame": 4776,
+      "voiceStartFrame": 4127,
+      "voiceFrames": 629
+    },
+    {
+      "id": "monday-magic",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "monday-highfive",
+          "effect": "warm-outro"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "下週一新開視窗，記憶依然在線",
+      "visualSeconds": 13.5,
+      "leadSeconds": 0.35,
+      "tailSeconds": 1.35,
+      "narration": "最療癒的時刻，是下週一新開一個空白視窗。你不必再複製貼上舊對話，小艾只要讀回書房裡的規則、索引和紀錄，就能立刻接手下一步。把記憶留在檔案裡，讓 AI 真正成為越合作越懂你的長跑夥伴。",
+      "voice": "audio/monday-magic.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 4776,
+      "durationFrames": 715,
+      "endFrame": 5491,
+      "voiceStartFrame": 4787,
+      "voiceFrames": 663
+    }
+  ],
+  "captions": [
+    {
+      "text": "有沒有覺得，",
+      "startFrame": 11,
+      "endFrame": 53
+    },
+    {
+      "text": "你的 AI 助手很像那種超熱情、但每天早上都會失憶的",
+      "startFrame": 53,
+      "endFrame": 233
+    },
+    {
+      "text": "新同事？",
+      "startFrame": 233,
+      "endFrame": 261
+    },
+    {
+      "text": "昨天才對好細節，",
+      "startFrame": 261,
+      "endFrame": 316
+    },
+    {
+      "text": "今天一開新視窗，",
+      "startFrame": 316,
+      "endFrame": 371
+    },
+    {
+      "text": "他又滿臉真誠地說：沒關係，",
+      "startFrame": 371,
+      "endFrame": 462
+    },
+    {
+      "text": "我幫你現場猜一個。",
+      "startFrame": 462,
+      "endFrame": 524
+    },
+    {
+      "text": "其實不是 AI 變笨，",
+      "startFrame": 553,
+      "endFrame": 630
+    },
+    {
+      "text": "而是我們的資料散落在各個角落。",
+      "startFrame": 630,
+      "endFrame": 734
+    },
+    {
+      "text": "每次提問，",
+      "startFrame": 734,
+      "endFrame": 769
+    },
+    {
+      "text": "都像臨時把他丟進沒貼標籤的倉庫，",
+      "startFrame": 769,
+      "endFrame": 880
+    },
+    {
+      "text": "逼他邊翻邊猜，",
+      "startFrame": 880,
+      "endFrame": 929
+    },
+    {
+      "text": "猜錯了我們還得自己重貼三遍聊天紀錄。",
+      "startFrame": 929,
+      "endFrame": 1054
+    },
+    {
+      "text": "解法其實很生活化：幫你和 Agent 蓋一座共用的本",
+      "startFrame": 1081,
+      "endFrame": 1233
+    },
+    {
+      "text": "地書房。",
+      "startFrame": 1233,
+      "endFrame": 1257
+    },
+    {
+      "text": "用 Obsidian 打開同一個資料夾，",
+      "startFrame": 1257,
+      "endFrame": 1374
+    },
+    {
+      "text": "門口掛上 Agent.md 當家規。",
+      "startFrame": 1374,
+      "endFrame": 1479
+    },
+    {
+      "text": "每次開工前，",
+      "startFrame": 1479,
+      "endFrame": 1514
+    },
+    {
+      "text": "小艾得先讀規矩，",
+      "startFrame": 1514,
+      "endFrame": 1561
+    },
+    {
+      "text": "才知道哪裡能改、哪裡只能看。",
+      "startFrame": 1561,
+      "endFrame": 1643
+    },
+    {
+      "text": "第一條鐵律讓人很安心：所有原始檔案都住進唯讀的",
+      "startFrame": 1672,
+      "endFrame": 1821
+    },
+    {
+      "text": "raw 資料夾。",
+      "startFrame": 1821,
+      "endFrame": 1873
+    },
+    {
+      "text": "AI 可以仔細閱讀、提取重點，",
+      "startFrame": 1873,
+      "endFrame": 1970
+    },
+    {
+      "text": "但絕對不能改寫你的原稿，",
+      "startFrame": 1970,
+      "endFrame": 2048
+    },
+    {
+      "text": "就算編譯失手，",
+      "startFrame": 2048,
+      "endFrame": 2094
+    },
+    {
+      "text": "原始證據永遠原封不動。",
+      "startFrame": 2094,
+      "endFrame": 2165
+    },
+    {
+      "text": "接著，",
+      "startFrame": 2192,
+      "endFrame": 2212
+    },
+    {
+      "text": "小艾不會偷懶把原檔換個名字照抄，",
+      "startFrame": 2212,
+      "endFrame": 2322
+    },
+    {
+      "text": "而是按主題編譯成真正的 wiki 知識頁，",
+      "startFrame": 2322,
+      "endFrame": 2465
+    },
+    {
+      "text": "順手更新目錄 index.md 和日誌 log.md。",
+      "startFrame": 2465,
+      "endFrame": 2650
+    },
+    {
+      "text": "更重要的是，",
+      "startFrame": 2650,
+      "endFrame": 2691
+    },
+    {
+      "text": "事實、推斷和未知分開寫，",
+      "startFrame": 2691,
+      "endFrame": 2773
+    },
+    {
+      "text": "查不到就誠實說不知道。",
+      "startFrame": 2773,
+      "endFrame": 2848
+    },
+    {
+      "text": "很多人打開 Obsidian，",
+      "startFrame": 2877,
+      "endFrame": 2969
+    },
+    {
+      "text": "最愛先欣賞華麗的知識圖譜。",
+      "startFrame": 2969,
+      "endFrame": 3049
+    },
+    {
+      "text": "但這裡有個溫馨提醒：圖譜有線，",
+      "startFrame": 3049,
+      "endFrame": 3141
+    },
+    {
+      "text": "不等於 Agent 讀過正文。",
+      "startFrame": 3141,
+      "endFrame": 3233
+    },
+    {
+      "text": "真正靠譜的工作流，",
+      "startFrame": 3233,
+      "endFrame": 3289
+    },
+    {
+      "text": "是先看索引、按需讀正文，",
+      "startFrame": 3289,
+      "endFrame": 3362
+    },
+    {
+      "text": "必要時精準回頭核對原文。",
+      "startFrame": 3362,
+      "endFrame": 3436
+    },
+    {
+      "text": "等到真的要交稿、老闆臨時把簡報砍成八分鐘，",
+      "startFrame": 3465,
+      "endFrame": 3623
+    },
+    {
+      "text": "這座書房的威力就出來了。",
+      "startFrame": 3623,
+      "endFrame": 3714
+    },
+    {
+      "text": "你只要口述目標和限制，",
+      "startFrame": 3714,
+      "endFrame": 3797
+    },
+    {
+      "text": "小艾會只取真正需要的知識頁重新取捨，",
+      "startFrame": 3797,
+      "endFrame": 3932
+    },
+    {
+      "text": "每個建議都附出處，",
+      "startFrame": 3932,
+      "endFrame": 4000
+    },
+    {
+      "text": "不再只是把標題改短敷衍你。",
+      "startFrame": 4000,
+      "endFrame": 4098
+    },
+    {
+      "text": "任務完成後，",
+      "startFrame": 4127,
+      "endFrame": 4174
+    },
+    {
+      "text": "也別把整段聊天全倒進知識庫。",
+      "startFrame": 4174,
+      "endFrame": 4284
+    },
+    {
+      "text": "我們只讓小艾列出最小保存清單，",
+      "startFrame": 4284,
+      "endFrame": 4402
+    },
+    {
+      "text": "經你點頭，",
+      "startFrame": 4402,
+      "endFrame": 4441
+    },
+    {
+      "text": "把真正確認過的成果和一條寶貴經驗沉澱下來，",
+      "startFrame": 4441,
+      "endFrame": 4607
+    },
+    {
+      "text": "知識庫才會越用越俐落，",
+      "startFrame": 4607,
+      "endFrame": 4693
+    },
+    {
+      "text": "而不是越存越胖。",
+      "startFrame": 4693,
+      "endFrame": 4756
+    },
+    {
+      "text": "最療癒的時刻，",
+      "startFrame": 4787,
+      "endFrame": 4838
+    },
+    {
+      "text": "是下週一新開一個空白視窗。",
+      "startFrame": 4838,
+      "endFrame": 4933
+    },
+    {
+      "text": "你不必再複製貼上舊對話，",
+      "startFrame": 4933,
+      "endFrame": 5020
+    },
+    {
+      "text": "小艾只要讀回書房裡的規則、索引和紀錄，",
+      "startFrame": 5020,
+      "endFrame": 5159
+    },
+    {
+      "text": "就能立刻接手下一步。",
+      "startFrame": 5159,
+      "endFrame": 5231
+    },
+    {
+      "text": "把記憶留在檔案裡，",
+      "startFrame": 5231,
+      "endFrame": 5297
+    },
+    {
+      "text": "讓 AI 真正成為越合作越懂你的長跑夥伴。",
+      "startFrame": 5297,
+      "endFrame": 5450
+    }
+  ],
+  "captionTiming": "character-weighted-approximation",
+  "audioTracks": [
+    {
+      "file": "audio/bgm-warm.wav",
+      "startSeconds": 0.0,
+      "gain": 0.18
+    },
+    {
+      "file": "audio/sfx-pop.wav",
+      "startSeconds": 3.989,
+      "gain": 0.28
+    },
+    {
+      "file": "audio/sfx-lock.wav",
+      "startSeconds": 59.94,
+      "gain": 0.28
+    },
+    {
+      "file": "audio/sfx-stamp.wav",
+      "startSeconds": 84.64,
+      "gain": 0.3
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 151.743,
+      "gain": 0.26
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 172.547,
+      "gain": 0.3
+    }
+  ]
+}
