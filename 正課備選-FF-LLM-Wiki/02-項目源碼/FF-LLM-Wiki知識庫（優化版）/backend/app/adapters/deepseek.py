@@ -214,6 +214,30 @@ class DeepSeekClient:
         except httpx.HTTPError as exc:
             raise DeepSeekError("deepseek_unreachable", "無法連接 DeepSeek 回答服務") from exc
 
+    async def complete_text(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 2400,
+        timeout: int = 90,
+    ) -> str:
+        payload = {
+            "model": self.model_id,
+            "temperature": 0.1,
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        response = await self._post_json(payload, timeout=timeout)
+        try:
+            content = response["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise DeepSeekError("deepseek_invalid_response", "DeepSeek 返回格式異常") from exc
+        return str(content or "")
+
     async def _post_json(self, payload: dict, *, timeout: int) -> dict:
         try:
             async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=20)) as client:

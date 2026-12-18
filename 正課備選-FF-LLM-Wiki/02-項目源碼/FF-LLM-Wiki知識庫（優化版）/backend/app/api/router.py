@@ -12,8 +12,10 @@ from sqlalchemy.orm import Session
 
 from app.contracts.schemas import (
     AISettingsUpdate,
+    AnswerDistillRequest,
     AppearanceUpdate,
     CodexPollRequest,
+    ContradictionCheckRequest,
     ConversationCreate,
     DeepSeekSettingsUpdate,
     LogoutProviderRequest,
@@ -21,6 +23,7 @@ from app.contracts.schemas import (
     OAuthReplyRequest,
     OAuthStartRequest,
     QuestionCreate,
+    UrlImportRequest,
     WorkspaceCreate,
     WorkspaceDeleteRequest,
     WorkspaceUpdate,
@@ -28,7 +31,15 @@ from app.contracts.schemas import (
 from app.db.models import Answer, AnswerEvent, CompileEvent, CompileRun
 from app.db.session import get_db, session_factory
 from app.mcp import protocol as mcp_protocol
-from app.services import compilation, knowledge, obsidian_export, qa, settings, workspaces
+from app.services import (
+    compilation,
+    governance,
+    knowledge,
+    obsidian_export,
+    qa,
+    settings,
+    workspaces,
+)
 
 router = APIRouter()
 
@@ -175,6 +186,14 @@ async def import_sources(
     return await compilation.import_files(session, files)
 
 
+@router.post("/sources/import-url", status_code=202)
+async def import_source_url(
+    payload: UrlImportRequest,
+    session: Session = Depends(get_db),
+) -> dict:
+    return await compilation.import_url(session, payload.url, title=payload.title)
+
+
 @router.get("/compile-runs")
 def list_compile_runs(
     status: str | None = None,
@@ -288,6 +307,59 @@ async def _compile_event_stream(run_id: str, last_event_id: int) -> AsyncIterato
         await asyncio.sleep(0.25)
 
 
+@router.get("/governance/lint")
+def get_governance_lint(
+    project_id: str | None = Query(default=None, alias="projectId"),
+    session: Session = Depends(get_db),
+) -> dict:
+    return governance.lint_workspace(session, project_id=project_id)
+
+
+@router.post("/governance/lint/contradictions")
+async def post_governance_contradictions(
+    payload: ContradictionCheckRequest,
+    project_id: str | None = Query(default=None, alias="projectId"),
+    session: Session = Depends(get_db),
+) -> dict:
+    return await governance.detect_contradictions_with_ai(
+        session,
+        project_id=project_id,
+        max_pairs=payload.maxPairs,
+    )
+
+
+@router.get("/governance/snapshots")
+def get_governance_snapshots(
+    project_id: str | None = Query(default=None, alias="projectId"),
+    session: Session = Depends(get_db),
+) -> dict:
+    return governance.list_snapshots(session, project_id=project_id)
+
+
+@router.get("/governance/snapshots/diff")
+def get_governance_snapshots_diff(
+    from_snapshot_id: str = Query(..., alias="from", min_length=1),
+    to_snapshot_id: str = Query(..., alias="to", min_length=1),
+    project_id: str | None = Query(default=None, alias="projectId"),
+    session: Session = Depends(get_db),
+) -> dict:
+    return governance.diff_snapshots(
+        session,
+        from_snapshot_id,
+        to_snapshot_id,
+        project_id=project_id,
+    )
+
+
+@router.post("/governance/snapshots/{snapshot_id}/rollback")
+def post_governance_snapshot_rollback(
+    snapshot_id: str,
+    project_id: str | None = Query(default=None, alias="projectId"),
+    session: Session = Depends(get_db),
+) -> dict:
+    return governance.rollback_snapshot(session, snapshot_id, project_id=project_id)
+
+
 @router.get("/knowledge")
 def list_knowledge(
     query: str | None = None,
@@ -367,6 +439,23 @@ def get_answer(answer_id: str, session: Session = Depends(get_db)) -> dict:
 @router.post("/answers/{answer_id}/retry", status_code=202)
 async def retry_answer(answer_id: str, session: Session = Depends(get_db)) -> dict:
     return qa.retry_answer(session, answer_id)
+
+
+@router.post("/answers/{answer_id}/distill", status_code=201)
+def distill_answer(
+    answer_id: str,
+    payload: AnswerDistillRequest,
+    session: Session = Depends(get_db),
+) -> dict:
+    return governance.distill_answer_to_knowledge(
+        session,
+        answer_id,
+        title=payload.title,
+        domain=payload.domain,
+        summary=payload.summary,
+        markdown=payload.markdown,
+        publish_immediately=payload.publishImmediately,
+    )
 
 
 @router.get("/answers/{answer_id}/events")

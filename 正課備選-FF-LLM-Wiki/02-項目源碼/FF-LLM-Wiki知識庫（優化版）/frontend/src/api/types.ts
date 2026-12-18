@@ -386,3 +386,137 @@ export interface McpInfo {
   };
 }
 
+export interface ImportResponse {
+  runId: string | null;
+  items: Array<{
+    filename: string;
+    status: string;
+    message: string;
+    sourceId?: string;
+    sourceVersionId?: string;
+  }>;
+  acceptedCount: number;
+  failedCount: number;
+}
+
+export interface LintIssue {
+  issueId: string;
+  category:
+    | "missing_evidence"
+    | "broken_relation"
+    | "orphan_knowledge"
+    | "stale_source_version"
+    | "near_duplicate_title"
+    | "uncompiled_source"
+    | string;
+  severity: "error" | "warning" | "info";
+  objectType: "knowledge" | "relation" | "source";
+  objectId: string;
+  relatedObjectId?: string;
+  title: string;
+  message: string;
+  suggestion: string;
+}
+
+export interface LintReport {
+  projectId: string;
+  projectName: string;
+  snapshot: SnapshotSummary | null;
+  checkedAt: string;
+  healthScore: number;
+  stats: {
+    knowledgeCount: number;
+    relationCount: number;
+    sourceCount: number;
+    issueCount: number;
+    bySeverity: { error: number; warning: number; info: number };
+    byCategory: Record<string, number>;
+  };
+  issues: LintIssue[];
+}
+
+export interface ContradictionItem {
+  knowledgeIdA: string;
+  titleA: string;
+  knowledgeIdB: string;
+  titleB: string;
+  severity: "error" | "warning";
+  reason: string;
+  suggestion: string;
+}
+
+export interface ContradictionReport {
+  projectId: string;
+  snapshotId: string;
+  checkedPairs: number;
+  modelId: string | null;
+  checkedAt: string;
+  contradictions: ContradictionItem[];
+}
+
+export interface SnapshotListItem extends SnapshotSummary {
+  modelId: string | null;
+  isCurrent: boolean;
+}
+
+export interface SnapshotListResponse {
+  projectId: string;
+  projectName: string;
+  currentSnapshotId: string | null;
+  items: SnapshotListItem[];
+}
+
+export interface SnapshotDiffEntry {
+  knowledgeId: string;
+  title: string;
+  domain: string;
+  summary: string;
+}
+
+export interface SnapshotDiffModifiedEntry {
+  knowledgeId: string;
+  title: string;
+  previousTitle: string;
+  domain: string;
+  changedFields: string[];
+  previousSummary: string;
+  currentSummary: string;
+}
+
+export interface SnapshotDiffResponse {
+  projectId: string;
+  fromSnapshot: SnapshotSummary;
+  toSnapshot: SnapshotSummary;
+  counts: {
+    added: number;
+    removed: number;
+    modified: number;
+    relationsAdded: number;
+    relationsRemoved: number;
+  };
+  added: SnapshotDiffEntry[];
+  removed: SnapshotDiffEntry[];
+  modified: SnapshotDiffModifiedEntry[];
+}
+
+export interface RollbackResponse {
+  projectId: string;
+  previousSnapshotId: string | null;
+  currentSnapshotId: string;
+  snapshot: SnapshotSummary;
+  bootstrap: Bootstrap;
+}
+
+export interface DistillAnswerResponse {
+  knowledgeId: string;
+  title: string;
+  domain: string;
+  isUpdate: boolean;
+  evidenceCount: number;
+  relationCount: number;
+  published: boolean;
+  snapshotId: string | null;
+  run: CompileRun;
+  bootstrap: Bootstrap;
+}
+

@@ -1,15 +1,19 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  AlertTriangle,
   ArrowRight,
+  BookmarkPlus,
   BookOpenText,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   Copy,
   FileText,
   GitFork,
   Lightbulb,
+  LoaderCircle,
   PanelRightOpen,
   RotateCcw,
   Send,
@@ -17,12 +21,13 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, subscribeToEvents } from "../../api/client";
-import type { AnswerResult, Citation } from "../../api/types";
+import type { AnswerResult, Citation, DistillAnswerResponse } from "../../api/types";
 import { ErrorState, LoadingState } from "../../components/AsyncState";
 import { MarkdownView } from "../../components/MarkdownView";
+import { SidePanel } from "../../components/SidePanel";
 import { StatusBadge } from "../../components/StatusBadge";
 import { useUIStore } from "../../state/ui";
 
@@ -51,6 +56,13 @@ export function ChatPage() {
   const [selectedCitation, setSelectedCitation] = useState<Citation | null>(null);
   const [evidencePanelDismissed, setEvidencePanelDismissed] = useState(false);
   const [copiedAnswerId, setCopiedAnswerId] = useState<string | null>(null);
+  const [distillTarget, setDistillTarget] = useState<{ answer: AnswerResult; questionText: string } | null>(null);
+  const [distillTitle, setDistillTitle] = useState("");
+  const [distillDomain, setDistillDomain] = useState("");
+  const [distillSummary, setDistillSummary] = useState("");
+  const [distillMarkdown, setDistillMarkdown] = useState("");
+  const [distillPublish, setDistillPublish] = useState(true);
+  const [distillResult, setDistillResult] = useState<DistillAnswerResponse | null>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const previousConversationId = useRef(conversationId);
   const messageIdsBeforeSubmit = useRef<Set<string>>(new Set());
@@ -239,6 +251,63 @@ export function ChatPage() {
   };
 
   const currentTitle = conversation.data?.title ?? "知識問答";
+  const workspaceDomains = useMemo(() => {
+    const templateId = bootstrap.data?.project.domainTemplate ?? "general";
+    const found = bootstrap.data?.domainTemplates?.find((item) => item.id === templateId);
+    return found?.domains ?? [];
+  }, [bootstrap.data?.domainTemplates, bootstrap.data?.project.domainTemplate]);
+
+  const distillMutation = useMutation({
+    mutationFn: () => {
+      if (!distillTarget) throw new Error("尚未選擇要沉澱的回答");
+      return api.distillAnswer(distillTarget.answer.answerId, {
+        title: distillTitle.trim() || undefined,
+        domain: distillDomain || undefined,
+        summary: distillSummary.trim() || undefined,
+        markdown: distillMarkdown.trim() || undefined,
+        publishImmediately: distillPublish,
+      });
+    },
+    onSuccess: (res) => {
+      setDistillResult(res);
+      queryClient.setQueryData(["bootstrap"], res.bootstrap);
+      queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
+      queryClient.invalidateQueries({ queryKey: ["knowledge"] });
+      queryClient.invalidateQueries({ queryKey: ["graph"] });
+      queryClient.invalidateQueries({ queryKey: ["suggested-questions"] });
+      queryClient.invalidateQueries({ queryKey: ["compile-runs"] });
+      queryClient.invalidateQueries({ queryKey: ["governance-lint"] });
+      queryClient.invalidateQueries({ queryKey: ["governance-snapshots"] });
+    },
+  });
+
+  const openDistill = (answer: AnswerResult, fallbackQuestion: string) => {
+    const cleanTitle = (fallbackQuestion || currentTitle || "問答沉澱知識")
+      .trim()
+      .replace(/[？?]+$/, "")
+      .slice(0, 100);
+    const plain = (answer.content || "")
+      .replace(/[#>*`\[\]]+/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    setDistillTarget({ answer, questionText: fallbackQuestion });
+    setDistillTitle(cleanTitle);
+    setDistillDomain(workspaceDomains[0]?.id ?? "");
+    setDistillSummary(plain.length > 160 ? `${plain.slice(0, 160)}…` : plain);
+    setDistillMarkdown(answer.content || "");
+    setDistillPublish(true);
+    setDistillResult(null);
+    distillMutation.reset();
+  };
+
+  const handleDistillSubmit = (event?: FormEvent) => {
+    event?.preventDefault();
+    if (!distillTarget || !distillTitle.trim() || !distillMarkdown.trim() || distillMutation.isPending) {
+      return;
+    }
+    distillMutation.mutate();
+  };
+
   const citationByIndex = useMemo(
     () => new Map(citations.map((citation) => [citation.index, citation])),
     [citations],
@@ -304,7 +373,9 @@ export function ChatPage() {
           ) : null}
 
           {!isEmpty ? <div className="message-list" aria-live="polite">
-            {messages.map((message) => (
+            {messages.map((message, idx) => {
+              const previousUserMsg = idx > 0 && messages[idx - 1]?.role === "user" ? messages[idx - 1].content : currentTitle;
+              return (
               <article key={message.messageId} className={`message message--${message.role}`}>
                 <div className="message__avatar">
                   {message.role === "user" ? <span>你</span> : <img src="/ff-llm-wiki-logo.png" alt="" />}
@@ -326,12 +397,14 @@ export function ChatPage() {
                       onCitation={(citation) => openEvidence(message.answer!, citation)}
                       onOpenEvidence={() => openEvidence(message.answer!)}
                       onCopy={() => copyAnswer(message.answer!.answerId, message.content)}
+                      onDistill={() => openDistill(message.answer!, previousUserMsg)}
                       copied={copiedAnswerId === message.answer.answerId}
                     />
                   ) : null}
                 </div>
               </article>
-            ))}
+              );
+            })}
 
             {showPendingQuestion ? (
               <article className="message message--user message--pending">
@@ -376,6 +449,7 @@ export function ChatPage() {
                       onCitation={(citation) => openEvidence(streamResult, citation)}
                       onOpenEvidence={() => openEvidence(streamResult)}
                       onCopy={() => copyAnswer(streamResult.answerId, streamResult.content)}
+                      onDistill={() => openDistill(streamResult, pendingQuestion ?? currentTitle)}
                       copied={copiedAnswerId === streamResult.answerId}
                     />
                   ) : null}
@@ -424,6 +498,168 @@ export function ChatPage() {
           />
         ) : null}
       </AnimatePresence>
+
+      <SidePanel
+        open={Boolean(distillTarget)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDistillTarget(null);
+            setDistillResult(null);
+          }
+        }}
+        title="沉澱為知識條目"
+        description="將已驗證有依據的問答回答寫回知識庫，自動繼承原件證據並與相關知識建立圖譜關聯。"
+        wide
+      >
+        {distillResult ? (
+          <div className="distill-success">
+            <div className="inline-notice inline-notice--success">
+              <CheckCircle2 size={17} />
+              <div>
+                <strong>{distillResult.published ? "已沉澱並發佈為新快照" : "已建立待審核知識草稿"}</strong>
+                <span>
+                  「{distillResult.title}」已繼承 {distillResult.evidenceCount} 條原件證據與{" "}
+                  {distillResult.relationCount} 條圖譜關聯。
+                </span>
+              </div>
+            </div>
+            <div className="panel-actions">
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => {
+                  setDistillTarget(null);
+                  setDistillResult(null);
+                }}
+              >
+                留在對話頁
+              </button>
+              {distillResult.published ? (
+                <button
+                  className="button button--primary"
+                  type="button"
+                  onClick={() => {
+                    const targetId = distillResult.knowledgeId;
+                    setDistillTarget(null);
+                    setDistillResult(null);
+                    navigate(`/knowledge/${encodeURIComponent(targetId)}`);
+                  }}
+                >
+                  <BookOpenText size={15} />
+                  開啟新知識頁
+                </button>
+              ) : (
+                <button
+                  className="button button--primary"
+                  type="button"
+                  onClick={() => {
+                    setDistillTarget(null);
+                    setDistillResult(null);
+                    navigate("/sources");
+                  }}
+                >
+                  前往資料管理審核
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <form className="distill-form" onSubmit={handleDistillSubmit}>
+            <div className="distill-meta-strip">
+              <span>將繼承 {distillTarget?.answer.citations.length ?? 0} 條真實原件引用</span>
+              <span>預計關聯 {distillTarget?.answer.relatedKnowledgeIds.length ?? 0} 篇知識</span>
+            </div>
+
+            <label className="form-field">
+              <span>知識條目標題</span>
+              <input
+                type="text"
+                value={distillTitle}
+                onChange={(e) => setDistillTitle(e.target.value)}
+                placeholder="輸入簡潔明確的知識標題"
+                maxLength={120}
+                required
+              />
+            </label>
+
+            {workspaceDomains.length > 0 ? (
+              <label className="form-field">
+                <span>歸屬領域</span>
+                <select value={distillDomain} onChange={(e) => setDistillDomain(e.target.value)}>
+                  {workspaceDomains.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+
+            <label className="form-field">
+              <span>條目摘要</span>
+              <textarea
+                rows={2}
+                value={distillSummary}
+                onChange={(e) => setDistillSummary(e.target.value)}
+                placeholder="一兩句話概括本知識條目的核心重點"
+                maxLength={500}
+              />
+            </label>
+
+            <label className="form-field">
+              <span>知識正文（Markdown）</span>
+              <textarea
+                rows={10}
+                value={distillMarkdown}
+                onChange={(e) => setDistillMarkdown(e.target.value)}
+                required
+              />
+            </label>
+
+            <label className="distill-checkbox">
+              <input
+                type="checkbox"
+                checked={distillPublish}
+                onChange={(e) => setDistillPublish(e.target.checked)}
+              />
+              <span>立即發佈新知識快照（取消勾選則僅存為待確認草稿，可至資料管理審核）</span>
+            </label>
+
+            {distillMutation.isError ? (
+              <div className="inline-notice inline-notice--error">
+                <AlertTriangle size={16} />
+                <div>
+                  <strong>沉澱未完成</strong>
+                  <span>{distillMutation.error.message}</span>
+                </div>
+              </div>
+            ) : null}
+
+            <div className="panel-actions">
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => setDistillTarget(null)}
+              >
+                取消
+              </button>
+              <button
+                className="button button--primary"
+                type="button"
+                disabled={!distillTitle.trim() || !distillMarkdown.trim() || distillMutation.isPending}
+                onClick={() => handleDistillSubmit()}
+              >
+                {distillMutation.isPending ? (
+                  <LoaderCircle className="spin" size={15} />
+                ) : (
+                  <BookmarkPlus size={15} />
+                )}
+                {distillPublish ? "沉澱並發佈" : "儲存為知識草稿"}
+              </button>
+            </div>
+          </form>
+        )}
+      </SidePanel>
     </div>
   );
 }
@@ -527,16 +763,19 @@ function AnswerFooter({
   onCitation,
   onOpenEvidence,
   onCopy,
+  onDistill,
   copied,
 }: {
   result: AnswerResult;
   onCitation: (citation: Citation) => void;
   onOpenEvidence: () => void;
   onCopy: () => void;
+  onDistill?: () => void;
   copied: boolean;
 }) {
   const navigate = useNavigate();
   const setGraphSelectedId = useUIStore((state) => state.setGraphSelectedId);
+  const canDistill = Boolean(onDistill && result.status === "completed" && result.citations.length > 0);
   return (
     <footer className="answer-footer">
       <div className="answer-evidence-summary">
@@ -549,6 +788,7 @@ function AnswerFooter({
       <div className="answer-actions">
         <button type="button" onClick={onCopy}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "已複製" : "複製"}</button>
         {result.citations.length ? <button type="button" onClick={onOpenEvidence}><PanelRightOpen size={14} />檢視來源</button> : null}
+        {canDistill ? <button type="button" onClick={onDistill}><BookmarkPlus size={14} />沉澱為知識</button> : null}
         {result.relatedKnowledgeIds[0] ? <button type="button" onClick={() => navigate(`/knowledge/${result.relatedKnowledgeIds[0]}`)}><BookOpenText size={14} />相關知識</button> : null}
         {result.relatedKnowledgeIds[0] ? <button type="button" onClick={() => { setGraphSelectedId(result.relatedKnowledgeIds[0]); navigate("/graph"); }}><GitFork size={14} />圖譜關係</button> : null}
       </div>

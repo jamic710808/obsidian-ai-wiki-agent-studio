@@ -7,13 +7,14 @@ import {
   FileCheck2,
   FileText,
   FolderOpen,
+  Globe,
   History,
   LoaderCircle,
   RefreshCw,
   Search,
   UploadCloud,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api, subscribeToEvents } from "../../api/client";
 import type { CompileRun } from "../../api/types";
@@ -56,6 +57,9 @@ export function SourcesPage() {
   const [tab, setTab] = useState<SourceTab>("library");
   const [search, setSearch] = useState("");
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [importMode, setImportMode] = useState<"file" | "url">("file");
+  const [urlInput, setUrlInput] = useState("");
+  const [urlTitle, setUrlTitle] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
   const [importResult, setImportResult] = useState<Awaited<ReturnType<typeof api.importSources>> | null>(null);
@@ -128,6 +132,26 @@ export function SourcesPage() {
       queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
     },
   });
+  const importUrlMutation = useMutation({
+    mutationFn: () =>
+      api.importSourceUrl({
+        url: urlInput.trim(),
+        title: urlTitle.trim() || undefined,
+      }),
+    onSuccess: (result) => {
+      setImportResult(result);
+      if (result.runId) {
+        setActiveRunId(result.runId);
+        setUploadOpen(false);
+        setUrlInput("");
+        setUrlTitle("");
+        setTab("active");
+      }
+      queryClient.invalidateQueries({ queryKey: ["sources"] });
+      queryClient.invalidateQueries({ queryKey: ["compile-runs"] });
+      queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
+    },
+  });
   const acceptMutation = useMutation({
     mutationFn: (runId: string) => api.acceptCompile(runId),
     onSuccess: () => {
@@ -158,8 +182,14 @@ export function SourcesPage() {
   const fileSummary = useMemo(() => ({
     total: files.length,
     bytes: files.reduce((total, file) => total + file.size, 0),
-    unsupported: files.filter((file) => !/\.(md|markdown|txt|pdf)$/i.test(file.name)).length,
+    unsupported: files.filter((file) => !/\.(md|markdown|txt|pdf|docx|csv)$/i.test(file.name)).length,
   }), [files]);
+
+  const handleImportUrlSubmit = (event?: FormEvent) => {
+    event?.preventDefault();
+    if (!urlInput.trim() || importUrlMutation.isPending) return;
+    importUrlMutation.mutate();
+  };
 
   const addFiles = (incoming: FileList | File[]) => {
     const next = Array.from(incoming);
@@ -234,35 +264,96 @@ export function SourcesPage() {
         </section>
       )}
 
-      <SidePanel open={uploadOpen} onOpenChange={setUploadOpen} title="匯入資料" description="支援 Markdown、UTF-8 純文字與可擷取文字的 PDF，單個檔案不超過 50 MB。" wide>
-        <div
-          className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
-          onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
-          onDragOver={(event) => event.preventDefault()}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(event) => { event.preventDefault(); setDragging(false); addFiles(event.dataTransfer.files); }}
-        >
-          <UploadCloud size={30} />
-          <strong>將資料拖到這裡</strong>
-          <span>或從電腦中選擇檔案</span>
-          <button className="button button--secondary" type="button" onClick={() => fileInput.current?.click()}>選擇檔案</button>
-          <input ref={fileInput} hidden multiple type="file" accept=".md,.markdown,.txt,.pdf,text/markdown,text/plain,application/pdf" onChange={(event) => event.target.files && addFiles(event.target.files)} />
+      <SidePanel open={uploadOpen} onOpenChange={(open) => { setUploadOpen(open); if (!open) { setImportResult(null); importMutation.reset(); importUrlMutation.reset(); } }} title="匯入資料" description="支援 Markdown、純文字、PDF、Word (.docx)、CSV 表格與公開網頁 URL 擷取，單檔不超過 50 MB。" wide>
+        <div className="governance-tabs" role="tablist" aria-label="資料匯入方式">
+          <button type="button" className={importMode === "file" ? "is-active" : ""} onClick={() => { setImportMode("file"); setImportResult(null); }}>
+            <UploadCloud size={15} />本機檔案上傳
+          </button>
+          <button type="button" className={importMode === "url" ? "is-active" : ""} onClick={() => { setImportMode("url"); setImportResult(null); }}>
+            <Globe size={15} />網頁 URL 擷取
+          </button>
         </div>
-        {files.length ? (
-          <div className="upload-files">
-            <header><strong>待匯入資料</strong><span>{fileSummary.total} 個檔案 · {formatBytes(fileSummary.bytes)}</span></header>
-            {files.map((file) => {
-              const supported = /\.(md|markdown|txt|pdf)$/i.test(file.name);
-              return <div key={`${file.name}:${file.lastModified}`}><FileText size={16} /><span><strong>{file.name}</strong><small>{formatBytes(file.size)}</small></span>{supported ? <FileCheck2 className="success-icon" size={17} /> : <AlertTriangle className="error-icon" size={17} />}<button type="button" onClick={() => setFiles((current) => current.filter((item) => item !== file))}>移除</button></div>;
-            })}
-          </div>
-        ) : null}
-        {importResult ? <ImportResult result={importResult} /> : null}
-        {importMutation.isError ? <div className="inline-notice inline-notice--error"><AlertTriangle size={17} /><div><strong>資料未能匯入</strong><span>{importMutation.error.message}</span></div></div> : null}
-        <div className="panel-actions">
-          <button className="button button--secondary" type="button" onClick={() => setUploadOpen(false)}>取消</button>
-          <button className="button button--primary" type="button" disabled={!files.length || fileSummary.unsupported > 0 || importMutation.isPending} onClick={() => importMutation.mutate()}>{importMutation.isPending ? <LoaderCircle className="spin" size={16} /> : <UploadCloud size={16} />}匯入並生成知識</button>
-        </div>
+
+        {importMode === "file" ? (
+          <>
+            <div
+              className={`upload-dropzone${dragging ? " is-dragging" : ""}`}
+              onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
+              onDragOver={(event) => event.preventDefault()}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(event) => { event.preventDefault(); setDragging(false); addFiles(event.dataTransfer.files); }}
+            >
+              <UploadCloud size={30} />
+              <strong>將資料拖到這裡</strong>
+              <span>支援 .md、.txt、.pdf、.docx、.csv</span>
+              <button className="button button--secondary" type="button" onClick={() => fileInput.current?.click()}>選擇檔案</button>
+              <input ref={fileInput} hidden multiple type="file" accept=".md,.markdown,.txt,.pdf,.docx,.csv,text/markdown,text/plain,application/pdf,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(event) => event.target.files && addFiles(event.target.files)} />
+            </div>
+            {files.length ? (
+              <div className="upload-files">
+                <header><strong>待匯入資料</strong><span>{fileSummary.total} 個檔案 · {formatBytes(fileSummary.bytes)}</span></header>
+                {files.map((file) => {
+                  const supported = /\.(md|markdown|txt|pdf|docx|csv)$/i.test(file.name);
+                  return <div key={`${file.name}:${file.lastModified}`}><FileText size={16} /><span><strong>{file.name}</strong><small>{formatBytes(file.size)}</small></span>{supported ? <FileCheck2 className="success-icon" size={17} /> : <AlertTriangle className="error-icon" size={17} />}<button type="button" onClick={() => setFiles((current) => current.filter((item) => item !== file))}>移除</button></div>;
+                })}
+              </div>
+            ) : null}
+            {importResult ? <ImportResult result={importResult} /> : null}
+            {importMutation.isError ? <div className="inline-notice inline-notice--error"><AlertTriangle size={17} /><div><strong>資料未能匯入</strong><span>{importMutation.error.message}</span></div></div> : null}
+            <div className="panel-actions">
+              <button className="button button--secondary" type="button" onClick={() => setUploadOpen(false)}>取消</button>
+              <button className="button button--primary" type="button" disabled={!files.length || fileSummary.unsupported > 0 || importMutation.isPending} onClick={() => importMutation.mutate()}>{importMutation.isPending ? <LoaderCircle className="spin" size={16} /> : <UploadCloud size={16} />}匯入並生成知識</button>
+            </div>
+          </>
+        ) : (
+          <form className="url-import-form" onSubmit={handleImportUrlSubmit}>
+            <label className="form-field">
+              <span>公開網頁網址（http / https）</span>
+              <input
+                type="url"
+                value={urlInput}
+                onChange={(event) => setUrlInput(event.target.value)}
+                placeholder="https://example.com/article"
+                required
+              />
+            </label>
+            <label className="form-field">
+              <span>自訂原件標題（選填，預設自動擷取網頁標題）</span>
+              <input
+                type="text"
+                value={urlTitle}
+                onChange={(event) => setUrlTitle(event.target.value)}
+                placeholder="留空將自動使用網頁標題"
+                maxLength={240}
+              />
+            </label>
+            <p className="url-import-hint">
+              系統僅擷取公開可存取網頁，自動轉為唯讀 Markdown 原件並內建 SSRF 防護（阻擋本機與內網位址）。
+            </p>
+            {importResult ? <ImportResult result={importResult} /> : null}
+            {importUrlMutation.isError ? (
+              <div className="inline-notice inline-notice--error">
+                <AlertTriangle size={17} />
+                <div>
+                  <strong>網頁擷取失敗</strong>
+                  <span>{importUrlMutation.error.message}</span>
+                </div>
+              </div>
+            ) : null}
+            <div className="panel-actions">
+              <button className="button button--secondary" type="button" onClick={() => setUploadOpen(false)}>取消</button>
+              <button
+                className="button button--primary"
+                type="button"
+                disabled={!urlInput.trim() || importUrlMutation.isPending}
+                onClick={() => handleImportUrlSubmit()}
+              >
+                {importUrlMutation.isPending ? <LoaderCircle className="spin" size={16} /> : <Globe size={16} />}
+                擷取並生成知識
+              </button>
+            </div>
+          </form>
+        )}
       </SidePanel>
 
       <SidePanel open={Boolean(selectedSourceId)} onOpenChange={(open) => { if (!open) { setSelectedSourceId(null); setSelectedVersionId(null); } }} title={selectedSource.data?.title ?? "資料內容"} description={selectedSource.data?.filename} wide>

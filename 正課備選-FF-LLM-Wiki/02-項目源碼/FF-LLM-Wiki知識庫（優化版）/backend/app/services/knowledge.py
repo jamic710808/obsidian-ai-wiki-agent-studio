@@ -754,9 +754,16 @@ def _fts_expression(query: str) -> str | None:
     return " OR ".join(f'"{term.replace(chr(34), "")}"' for term in unique) or None
 
 
-def search_knowledge(
-    session: Session, snapshot_id: str, query: str, *, limit: int = 8
-) -> list[KnowledgeItem]:
+def search_knowledge_with_graph(
+    session: Session,
+    snapshot_id: str,
+    query: str,
+    *,
+    limit: int = 8,
+    max_hops: int = 2,
+    expand_slots: int = 2,
+) -> tuple[list[KnowledgeItem], dict]:
+    """結合 FTS5／雙字詞覆蓋排序與 1～2 跳圖譜加權橋接擴展的混合檢索。"""
     expression = _fts_expression(query)
     ids: list[str] = []
     if expression:
@@ -773,8 +780,11 @@ def search_knowledge(
     # candidates from titles/summaries, then rank instead of taking arbitrary rows.
     terms = []
     for group in re.findall(r"[\u3400-\u9fff]{2,}|[A-Za-z0-9_-]{2,}", query):
-        terms.extend([group.lower()] if group.isascii() else
-                     [group[index:index + 2] for index in range(len(group) - 1)])
+        terms.extend(
+            [group.lower()]
+            if group.isascii()
+            else [group[index : index + 2] for index in range(len(group) - 1)]
+        )
     terms = list(dict.fromkeys(terms))
     terms = terms[:48] + terms[-48:] if len(terms) > 96 else terms
     if terms:
@@ -784,39 +794,53 @@ def search_knowledge(
         ]
         candidates = session.execute(
             select(KnowledgeItem.knowledge_id, KnowledgeItem.title, KnowledgeItem.summary)
-            .where(KnowledgeItem.snapshot_id == snapshot_id,
-                   or_(KnowledgeItem.knowledge_id.in_(ids), *conditions))
+            .where(
+                KnowledgeItem.snapshot_id == snapshot_id,
+                or_(KnowledgeItem.knowledge_id.in_(ids), *conditions),
+            )
             .order_by(KnowledgeItem.knowledge_id)
             .limit(96)
         ).all()
-        frequencies = {term: sum(term in (row.title + row.summary).lower() for row in candidates)
-                       for term in terms}
+        frequencies = {
+            term: sum(term in (row.title + row.summary).lower() for row in candidates)
+            for term in terms
+        }
         fts_order = {kid: index for index, kid in enumerate(ids)}
         scores = {}
         for kid, title, summary in candidates:
-            title, summary = title.lower(), summary.lower()
-            # Prefer evidence covering several query facets over many near-duplicate
-            # hits on a single term (e.g. stock alone in a stock-and-channel question).
-            covered_terms = sum(term in title + summary for term in terms)
+            title_l, summary_l = title.lower(), summary.lower()
+            covered_terms = sum(term in title_l + summary_l for term in terms)
             scores[kid] = sum(
-                (3 * (term in title) + (term in summary))
-                * math.log(1 + len(candidates) / (1 + frequencies[term])) for term in terms
+                (3 * (term in title_l) + (term in summary_l))
+                * math.log(1 + len(candidates) / (1 + frequencies[term]))
+                for term in terms
             ) * max(1, covered_terms) + (1 / (1 + fts_order[kid]) if kid in fts_order else 0)
         ids = sorted(scores, key=lambda kid: (-scores[kid], kid))[:limit]
     if not ids:
-        return []
+        return [], {"seedCount": 0, "expandedCount": 0, "hopByKnowledgeId": {}}
+
+    effective_expand = expand_slots if (max_hops > 0 and limit >= 4 and expand_slots > 0) else 0
+    seed_cap = max(limit - effective_expand, min(limit, 6)) if effective_expand else limit
+    seed_ids = ids[:seed_cap]
+
     found_items = session.scalars(
         select(KnowledgeItem).where(
             KnowledgeItem.snapshot_id == snapshot_id,
-            KnowledgeItem.knowledge_id.in_(ids),
+            KnowledgeItem.knowledge_id.in_(seed_ids),
         )
     ).all()
     by_id = {item.knowledge_id: item for item in found_items}
-    ordered = [by_id[item_id] for item_id in ids if item_id in by_id]
+    ordered_seeds = [by_id[item_id] for item_id in seed_ids if item_id in by_id]
+    hop_map: dict[str, int] = {item.knowledge_id: 0 for item in ordered_seeds}
 
-    if ordered and len(ordered) < limit:
-        primary_ids = [item.knowledge_id for item in ordered[:4]]
-        relations = session.scalars(
+    expanded_items: list[KnowledgeItem] = []
+    remaining_budget = max(0, limit - len(ordered_seeds))
+    if ordered_seeds and max_hops > 0 and remaining_budget > 0:
+        primary_ids = [item.knowledge_id for item in ordered_seeds[:4]]
+        primary_set = set(primary_ids)
+        seed_set = set(hop_map.keys())
+
+        hop1_relations = session.scalars(
             select(Relation).where(
                 Relation.snapshot_id == snapshot_id,
                 or_(
@@ -825,15 +849,98 @@ def search_knowledge(
                 ),
             )
         ).all()
-        neighbor_ids = []
-        for relation in relations:
-            neighbor_ids.extend([relation.source_knowledge_id, relation.target_knowledge_id])
-        neighbor_ids = [item for item in dict.fromkeys(neighbor_ids) if item not in by_id]
-        neighbors = session.scalars(
-            select(KnowledgeItem).where(
-                KnowledgeItem.snapshot_id == snapshot_id,
-                KnowledgeItem.knowledge_id.in_(neighbor_ids[: limit - len(ordered)] or [""]),
-            )
-        ).all()
-        ordered.extend(neighbors)
-    return ordered[:limit]
+
+        hop1_scores: dict[str, float] = defaultdict(float)
+        hop1_seed_hits: dict[str, set[str]] = defaultdict(set)
+        for rel in hop1_relations:
+            w = float(rel.weight or 1.0)
+            if rel.source_knowledge_id in primary_set and rel.target_knowledge_id not in seed_set:
+                hop1_scores[rel.target_knowledge_id] += w
+                hop1_seed_hits[rel.target_knowledge_id].add(rel.source_knowledge_id)
+            if rel.target_knowledge_id in primary_set and rel.source_knowledge_id not in seed_set:
+                hop1_scores[rel.source_knowledge_id] += w
+                hop1_seed_hits[rel.source_knowledge_id].add(rel.target_knowledge_id)
+
+        # 同時橋接 2 個以上查詢種子的節點給予額外關聯加分
+        for nid, hit_seeds in hop1_seed_hits.items():
+            if len(hit_seeds) >= 2:
+                hop1_scores[nid] += 0.8 * (len(hit_seeds) - 1)
+
+        hop2_scores: dict[str, float] = defaultdict(float)
+        if max_hops >= 2 and hop1_scores:
+            top_hop1 = sorted(hop1_scores, key=lambda k: (-hop1_scores[k], k))[:8]
+            top_hop1_set = set(top_hop1)
+            hop2_relations = session.scalars(
+                select(Relation).where(
+                    Relation.snapshot_id == snapshot_id,
+                    or_(
+                        Relation.source_knowledge_id.in_(top_hop1),
+                        Relation.target_knowledge_id.in_(top_hop1),
+                    ),
+                )
+            ).all()
+            for rel in hop2_relations:
+                w = float(rel.weight or 1.0) * 0.45
+                if (
+                    rel.source_knowledge_id in top_hop1_set
+                    and rel.target_knowledge_id not in seed_set
+                    and rel.target_knowledge_id not in hop1_scores
+                ):
+                    hop2_scores[rel.target_knowledge_id] += w
+                if (
+                    rel.target_knowledge_id in top_hop1_set
+                    and rel.source_knowledge_id not in seed_set
+                    and rel.source_knowledge_id not in hop1_scores
+                ):
+                    hop2_scores[rel.source_knowledge_id] += w
+
+        candidate_rank: list[tuple[float, int, str]] = [
+            (score, 1, kid) for kid, score in hop1_scores.items()
+        ] + [(score, 2, kid) for kid, score in hop2_scores.items()]
+        candidate_rank.sort(key=lambda entry: (-entry[0], entry[1], entry[2]))
+        chosen_meta = candidate_rank[:remaining_budget]
+        chosen_ids = [kid for _, _, kid in chosen_meta]
+        if chosen_ids:
+            neighbors = session.scalars(
+                select(KnowledgeItem).where(
+                    KnowledgeItem.snapshot_id == snapshot_id,
+                    KnowledgeItem.knowledge_id.in_(chosen_ids),
+                )
+            ).all()
+            neighbor_by_id = {item.knowledge_id: item for item in neighbors}
+            for _, hop_num, kid in chosen_meta:
+                if kid in neighbor_by_id:
+                    expanded_items.append(neighbor_by_id[kid])
+                    hop_map[kid] = hop_num
+
+    # 若圖譜鄰居不足以填滿 limit，以剩餘 FTS 候選補齊
+    combined = [*ordered_seeds, *expanded_items]
+    if len(combined) < limit:
+        existing_ids = {item.knowledge_id for item in combined}
+        leftover_ids = [kid for kid in ids if kid not in existing_ids][: limit - len(combined)]
+        if leftover_ids:
+            leftovers = session.scalars(
+                select(KnowledgeItem).where(
+                    KnowledgeItem.snapshot_id == snapshot_id,
+                    KnowledgeItem.knowledge_id.in_(leftover_ids),
+                )
+            ).all()
+            leftover_by_id = {item.knowledge_id: item for item in leftovers}
+            for kid in leftover_ids:
+                if kid in leftover_by_id:
+                    combined.append(leftover_by_id[kid])
+                    hop_map[kid] = 0
+
+    meta = {
+        "seedCount": len(ordered_seeds),
+        "expandedCount": len(expanded_items),
+        "hopByKnowledgeId": hop_map,
+    }
+    return combined[:limit], meta
+
+
+def search_knowledge(
+    session: Session, snapshot_id: str, query: str, *, limit: int = 8
+) -> list[KnowledgeItem]:
+    items, _ = search_knowledge_with_graph(session, snapshot_id, query, limit=limit)
+    return items

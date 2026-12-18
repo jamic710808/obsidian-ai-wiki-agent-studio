@@ -49,6 +49,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
                     "default": 8,
                     "description": "最多回傳筆數（預設 8，上限 20）。",
                 },
+                "graphExpand": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "是否啟用 1～2 跳知識圖譜橋接擴展檢索（預設 true）。",
+                },
             },
             "required": ["query"],
             "additionalProperties": False,
@@ -178,6 +183,7 @@ def _run_search_knowledge(session: Session, args: dict[str, Any]) -> dict[str, A
     project_id = args.get("projectId") or None
     domain = args.get("domain") or None
     limit = max(1, min(20, int(args.get("limit") or 8)))
+    graph_expand = True if args.get("graphExpand") is None else bool(args.get("graphExpand"))
 
     project = knowledge.current_project(session, project_id=project_id)
     snapshot = knowledge.current_snapshot_optional(session, project_id=project.project_id)
@@ -186,25 +192,41 @@ def _run_search_knowledge(session: Session, args: dict[str, Any]) -> dict[str, A
             "projectId": project.project_id,
             "workspaceName": project.name,
             "snapshotId": None,
+            "graphExpandedCount": 0,
             "items": [],
             "message": "此工作區尚未發佈知識版本。",
         }
 
-    matched = knowledge.search_knowledge(session, snapshot.snapshot_id, query, limit=limit * 2)
+    matched, graph_meta = knowledge.search_knowledge_with_graph(
+        session,
+        snapshot.snapshot_id,
+        query,
+        limit=limit * 2 if domain else limit,
+        max_hops=2 if graph_expand else 0,
+        expand_slots=2 if graph_expand else 0,
+    )
     if domain:
         matched = [item for item in matched if item.domain == domain]
     matched = matched[:limit]
+    hop_map: dict[str, int] = graph_meta.get("hopByKnowledgeId", {})
     domain_map = get_domain_by_id(project.domain_template)
+
+    def _matched_by(kid: str) -> str:
+        hop = hop_map.get(kid, 0)
+        return "fts" if hop == 0 else f"graph_{hop}hop"
+
     return {
         "projectId": project.project_id,
         "workspaceName": project.name,
         "snapshotId": snapshot.snapshot_id,
         "query": query,
+        "graphExpandedCount": sum(1 for item in matched if hop_map.get(item.knowledge_id, 0) > 0),
         "items": [
             {
                 **knowledge.knowledge_summary(item),
                 "domainName": domain_map.get(item.domain, {}).get("name", item.domain),
                 "evidenceCount": len(item.evidence_ids or []),
+                "matchedBy": _matched_by(item.knowledge_id),
             }
             for item in matched
         ],

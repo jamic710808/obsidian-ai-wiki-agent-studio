@@ -29,6 +29,7 @@ from app.db.models import (
 )
 from app.db.session import session_factory
 from app.services.domains import default_domain, resolve_template_id
+from app.services.ingestion import extract_csv, extract_docx, fetch_url_as_markdown
 from app.services.knowledge import (
     compile_run_view,
     current_project,
@@ -38,9 +39,19 @@ from app.services.knowledge import (
 from app.services.seed import rebuild_search_index
 from app.services.settings import get_client
 
-ALLOWED_EXTENSIONS = {".md", ".markdown", ".txt", ".pdf"}
+ALLOWED_EXTENSIONS = {".md", ".markdown", ".txt", ".pdf", ".docx", ".csv"}
 TERMINAL_RUN_STATES = {"completed", "failed", "interrupted"}
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_DOC_TYPE_BY_EXT = {
+    ".pdf": "pdf",
+    ".docx": "docx",
+    ".csv": "csv",
+}
+_MIME_BY_EXT = {
+    ".pdf": "application/pdf",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".csv": "text/csv",
+}
 
 
 def _sanitize_extracted_text(text: str) -> str:
@@ -101,7 +112,7 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
                 {
                     "filename": filename,
                     "status": "failed",
-                    "message": "當前支持 Markdown、文本和可提取文本的 PDF",
+                    "message": "支援 Markdown、純文字、可擷取文字的 PDF、Word（.docx）與 CSV",
                 }
             )
             continue
@@ -138,7 +149,14 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
             )
             continue
         try:
-            extracted = _extract_pdf(data) if extension == ".pdf" else _decode_text(data)
+            if extension == ".pdf":
+                extracted = _extract_pdf(data)
+            elif extension == ".docx":
+                extracted = extract_docx(data)
+            elif extension == ".csv":
+                extracted = extract_csv(data, filename=filename)
+            else:
+                extracted = _decode_text(data)
         except ValueError as exc:
             imported.append({"filename": filename, "status": "failed", "message": str(exc)})
             continue
@@ -171,7 +189,7 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
                 title=_frontmatter_value(extracted, "title") or Path(filename).stem,
                 filename=filename,
                 domain=default_domain(project.domain_template),
-                document_type="pdf" if extension == ".pdf" else "markdown",
+                document_type=_DOC_TYPE_BY_EXT.get(extension, "markdown"),
                 status="update_pending",
             )
             session.add(source)
@@ -194,7 +212,7 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
             content_sha256=digest,
             original_path=str(stored_path),
             original_filename=filename,
-            mime_type="application/pdf" if extension == ".pdf" else "text/markdown",
+            mime_type=_MIME_BY_EXT.get(extension, "text/markdown"),
             size_bytes=len(data),
             extracted_text=extracted,
             supersedes=supersedes,
@@ -248,6 +266,141 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
         "items": imported,
         "acceptedCount": len(valid_version_ids),
         "failedCount": sum(1 for item in imported if item["status"] == "failed"),
+    }
+
+
+async def import_url(session: Session, url: str, *, title: str | None = None) -> dict:
+    """安全擷取公開網頁轉為不可變 Markdown 原件並啟動編譯任務。"""
+    settings = get_settings()
+    project = current_project(session)
+    filename, extracted, data = await fetch_url_as_markdown(url, title_override=title)
+    digest = hashlib.sha256(data).hexdigest()
+
+    duplicate = session.scalar(
+        select(SourceVersion)
+        .join(Source, SourceVersion.source_id == Source.source_id)
+        .where(
+            Source.project_id == project.project_id,
+            SourceVersion.content_sha256 == digest,
+        )
+        .limit(1)
+    )
+    if duplicate:
+        return {
+            "runId": None,
+            "items": [
+                {
+                    "filename": filename,
+                    "status": "duplicate",
+                    "message": "相同網頁內容已經入庫",
+                    "sourceId": duplicate.source_id,
+                    "sourceVersionId": duplicate.source_version_id,
+                }
+            ],
+            "acceptedCount": 0,
+            "failedCount": 0,
+        }
+
+    source = session.scalar(
+        select(Source)
+        .where(
+            Source.project_id == project.project_id,
+            func.lower(Source.filename) == filename.lower(),
+        )
+        .limit(1)
+    )
+    if source:
+        version_count = (
+            session.scalar(
+                select(func.count())
+                .select_from(SourceVersion)
+                .where(SourceVersion.source_id == source.source_id)
+            )
+            or 0
+        )
+        version_number = version_count + 1
+        source_version_id = f"SV-{source.source_id}-{version_number}"
+        supersedes = source.current_version_id
+    else:
+        source_id = f"SRC-WEB-{uuid.uuid4().hex[:12].upper()}"
+        source = Source(
+            source_id=source_id,
+            project_id=project.project_id,
+            title=_frontmatter_value(extracted, "title") or Path(filename).stem,
+            filename=filename,
+            domain=default_domain(project.domain_template),
+            document_type="web",
+            status="update_pending",
+        )
+        session.add(source)
+        version_number = 1
+        source_version_id = f"SV-{source_id}-1"
+        supersedes = None
+
+    source.status = "update_pending"
+    source.filename = filename
+    source.current_version_id = source_version_id
+    source.updated_at = datetime.now(UTC)
+    storage_dir = settings.data_dir / "sources" / source.source_id / source_version_id
+    storage_dir.mkdir(parents=True, exist_ok=True)
+    stored_path = storage_dir / "original.md"
+    stored_path.write_bytes(data)
+
+    session.add(
+        SourceVersion(
+            source_version_id=source_version_id,
+            source_id=source.source_id,
+            version=f"{version_number}.0",
+            content_sha256=digest,
+            original_path=str(stored_path),
+            original_filename=filename,
+            mime_type="text/markdown",
+            size_bytes=len(data),
+            extracted_text=extracted,
+            supersedes=supersedes,
+            status="imported",
+        )
+    )
+    run = CompileRun(
+        run_id=f"RUN-{uuid.uuid4().hex.upper()}",
+        project_id=project.project_id,
+        status="queued",
+        stage="validating",
+        source_version_ids=[source_version_id],
+        counts={
+            "filesTotal": 1,
+            "filesAccepted": 1,
+            "filesFailed": 0,
+            "filesDuplicate": 0,
+            "sourcesRead": 0,
+            "evidenceFragments": 0,
+            "knowledgeCandidates": 0,
+            "knowledgeAdded": 0,
+            "knowledgeUpdated": 0,
+            "relationCandidates": 0,
+            "relationsValid": 0,
+            "warnings": 0,
+            "failures": 0,
+        },
+    )
+    session.add(run)
+    session.commit()
+    from app.workers.runner import schedule_compile
+
+    schedule_compile(run.run_id)
+    return {
+        "runId": run.run_id,
+        "items": [
+            {
+                "filename": filename,
+                "status": "imported",
+                "message": "網頁內容已擷取入庫，等待生成知識",
+                "sourceId": source.source_id,
+                "sourceVersionId": source_version_id,
+            }
+        ],
+        "acceptedCount": 1,
+        "failedCount": 0,
     }
 
 

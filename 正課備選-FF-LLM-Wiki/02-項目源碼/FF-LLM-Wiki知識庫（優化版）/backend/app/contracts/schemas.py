@@ -77,6 +77,23 @@ class WorkspaceDeleteRequest(BaseModel):
     confirmName: str = Field(min_length=1, max_length=120)
 
 
+class UrlImportRequest(BaseModel):
+    url: str = Field(min_length=8, max_length=2000)
+    title: str | None = Field(default=None, max_length=240)
+
+
+class AnswerDistillRequest(BaseModel):
+    title: str | None = Field(default=None, max_length=240)
+    domain: str | None = Field(default=None, max_length=64)
+    summary: str | None = Field(default=None, max_length=600)
+    markdown: str | None = Field(default=None, max_length=40000)
+    publishImmediately: bool = True
+
+
+class ContradictionCheckRequest(BaseModel):
+    maxPairs: int = Field(default=10, ge=1, le=20)
+
+
 class ApiErrorDetail(BaseModel):
     code: str
     message: str

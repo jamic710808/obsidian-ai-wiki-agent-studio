@@ -27,7 +27,7 @@ from app.services.knowledge import (
     conversation_view,
     current_project,
     current_snapshot_optional,
-    search_knowledge,
+    search_knowledge_with_graph,
 )
 from app.services.settings import get_client
 
@@ -274,7 +274,9 @@ async def generate_answer(answer_id: str) -> None:
                 {"stage": "retrieving", "message": "正在檢索當前知識版本"},
             )
             contextual_question = _question_context(session, question_message)
-            items = search_knowledge(session, answer.snapshot_id, contextual_question, limit=8)
+            items, graph_meta = search_knowledge_with_graph(
+                session, answer.snapshot_id, contextual_question, limit=8
+            )
             evidence = _build_evidence(session, items)
             answer.related_knowledge_ids = [item.knowledge_id for item in items]
             answer.retrieved_source_count = len({item["sourceId"] for item in evidence})
@@ -299,6 +301,12 @@ async def generate_answer(answer_id: str) -> None:
                 _record_answer_event(session, answer, "final", answer_view(answer))
                 return
 
+            expanded_count = int(graph_meta.get("expandedCount") or 0)
+            organizing_msg = (
+                f"正在整理可引用證據（含圖譜多跳擴展 +{expanded_count} 條關聯知識）"
+                if expanded_count > 0
+                else "正在整理可引用證據"
+            )
             answer.status = "organizing"
             _record_answer_event(
                 session,
@@ -306,9 +314,10 @@ async def generate_answer(answer_id: str) -> None:
                 "stage",
                 {
                     "stage": "organizing",
-                    "message": "正在整理可引用證據",
+                    "message": organizing_msg,
                     "knowledgeCount": len(items),
                     "sourceCount": answer.retrieved_source_count,
+                    "graphExpandedCount": expanded_count,
                 },
             )
             profile, client = get_client(session, require_available=True)

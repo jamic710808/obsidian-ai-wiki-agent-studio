@@ -414,3 +414,32 @@ class BridgeAIClient:
             raise DeepSeekError("ai_timeout", "回答生成逾時，可以重試當前問題") from exc
         except httpx.HTTPError as exc:
             raise DeepSeekError("ai_bridge_unreachable", "無法連線 AI 服務橋接器") from exc
+
+    async def complete_text(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 2400,
+        timeout: int = 90,
+    ) -> str:
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
+                response = await client.post(
+                    f"{self.base_url}/compile",
+                    headers=_bridge_headers(),
+                    json={
+                        "config": self.config,
+                        "systemPrompt": system_prompt,
+                        "userPrompt": user_prompt,
+                        "maxTokens": max_tokens,
+                    },
+                )
+        except httpx.TimeoutException as exc:
+            raise DeepSeekError("ai_timeout", "AI 分析請求逾時，可以重試") from exc
+        except httpx.HTTPError as exc:
+            raise DeepSeekError("ai_bridge_unreachable", "無法連線 AI 服務橋接器") from exc
+        payload = response.json() if response.content else {}
+        if response.status_code >= 400:
+            _raise_bridge_error(payload, "ai_complete_failed", "AI 分析服務回傳錯誤")
+        return str(payload.get("text") or "")

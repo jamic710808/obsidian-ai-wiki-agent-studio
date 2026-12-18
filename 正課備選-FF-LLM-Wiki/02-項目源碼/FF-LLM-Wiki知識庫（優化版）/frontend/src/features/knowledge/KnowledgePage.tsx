@@ -11,12 +11,14 @@ import {
   Link2,
   Network,
   Search,
+  ShieldCheck,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../../api/client";
 import type { Evidence, KnowledgeRelation } from "../../api/types";
 import { EmptyState, ErrorState, LoadingState } from "../../components/AsyncState";
+import { GovernanceDrawer } from "../../components/GovernanceDrawer";
 import { MarkdownView } from "../../components/MarkdownView";
 import { SidePanel } from "../../components/SidePanel";
 import { StatusBadge } from "../../components/StatusBadge";
@@ -30,6 +32,7 @@ export function KnowledgePage() {
   const [domain, setDomain] = useState("");
   const [localSelectedId, setLocalSelectedId] = useState<string | null>(null);
   const [selectedEvidence, setSelectedEvidence] = useState<Evidence | null>(null);
+  const [governanceOpen, setGovernanceOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const setGraphSelectedId = useUIStore((state) => state.setGraphSelectedId);
 
@@ -87,6 +90,15 @@ export function KnowledgePage() {
         <header>
           <div><span className="eyebrow">知識頁面</span><h1>知識目錄</h1></div>
           <div className="knowledge-index__header-actions">
+            <button
+              className="icon-button"
+              type="button"
+              onClick={() => setGovernanceOpen(true)}
+              title="知識庫體檢（Lint）與歷史快照回滾"
+              aria-label="知識庫體檢與版本"
+            >
+              <ShieldCheck size={15} />
+            </button>
             {bootstrap.data?.project.projectId && !isWorkspaceEmpty ? (
               <a
                 className="icon-button"
@@ -188,6 +200,11 @@ export function KnowledgePage() {
           </div>
         ) : null}
       </SidePanel>
+      <GovernanceDrawer
+        open={governanceOpen}
+        onOpenChange={setGovernanceOpen}
+        onSelectKnowledge={selectKnowledge}
+      />
     </div>
   );
 }
@@ -199,5 +216,5 @@ function ContextExcerpt({ evidence }: { evidence: Evidence }) {
   return <pre className="context-excerpt">{context.slice(0, start)}<mark>{context.slice(start, end)}</mark>{context.slice(end)}</pre>;
 }
 
-function typeName(type: string) { return ({ concept: "概念", process: "流程", rule: "規則", system: "系統", role: "角色", domain: "領域", interface: "介面", metric: "指標", entity: "實體" } as Record<string, string>)[type] ?? type; }
+function typeName(type: string) { return ({ concept: "概念", process: "流程", workflow: "流程", rule: "規則", standard: "規範", system: "系統", role: "角色", domain: "領域", interface: "介面", metric: "指標", entity: "實體", reference: "參考", synthesis: "問答沉澱" } as Record<string, string>)[type] ?? type; }
 function formatDate(value: string) { return new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value)); }

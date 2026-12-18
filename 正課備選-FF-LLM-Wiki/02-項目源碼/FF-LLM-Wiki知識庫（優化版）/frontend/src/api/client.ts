@@ -6,17 +6,24 @@ import type {
   Bootstrap,
   CodexDeviceFlow,
   CompileRun,
+  ContradictionReport,
   Conversation,
   ConversationSummary,
+  DistillAnswerResponse,
   DomainTemplateOption,
   Evidence,
   GraphProjection,
+  ImportResponse,
   KnowledgeDetail,
   KnowledgeSummary,
+  LintReport,
   McpInfo,
   ModelProfile,
   OAuthLoginSession,
   RelationDetail,
+  RollbackResponse,
+  SnapshotDiffResponse,
+  SnapshotListResponse,
   SourceDetail,
   SourceSummary,
   SourceVersion,
@@ -102,19 +109,45 @@ export const api = {
   importSources: async (files: File[]) => {
     const form = new FormData();
     files.forEach((file) => form.append("files", file));
-    return request<{
-      runId: string | null;
-      items: Array<{
-        filename: string;
-        status: string;
-        message: string;
-        sourceId?: string;
-        sourceVersionId?: string;
-      }>;
-      acceptedCount: number;
-      failedCount: number;
-    }>("/sources/import", { method: "POST", body: form });
+    return request<ImportResponse>("/sources/import", { method: "POST", body: form });
   },
+  importSourceUrl: (payload: { url: string; title?: string }) =>
+    request<ImportResponse>("/sources/import-url", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  governanceLint: (projectId?: string) =>
+    request<LintReport>(
+      projectId ? `/governance/lint?projectId=${encodeURIComponent(projectId)}` : "/governance/lint",
+    ),
+  governanceContradictions: (maxPairs = 10, projectId?: string) =>
+    request<ContradictionReport>(
+      projectId
+        ? `/governance/lint/contradictions?projectId=${encodeURIComponent(projectId)}`
+        : "/governance/lint/contradictions",
+      {
+        method: "POST",
+        body: JSON.stringify({ maxPairs }),
+      },
+    ),
+  governanceSnapshots: (projectId?: string) =>
+    request<SnapshotListResponse>(
+      projectId
+        ? `/governance/snapshots?projectId=${encodeURIComponent(projectId)}`
+        : "/governance/snapshots",
+    ),
+  governanceSnapshotDiff: (fromId: string, toId: string, projectId?: string) => {
+    const params = new URLSearchParams({ from: fromId, to: toId });
+    if (projectId) params.set("projectId", projectId);
+    return request<SnapshotDiffResponse>(`/governance/snapshots/diff?${params.toString()}`);
+  },
+  rollbackSnapshot: (snapshotId: string, projectId?: string) =>
+    request<RollbackResponse>(
+      projectId
+        ? `/governance/snapshots/${encodeURIComponent(snapshotId)}/rollback?projectId=${encodeURIComponent(projectId)}`
+        : `/governance/snapshots/${encodeURIComponent(snapshotId)}/rollback`,
+      { method: "POST" },
+    ),
   compileRun: (runId: string) => request<CompileRun>(`/compile-runs/${runId}`),
   compileRuns: (params = "pageSize=100") =>
     request<{ items: CompileRun[] }>(`/compile-runs?${params}`),
@@ -155,6 +188,20 @@ export const api = {
   answer: (answerId: string) => request<AnswerResult>(`/answers/${answerId}`),
   retryAnswer: (answerId: string) =>
     request<{ answerId: string; conversationId: string }>(`/answers/${answerId}/retry`, { method: "POST" }),
+  distillAnswer: (
+    answerId: string,
+    payload: {
+      title?: string;
+      domain?: string;
+      summary?: string;
+      markdown?: string;
+      publishImmediately?: boolean;
+    },
+  ) =>
+    request<DistillAnswerResponse>(`/answers/${encodeURIComponent(answerId)}/distill`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   deepseek: () => request<ModelProfile>("/settings/deepseek"),
   saveDeepseek: (payload: { name: string; baseUrl: string; modelId: string; apiKey?: string }) =>
     request<ModelProfile>("/settings/deepseek", { method: "PUT", body: JSON.stringify(payload) }),
