@@ -25,7 +25,7 @@ import { Vector2, Vector3 } from "three";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { api } from "../../api/client";
 import type { GraphDomain, GraphEdge, GraphNode } from "../../api/types";
-import { ErrorState, LoadingState } from "../../components/AsyncState";
+import { EmptyState, ErrorState, LoadingState } from "../../components/AsyncState";
 import { StatusBadge } from "../../components/StatusBadge";
 import { useUIStore } from "../../state/ui";
 
@@ -150,7 +150,7 @@ export function GraphPage() {
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || !graph.data) return;
+    if (!stage || !graph.data || graph.data.nodes.length === 0) return;
 
     setRenderError(null);
     stage.replaceChildren();
@@ -385,6 +385,20 @@ export function GraphPage() {
       {graph.isLoading ? <div className="graph-state"><LoadingState label="正在載入知識關係" /></div> : null}
       {graph.isError ? <div className="graph-state"><ErrorState message={graph.error.message} onRetry={() => graph.refetch()} /></div> : null}
       {renderError ? <div className="graph-state"><ErrorState message={renderError} /></div> : null}
+      {!graph.isLoading && !graph.isError && graph.data && graph.data.nodes.length === 0 ? (
+        <div className="graph-state">
+          <EmptyState
+            icon={<Network size={22} />}
+            title="此工作區尚無知識圖譜"
+            description="請先前往資料管理匯入原始檔案並確認發佈知識版本，系統將自動建立三維關聯圖譜。"
+            action={
+              <button className="button button--primary" type="button" onClick={() => navigate("/sources")}>
+                前往資料管理
+              </button>
+            }
+          />
+        </div>
+      ) : null}
 
       <header className="graph-hud graph-hud--top">
         <div className="graph-title">
@@ -432,7 +446,7 @@ export function GraphPage() {
           <strong>{filteredData.nodes.length}</strong> 個節點
           <span>·</span>
           <strong>{filteredData.links.length}</strong> 條關係
-          {graph.data ? <><span>·</span><b>知識版本 {graph.data.snapshotId}</b></> : null}
+          {graph.data?.snapshotId ? <><span>·</span><b>知識版本 {graph.data.snapshotId}</b></> : null}
         </div>
         <div className="graph-controls">
           <button
@@ -454,7 +468,7 @@ export function GraphPage() {
         </div>
       </div>
 
-      {!graph.isLoading && !renderError && filteredData.nodes.length === 0 ? (
+      {!graph.isLoading && !renderError && (graph.data?.nodes.length ?? 0) > 0 && filteredData.nodes.length === 0 ? (
         <div className="graph-empty">
           <Search size={22} />
           <strong>沒有匹配的知識節點</strong>

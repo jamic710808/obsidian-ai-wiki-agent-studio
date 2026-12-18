@@ -9,46 +9,11 @@ import httpx
 from pydantic import ValidationError
 
 from app.adapters.deepseek import CompilePayload, DeepSeekError
+from app.services.domains import domain_prompt_instruction, normalize_domain
 from app.workers.ai_bridge import bridge_base_url, bridge_token
 
 logger = logging.getLogger(__name__)
 
-_VALID_DOMAINS = {
-    "project",
-    "catalog",
-    "order",
-    "fulfillment",
-    "service",
-    "knowledge",
-    "system",
-    "quality",
-}
-_DOMAIN_ALIASES = {
-    "專案與角色": "project",
-    "项目与角色": "project",
-    "專案": "project",
-    "商品與庫存": "catalog",
-    "商品与库存": "catalog",
-    "訂單與支付": "order",
-    "订单与支付": "order",
-    "訂單": "order",
-    "履約與售後": "fulfillment",
-    "履约与售后": "fulfillment",
-    "客戶服務": "service",
-    "客户服务": "service",
-    "客服": "service",
-    "知識與模型": "knowledge",
-    "知识与模型": "knowledge",
-    "知識": "knowledge",
-    "知识": "knowledge",
-    "系統與介面": "system",
-    "系统与接口": "system",
-    "系統": "system",
-    "品質、安全與營運": "quality",
-    "质量、安全与运营": "quality",
-    "品質": "quality",
-    "质量": "quality",
-}
 _FENCED_BLOCK_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```", re.IGNORECASE)
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
@@ -121,16 +86,8 @@ def _clean_id_list(values: object, valid_pool: set[str] | None = None) -> list[s
     return result
 
 
-def _normalize_domain(value: object) -> str:
-    raw = str(value or "").strip()
-    lowered = raw.lower()
-    if lowered in _VALID_DOMAINS:
-        return lowered
-    if raw in _DOMAIN_ALIASES:
-        return _DOMAIN_ALIASES[raw]
-    if lowered in _DOMAIN_ALIASES:
-        return _DOMAIN_ALIASES[lowered]
-    return "knowledge"
+def _normalize_domain(value: object, domain_template: str = "retail") -> str:
+    return normalize_domain(value, domain_template)
 
 
 def _clamp_text(value: object, limit: int) -> str:
@@ -140,7 +97,11 @@ def _clamp_text(value: object, limit: int) -> str:
     return text[: max(0, limit - 3)].rstrip() + "..."
 
 
-def _normalize_compile_payload(parsed: dict, allowed_evidence: set[str]) -> dict:
+def _normalize_compile_payload(
+    parsed: dict,
+    allowed_evidence: set[str],
+    domain_template: str = "retail",
+) -> dict:
     raw_items = parsed.get("knowledge_items")
     if raw_items is None:
         raw_items = parsed.get("knowledgeItems")
@@ -185,7 +146,7 @@ def _normalize_compile_payload(parsed: dict, allowed_evidence: set[str]) -> dict
             {
                 "title": title,
                 "type": item_type,
-                "domain": _normalize_domain(raw_item.get("domain")),
+                "domain": _normalize_domain(raw_item.get("domain"), domain_template),
                 "summary": summary,
                 "markdown": markdown,
                 "evidence_ids": evidence_ids,
@@ -281,6 +242,7 @@ class BridgeAIClient:
         *,
         evidence: list[dict],
         existing_knowledge: list[dict],
+        domain_template: str = "retail",
     ) -> CompilePayload:
         allowed_evidence = {item["evidenceId"] for item in evidence}
         existing_ids = {item["knowledgeId"] for item in existing_knowledge}
@@ -302,12 +264,12 @@ class BridgeAIClient:
             "（例如「資訊」「介面」「呼叫」「回饋」「感測器」「記憶體」「快取」「非同步」「品質」「使用者」），"
             "即使來源為簡體中文或外文亦同；專有名詞與程式碼識別字保留原文。"
             "只能引用給定 evidence_id；不得補造事實、來源、身份或關係端點。"
+            "若本次內容與「已有知識」屬同一主題，必須一字不差沿用其原始 title 以進行合併更新，嚴禁改寫微調標題產生重複條目。"
             "輸出純 JSON（不要其他多餘說明），根字段為 knowledge_items 和 relations。"
             "knowledge_items 字段：title,type,domain,summary,markdown,evidence_ids,"
-            "related_existing_knowledge_ids。domain 只能從 project,catalog,order,fulfillment,"
-            "service,knowledge,system,quality 中選擇。"
+            f"related_existing_knowledge_ids。{domain_prompt_instruction(domain_template)}"
             "relations 字段：source_title,target_title 或 target_knowledge_id,type,directed,weight,"
-            "evidence_ids。關係必須由證據直接支持。"
+            "evidence_ids。關係必須由證據直接支持；當生成 2 個以上知識單元時，請主動抽取彼此間的架構、流程、依賴或評估關聯，避免 relations 留空。"
         )
         user_prompt = (
             f"已有知識（只能通過 knowledgeId 關聯）：\n{existing_text}\n\n"
@@ -342,7 +304,7 @@ class BridgeAIClient:
         raw_text = payload.get("text", "")
         try:
             parsed = _extract_json_object(raw_text)
-            normalized = _normalize_compile_payload(parsed, allowed_evidence)
+            normalized = _normalize_compile_payload(parsed, allowed_evidence, domain_template)
             result = CompilePayload.model_validate(normalized)
         except (KeyError, TypeError, ValueError, json.JSONDecodeError, ValidationError) as exc:
             logger.warning(

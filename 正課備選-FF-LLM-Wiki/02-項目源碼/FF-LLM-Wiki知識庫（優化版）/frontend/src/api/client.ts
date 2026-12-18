@@ -8,6 +8,7 @@ import type {
   CompileRun,
   Conversation,
   ConversationSummary,
+  DomainTemplateOption,
   Evidence,
   GraphProjection,
   KnowledgeDetail,
@@ -19,6 +20,7 @@ import type {
   SourceSummary,
   SourceVersion,
   SuggestedQuestion,
+  WorkspaceSummary,
 } from "./types";
 
 const API_PREFIX = "/api/v1";
@@ -51,6 +53,35 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   bootstrap: () => request<Bootstrap>("/bootstrap"),
+  workspaces: () =>
+    request<{ items: WorkspaceSummary[]; domainTemplates: DomainTemplateOption[] }>("/workspaces"),
+  createWorkspace: (payload: {
+    name: string;
+    description?: string;
+    domainTemplate: "general" | "retail";
+    activate?: boolean;
+  }) =>
+    request<WorkspaceSummary>("/workspaces", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  updateWorkspace: (projectId: string, payload: { name: string; description?: string }) =>
+    request<WorkspaceSummary>(`/workspaces/${encodeURIComponent(projectId)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  activateWorkspace: (projectId: string) =>
+    request<Bootstrap>(`/workspaces/${encodeURIComponent(projectId)}/activate`, {
+      method: "POST",
+    }),
+  deleteWorkspace: (projectId: string, confirmName: string) =>
+    request<{ deletedProjectId: string; bootstrap: Bootstrap }>(
+      `/workspaces/${encodeURIComponent(projectId)}`,
+      {
+        method: "DELETE",
+        body: JSON.stringify({ confirmName }),
+      },
+    ),
   sources: (params = "pageSize=100") =>
     request<{ items: SourceSummary[]; total: number }>(`/sources?${params}`),
   source: (sourceId: string) => request<SourceDetail>(`/sources/${encodeURIComponent(sourceId)}`),
@@ -86,7 +117,7 @@ export const api = {
   retryCompile: (runId: string) =>
     request<CompileRun>(`/compile-runs/${runId}/retry`, { method: "POST" }),
   knowledge: (params = "pageSize=100") =>
-    request<{ snapshotId: string; items: KnowledgeSummary[]; total: number; domains: Array<Record<string, string>> }>(
+    request<{ snapshotId: string | null; items: KnowledgeSummary[]; total: number; domains: Array<{ id: string; name: string; en: string; color: string }> }>(
       `/knowledge?${params}`,
     ),
   knowledgeDetail: (knowledgeId: string) =>
@@ -95,7 +126,7 @@ export const api = {
   relation: (relationId: string) => request<RelationDetail>(`/relations/${encodeURIComponent(relationId)}`),
   graph: () => request<GraphProjection>("/graph"),
   suggestedQuestions: () =>
-    request<{ snapshotId: string; items: SuggestedQuestion[] }>("/suggested-questions"),
+    request<{ snapshotId: string | null; items: SuggestedQuestion[] }>("/suggested-questions"),
   conversations: () => request<{ items: ConversationSummary[] }>("/conversations"),
   conversation: (conversationId: string) =>
     request<Conversation>(`/conversations/${encodeURIComponent(conversationId)}`),

@@ -6,7 +6,9 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  FolderKanban,
   KeyRound,
+  Layers,
   LoaderCircle,
   LogOut,
   Moon,
@@ -44,9 +46,27 @@ export function SettingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const setTheme = useUIStore((state) => state.setTheme);
   const setReduceMotion = useUIStore((state) => state.setReduceMotion);
+  const setWorkspaceDrawerOpen = useUIStore((state) => state.setWorkspaceDrawerOpen);
+  const resetWorkspaceViewState = useUIStore((state) => state.resetWorkspaceViewState);
 
+  const bootstrap = useQuery({ queryKey: ["bootstrap"], queryFn: api.bootstrap });
   const ai = useQuery({ queryKey: ["ai-settings"], queryFn: api.aiSettings });
   const appearance = useQuery({ queryKey: ["appearance-settings"], queryFn: api.appearance });
+
+  const activateWorkspace = useMutation({
+    mutationFn: (projectId: string) => api.activateWorkspace(projectId),
+    onSuccess: (nextBootstrap) => {
+      resetWorkspaceViewState();
+      queryClient.removeQueries({
+        predicate: (query) => {
+          const key = String(query.queryKey[0] ?? "");
+          return key !== "bootstrap" && key !== "ai-settings" && key !== "appearance-settings";
+        },
+      });
+      queryClient.setQueryData(["bootstrap"], nextBootstrap);
+      void queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
+    },
+  });
 
   const [draft, setDraft] = useState<ModelDraft>({
     authType: "api_key",
@@ -860,6 +880,49 @@ export function SettingsPage() {
               ) : null}
             </div>
           ) : null}
+        </section>
+
+        <section className="settings-section">
+          <header className="settings-section__header--split">
+            <div className="settings-section__icon"><Layers size={19} /></div>
+            <div className="settings-section__copy">
+              <h2>知識工作區</h2>
+              <p>管理多個彼此隔離的知識庫工作區。上方 AI 模型服務與下方外觀設定由所有工作區共享。</p>
+            </div>
+            <button
+              className="button button--secondary settings-ws-manage-btn"
+              type="button"
+              onClick={() => setWorkspaceDrawerOpen(true)}
+            >
+              <FolderKanban size={15} /> 管理或新建工作區
+            </button>
+          </header>
+          <div className="settings-ws-list">
+            {(bootstrap.data?.workspaces ?? []).map((ws) => (
+              <div key={ws.projectId} className={`settings-ws-row${ws.isActive ? " is-active" : ""}`}>
+                <div>
+                  <strong>
+                    {ws.name}
+                    {ws.isActive ? <span className="ws-badge ws-badge--active">目前使用中</span> : null}
+                    {ws.isBuiltin ? <span className="ws-badge ws-badge--builtin">內置保護</span> : null}
+                  </strong>
+                  <span>
+                    {ws.domainTemplate === "retail" ? "零售營運" : "通用知識"}模板 · {ws.sourceCount} 份資料 · {ws.knowledgeCount} 條知識 · {ws.relationCount} 條關係
+                  </span>
+                </div>
+                {!ws.isActive ? (
+                  <button
+                    className="button button--secondary"
+                    type="button"
+                    disabled={activateWorkspace.isPending}
+                    onClick={() => activateWorkspace.mutate(ws.projectId)}
+                  >
+                    切換
+                  </button>
+                ) : null}
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="settings-section">

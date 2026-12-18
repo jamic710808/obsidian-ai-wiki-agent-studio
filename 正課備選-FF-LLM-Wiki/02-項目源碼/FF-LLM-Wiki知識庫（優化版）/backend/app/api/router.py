@@ -20,10 +20,13 @@ from app.contracts.schemas import (
     OAuthReplyRequest,
     OAuthStartRequest,
     QuestionCreate,
+    WorkspaceCreate,
+    WorkspaceDeleteRequest,
+    WorkspaceUpdate,
 )
 from app.db.models import Answer, AnswerEvent, CompileEvent, CompileRun
 from app.db.session import get_db, session_factory
-from app.services import compilation, knowledge, qa, settings
+from app.services import compilation, knowledge, qa, settings, workspaces
 
 router = APIRouter()
 
@@ -36,6 +39,60 @@ def health() -> dict:
 @router.get("/bootstrap")
 def bootstrap(session: Session = Depends(get_db)) -> dict:
     return knowledge.bootstrap_view(session)
+
+
+@router.get("/workspaces")
+def get_workspaces(session: Session = Depends(get_db)) -> dict:
+    return workspaces.list_workspaces_payload(session)
+
+
+@router.post("/workspaces", status_code=201)
+def create_workspace(
+    payload: WorkspaceCreate,
+    session: Session = Depends(get_db),
+) -> dict:
+    return workspaces.create_workspace(
+        session,
+        name=payload.name,
+        description=payload.description,
+        domain_template=payload.domainTemplate,
+        activate=payload.activate,
+    )
+
+
+@router.patch("/workspaces/{project_id}")
+def update_workspace(
+    project_id: str,
+    payload: WorkspaceUpdate,
+    session: Session = Depends(get_db),
+) -> dict:
+    return workspaces.update_workspace(
+        session,
+        project_id,
+        name=payload.name,
+        description=payload.description,
+    )
+
+
+@router.post("/workspaces/{project_id}/activate")
+def activate_workspace(
+    project_id: str,
+    session: Session = Depends(get_db),
+) -> dict:
+    return workspaces.activate_workspace(session, project_id)
+
+
+@router.delete("/workspaces/{project_id}")
+def delete_workspace(
+    project_id: str,
+    payload: WorkspaceDeleteRequest,
+    session: Session = Depends(get_db),
+) -> dict:
+    return workspaces.delete_workspace(
+        session,
+        project_id,
+        confirm_name=payload.confirmName,
+    )
 
 
 @router.get("/sources")
@@ -70,7 +127,8 @@ def list_compile_runs(
     page_size: int = Query(default=30, alias="pageSize", ge=1, le=100),
     session: Session = Depends(get_db),
 ) -> dict:
-    statement = select(CompileRun)
+    project = knowledge.current_project(session)
+    statement = select(CompileRun).where(CompileRun.project_id == project.project_id)
     if status:
         statement = statement.where(CompileRun.status == status)
     runs = session.scalars(
@@ -78,7 +136,12 @@ def list_compile_runs(
         .offset((page - 1) * page_size)
         .limit(page_size)
     ).all()
-    return {"items": [knowledge.compile_run_view(run) for run in runs]}
+    superseded = knowledge.superseded_run_ids(session, list(runs))
+    return {
+        "items": [
+            knowledge.compile_run_view(run, superseded=run.run_id in superseded) for run in runs
+        ]
+    }
 
 
 @router.get("/sources/{source_id}")
@@ -96,7 +159,8 @@ def get_compile_run(run_id: str, session: Session = Depends(get_db)) -> dict:
     run = session.get(CompileRun, run_id)
     if not run:
         raise LookupError("處理任務不存在")
-    return knowledge.compile_run_view(run)
+    superseded = run.run_id in knowledge.superseded_run_ids(session, [run])
+    return knowledge.compile_run_view(run, superseded=superseded)
 
 
 @router.get("/compile-runs/{run_id}/review")

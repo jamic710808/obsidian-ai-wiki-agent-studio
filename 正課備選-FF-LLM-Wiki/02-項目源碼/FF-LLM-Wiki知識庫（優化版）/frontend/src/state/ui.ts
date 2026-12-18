@@ -9,12 +9,15 @@ interface UIState {
   chatDraft: string;
   graphSelectedId: string | null;
   graphDomain: string | null;
+  workspaceDrawerOpen: boolean;
   toggleSidebar: () => void;
   setTheme: (themePreference: ThemePreference) => void;
   setReduceMotion: (value: boolean) => void;
   setChatDraft: (value: string) => void;
   setGraphSelectedId: (value: string | null) => void;
   setGraphDomain: (value: string | null) => void;
+  setWorkspaceDrawerOpen: (value: boolean) => void;
+  resetWorkspaceViewState: () => void;
 }
 
 function resolveTheme(preference: ThemePreference): ResolvedTheme {
@@ -32,6 +35,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   chatDraft: "",
   graphSelectedId: null,
   graphDomain: null,
+  workspaceDrawerOpen: false,
   toggleSidebar: () =>
     set((state) => {
       const value = !state.sidebarCollapsed;
@@ -53,6 +57,9 @@ export const useUIStore = create<UIState>((set, get) => ({
   setChatDraft: (chatDraft) => set({ chatDraft }),
   setGraphSelectedId: (graphSelectedId) => set({ graphSelectedId }),
   setGraphDomain: (graphDomain) => set({ graphDomain }),
+  setWorkspaceDrawerOpen: (workspaceDrawerOpen) => set({ workspaceDrawerOpen }),
+  resetWorkspaceViewState: () =>
+    set({ chatDraft: "", graphSelectedId: null, graphDomain: null }),
 }));
 
 const media = window.matchMedia("(prefers-color-scheme: dark)");

@@ -21,17 +21,6 @@ import { SidePanel } from "../../components/SidePanel";
 import { StatusBadge } from "../../components/StatusBadge";
 import { useUIStore } from "../../state/ui";
 
-const domainNames: Record<string, string> = {
-  project: "專案與角色",
-  catalog: "商品與庫存",
-  order: "訂單與支付",
-  fulfillment: "履約與售後",
-  service: "客戶服務",
-  knowledge: "知識與模型",
-  system: "系統與介面",
-  quality: "品質、安全與營運",
-};
-
 export function KnowledgePage() {
   const { knowledgeId } = useParams();
   const navigate = useNavigate();
@@ -64,6 +53,11 @@ export function KnowledgePage() {
   }, [knowledgeId]);
 
   const domains = useMemo(() => list.data?.domains ?? [], [list.data?.domains]);
+  const domainById = useMemo(
+    () => new Map(domains.map((item) => [item.id, item])),
+    [domains],
+  );
+  const isWorkspaceEmpty = Boolean(list.data && !list.data.snapshotId);
   const relatedByType = useMemo(() => {
     const groups = new Map<string, KnowledgeRelation[]>();
     for (const relation of detail.data?.relations ?? []) {
@@ -95,16 +89,24 @@ export function KnowledgePage() {
         <label className="search-field"><Search size={15} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜尋知識標題或內容" /></label>
         <div className="filter-pills">
           <button className={!domain ? "is-active" : ""} onClick={() => setDomain("")} type="button">全部</button>
-          {domains.map((item) => <button className={domain === item.id ? "is-active" : ""} key={item.id} onClick={() => setDomain(item.id)} type="button">{domainNames[item.id] ?? item.name}</button>)}
+          {domains.map((item) => <button className={domain === item.id ? "is-active" : ""} key={item.id} onClick={() => setDomain(item.id)} type="button">{item.name}</button>)}
         </div>
         <div className="knowledge-index__list">
           {list.isLoading ? <LoadingState label="正在讀取知識目錄" /> : null}
           {list.isError ? <ErrorState message={list.error.message} onRetry={() => list.refetch()} /> : null}
-          {list.data?.items.length === 0 ? <EmptyState icon={<BookOpenText />} title="沒有匹配的知識" description="調整搜尋關鍵字或領域篩選。" /> : null}
+          {isWorkspaceEmpty ? (
+            <EmptyState
+              icon={<BookOpenText />}
+              title="此工作區尚未建立知識"
+              description="先前往資料管理匯入原始檔案並確認發佈，即可在此瀏覽結構化知識頁面。"
+              action={<Link className="button button--primary" to="/sources">前往資料管理</Link>}
+            />
+          ) : null}
+          {!isWorkspaceEmpty && list.data?.items.length === 0 ? <EmptyState icon={<BookOpenText />} title="沒有匹配的知識" description="調整搜尋關鍵字或領域篩選。" /> : null}
           {list.data?.items.map((item) => (
             <button className={effectiveId === item.knowledgeId ? "is-active" : ""} key={item.knowledgeId} onClick={() => selectKnowledge(item.knowledgeId)} type="button">
-              <i data-domain={item.domain}><BookOpenText size={16} /></i>
-              <span><strong>{item.title}</strong><small>{item.summary}</small><em>{domainNames[item.domain] ?? item.domain} · {typeName(item.type)}</em></span>
+              <i data-domain={item.domain} style={domainById.get(item.domain)?.color ? { color: domainById.get(item.domain)?.color } : undefined}><BookOpenText size={16} /></i>
+              <span><strong>{item.title}</strong><small>{item.summary}</small><em>{domainById.get(item.domain)?.name ?? item.domain} · {typeName(item.type)}</em></span>
               <ChevronRight size={14} />
             </button>
           ))}
@@ -114,11 +116,22 @@ export function KnowledgePage() {
       <main className="knowledge-reader">
         {detail.isLoading ? <LoadingState label="正在開啟知識頁面" /> : null}
         {detail.isError ? <ErrorState message={detail.error.message} onRetry={() => detail.refetch()} /> : null}
-        {!effectiveId && !detail.isLoading ? <EmptyState icon={<BookOpenText />} title="選擇一條知識" description="從左側目錄開啟知識頁面，並檢視來源與關係。" /> : null}
+        {!effectiveId && !detail.isLoading ? (
+          isWorkspaceEmpty ? (
+            <EmptyState
+              icon={<BookOpenText />}
+              title="準備開始建立此工作區知識"
+              description="匯入 Markdown、純文字或 PDF 檔案後，系統將自動編譯主題知識頁並建立原文證據回溯。"
+              action={<Link className="button button--primary" to="/sources">匯入第一份資料</Link>}
+            />
+          ) : (
+            <EmptyState icon={<BookOpenText />} title="選擇一條知識" description="從左側目錄開啟知識頁面，並檢視來源與關係。" />
+          )
+        ) : null}
         {detail.data ? (
           <>
             <header className="knowledge-reader__header">
-              <div className="knowledge-reader__breadcrumb"><span>知識頁面</span><ChevronRight size={13} /><span>{domainNames[detail.data.domain] ?? detail.data.domain}</span></div>
+              <div className="knowledge-reader__breadcrumb"><span>知識頁面</span><ChevronRight size={13} /><span>{domainById.get(detail.data.domain)?.name ?? detail.data.domain}</span></div>
               <div className="knowledge-reader__title"><div><span className="type-label">{typeName(detail.data.type)}</span><h2>{detail.data.title}</h2><p>{detail.data.summary}</p></div><div className="reader-actions"><button className="icon-button" onClick={copyLink} type="button" title="複製頁面連結">{copied ? <Check size={17} /> : <Link2 size={17} />}</button><button className="button button--secondary" type="button" onClick={() => { setGraphSelectedId(detail.data.knowledgeId); navigate("/graph"); }}><GitFork size={15} />在圖譜中檢視</button></div></div>
               <div className="knowledge-reader__meta"><StatusBadge status={detail.data.reviewStatus} /><span>{detail.data.sourceCount} 個來源</span><span>{detail.data.relations.length} 條關係</span><span>更新於 {formatDate(detail.data.updatedAt)}</span></div>
             </header>

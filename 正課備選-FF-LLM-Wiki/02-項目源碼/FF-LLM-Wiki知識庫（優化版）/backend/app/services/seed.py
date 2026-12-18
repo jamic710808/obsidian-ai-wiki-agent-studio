@@ -54,8 +54,11 @@ def _validate_manifest(fixture_dir: Path, manifest: dict) -> None:
         path = fixture_dir / item["path"]
         if not path.is_file():
             raise RuntimeError(f"內置資料缺失：{item['path']}")
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != item["sha256"]:
+        raw_bytes = path.read_bytes()
+        normalized_bytes = raw_bytes.replace(b"\r\n", b"\n")
+        actual_raw = hashlib.sha256(raw_bytes).hexdigest()
+        actual_norm = hashlib.sha256(normalized_bytes).hexdigest()
+        if item["sha256"] not in {actual_raw, actual_norm}:
             raise RuntimeError(f"內置資料校驗失敗：{item['sourceVersionId']}")
 
 
@@ -80,6 +83,8 @@ def seed_if_needed(session: Session) -> dict:
     project = Project(
         project_id=PROJECT_ID,
         name="連鎖零售企業客戶服務與知識營運",
+        description="內置連鎖零售客服、訂單、履約與營運知識基準工作區。",
+        domain_template="retail",
         seeded_version=SEED_VERSION,
     )
     session.add(project)
@@ -235,6 +240,7 @@ def seed_if_needed(session: Session) -> dict:
             theme_preference="dark",
             reduce_motion=False,
             default_model_profile_id="deepseek-default",
+            active_project_id=PROJECT_ID,
         )
     )
     session.commit()

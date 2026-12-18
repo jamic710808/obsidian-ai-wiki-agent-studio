@@ -26,7 +26,7 @@ from app.services.knowledge import (
     conversation_detail,
     conversation_view,
     current_project,
-    current_snapshot,
+    current_snapshot_optional,
     search_knowledge,
 )
 from app.services.settings import get_client
@@ -69,8 +69,12 @@ def _question_context(session: Session, question: Message) -> str:
 
 
 def list_conversations(session: Session) -> list[dict]:
+    project = current_project(session)
     conversations = session.scalars(
-        select(Conversation).order_by(Conversation.updated_at.desc()).limit(40)
+        select(Conversation)
+        .where(Conversation.project_id == project.project_id)
+        .order_by(Conversation.updated_at.desc())
+        .limit(40)
     ).all()
     return [conversation_view(item) for item in conversations]
 
@@ -97,7 +101,9 @@ def submit_question(session: Session, conversation_id: str, question: str) -> di
         raise ValueError("問題不能為空")
     if len(normalized) > 4000:
         raise ValueError("問題內容過長")
-    snapshot = current_snapshot(session)
+    snapshot = current_snapshot_optional(session)
+    if not snapshot:
+        raise ValueError("目前工作區尚未發佈知識，請先前往「資料管理」匯入並確認資料")
     question_message = Message(
         message_id=f"MSG-{uuid.uuid4().hex.upper()}",
         conversation_id=conversation_id,

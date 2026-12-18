@@ -3,10 +3,11 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import AsyncIterator
-from typing import Literal
 
 import httpx
 from pydantic import BaseModel, Field, ValidationError, field_validator
+
+from app.services.domains import domain_prompt_instruction, normalize_domain, valid_domain_ids
 
 
 class DeepSeekError(RuntimeError):
@@ -20,16 +21,7 @@ class DeepSeekError(RuntimeError):
 class CompiledKnowledge(BaseModel):
     title: str = Field(min_length=2, max_length=120)
     type: str = Field(default="concept", min_length=2, max_length=40)
-    domain: Literal[
-        "project",
-        "catalog",
-        "order",
-        "fulfillment",
-        "service",
-        "knowledge",
-        "system",
-        "quality",
-    ]
+    domain: str = Field(min_length=2, max_length=40)
     summary: str = Field(min_length=8, max_length=500)
     markdown: str = Field(min_length=20)
     evidence_ids: list[str] = Field(min_length=1)
@@ -94,9 +86,11 @@ class DeepSeekClient:
         *,
         evidence: list[dict],
         existing_knowledge: list[dict],
+        domain_template: str = "retail",
     ) -> CompilePayload:
         allowed_evidence = {item["evidenceId"] for item in evidence}
         existing_ids = {item["knowledgeId"] for item in existing_knowledge}
+        allowed_domains = valid_domain_ids(domain_template)
         evidence_text = "\n\n".join(
             f"[{item['evidenceId']}] {item['sourceTitle']}\n{item['quote']}" for item in evidence
         )
@@ -113,12 +107,12 @@ class DeepSeekClient:
             "所有輸出的標題、類型、摘要、Markdown 內文及關係類型一律轉譯為台灣繁體中文（zh-TW）"
             "與台灣慣用技術詞彙，即使來源為簡體中文或外文亦同；專有名詞保留原文。"
             "只能引用給定 evidence_id；不得補造事實、來源、身份或關係端點。"
+            "若本次內容與「已有知識」屬同一主題，必須一字不差沿用其原始 title 以進行合併更新，嚴禁改寫微調標題產生重複條目。"
             "輸出嚴格 JSON，根字段為 knowledge_items 和 relations。"
             "knowledge_items 字段：title,type,domain,summary,markdown,evidence_ids,"
-            "related_existing_knowledge_ids。domain 只能從 project,catalog,order,fulfillment,"
-            "service,knowledge,system,quality 中選擇。"
+            f"related_existing_knowledge_ids。{domain_prompt_instruction(domain_template)}"
             "relations 字段：source_title,target_title 或 target_knowledge_id,type,directed,weight,"
-            "evidence_ids。關係必須由證據直接支持。"
+            "evidence_ids。關係必須由證據直接支持；當生成 2 個以上知識單元時，請主動抽取彼此間的內部關聯，避免 relations 留空。"
         )
         user_prompt = (
             f"已有知識（只能通過 knowledgeId 關聯）：\n{existing_text}\n\n"
@@ -146,6 +140,8 @@ class DeepSeekClient:
             ) from exc
 
         for item in result.knowledge_items:
+            if item.domain not in allowed_domains:
+                item.domain = normalize_domain(item.domain, domain_template)
             if not set(item.evidence_ids).issubset(allowed_evidence):
                 raise DeepSeekError("invalid_evidence_reference", "知識結果引用了本次範圍外的證據")
             if not set(item.related_existing_knowledge_ids).issubset(existing_ids):

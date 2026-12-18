@@ -61,6 +61,22 @@ class AppearanceUpdate(BaseModel):
     reduceMotion: bool = False
 
 
+class WorkspaceCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    description: str = Field(default="", max_length=500)
+    domainTemplate: Literal["general", "retail"] = "general"
+    activate: bool = True
+
+
+class WorkspaceUpdate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    description: str = Field(default="", max_length=500)
+
+
+class WorkspaceDeleteRequest(BaseModel):
+    confirmName: str = Field(min_length=1, max_length=120)
+
+
 class ApiErrorDetail(BaseModel):
     code: str
     message: str

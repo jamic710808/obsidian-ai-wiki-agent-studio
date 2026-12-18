@@ -30,6 +30,8 @@ class Project(Base):
 
     project_id: Mapped[str] = mapped_column(String(96), primary_key=True)
     name: Mapped[str] = mapped_column(String(240))
+    description: Mapped[str] = mapped_column(Text, default="")
+    domain_template: Mapped[str] = mapped_column(String(40), default="general")
     current_snapshot_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     seeded_version: Mapped[str | None] = mapped_column(String(40), nullable=True)
     initialized_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -298,6 +300,7 @@ class AppPreference(Base):
     theme_preference: Mapped[str] = mapped_column(String(16), default="dark")
     reduce_motion: Mapped[bool] = mapped_column(Boolean, default=False)
     default_model_profile_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    active_project_id: Mapped[str | None] = mapped_column(String(96), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
     )

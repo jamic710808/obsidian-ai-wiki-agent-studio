@@ -125,9 +125,33 @@ export interface CompileRun {
   issues: Array<{ code: string; message: string; object?: string }>;
   modelId?: string | null;
   publishedSnapshotId?: string | null;
+  superseded?: boolean;
+  canRetry?: boolean;
   error?: ApiErrorShape | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface DomainTemplateOption {
+  id: "general" | "retail";
+  name: string;
+  description: string;
+  domains: Array<{ id: string; name: string; en: string; color: string }>;
+}
+
+export interface WorkspaceSummary {
+  projectId: string;
+  name: string;
+  description: string;
+  domainTemplate: "general" | "retail";
+  isBuiltin: boolean;
+  isActive: boolean;
+  sourceCount: number;
+  knowledgeCount: number;
+  relationCount: number;
+  currentSnapshotId: string | null;
+  initializedAt: string | null;
+  updatedAt: string | null;
 }
 
 export interface Bootstrap {
@@ -136,10 +160,15 @@ export interface Bootstrap {
   project: {
     projectId: string;
     name: string;
+    description: string;
+    domainTemplate: "general" | "retail";
+    isBuiltin: boolean;
     sourceCount: number;
     sourceVersionCount: number;
-    seededVersion: string;
+    seededVersion: string | null;
   };
+  workspaces: WorkspaceSummary[];
+  domainTemplates: DomainTemplateOption[];
   snapshot: SnapshotSummary | null;
   appearance: Appearance;
   model: ModelProfile;
@@ -271,7 +300,7 @@ export interface GraphEdge {
 }
 
 export interface GraphProjection {
-  snapshotId: string;
+  snapshotId: string | null;
   domains: GraphDomain[];
   nodes: GraphNode[];
   edges: GraphEdge[];

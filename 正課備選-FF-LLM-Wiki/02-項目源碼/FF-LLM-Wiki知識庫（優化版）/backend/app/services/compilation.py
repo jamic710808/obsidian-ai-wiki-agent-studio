@@ -28,7 +28,13 @@ from app.db.models import (
     SuggestedQuestion,
 )
 from app.db.session import session_factory
-from app.services.knowledge import compile_run_view, current_project, search_knowledge
+from app.services.domains import default_domain, resolve_template_id
+from app.services.knowledge import (
+    compile_run_view,
+    current_project,
+    search_knowledge,
+    superseded_run_ids,
+)
 from app.services.seed import rebuild_search_index
 from app.services.settings import get_client
 
@@ -112,7 +118,13 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
             continue
         digest = hashlib.sha256(data).hexdigest()
         duplicate = session.scalar(
-            select(SourceVersion).where(SourceVersion.content_sha256 == digest).limit(1)
+            select(SourceVersion)
+            .join(Source, SourceVersion.source_id == Source.source_id)
+            .where(
+                Source.project_id == project.project_id,
+                SourceVersion.content_sha256 == digest,
+            )
+            .limit(1)
         )
         if duplicate:
             imported.append(
@@ -132,7 +144,12 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
             continue
 
         source = session.scalar(
-            select(Source).where(func.lower(Source.filename) == filename.lower()).limit(1)
+            select(Source)
+            .where(
+                Source.project_id == project.project_id,
+                func.lower(Source.filename) == filename.lower(),
+            )
+            .limit(1)
         )
         if source:
             version_count = (
@@ -153,7 +170,7 @@ async def import_files(session: Session, files: list[UploadFile]) -> dict:
                 project_id=project.project_id,
                 title=_frontmatter_value(extracted, "title") or Path(filename).stem,
                 filename=filename,
-                domain="knowledge",
+                domain=default_domain(project.domain_template),
                 document_type="pdf" if extension == ".pdf" else "markdown",
                 status="update_pending",
             )
@@ -374,13 +391,16 @@ async def execute_compile_run(run_id: str) -> None:
             _record_event(session, run, "extracting", "資料內容和可定位證據已經讀取")
 
             project = session.get(Project, run.project_id)
-            if not project or not project.current_snapshot_id:
+            if not project:
                 raise DeepSeekError(
-                    "snapshot_missing", "當前沒有可用於增量編譯的知識版本", retryable=False
+                    "project_missing", "所屬知識工作區不存在", retryable=False
                 )
+            domain_template = resolve_template_id(project.domain_template)
             query_text = " ".join(fragment["quote"][:160] for fragment in evidence_payload[:8])
-            existing_items = search_knowledge(
-                session, project.current_snapshot_id, query_text, limit=20
+            existing_items = (
+                search_knowledge(session, project.current_snapshot_id, query_text, limit=20)
+                if project.current_snapshot_id
+                else []
             )
             existing_context = [
                 {
@@ -398,13 +418,18 @@ async def execute_compile_run(run_id: str) -> None:
             result = await client.compile_knowledge(
                 evidence=evidence_payload,
                 existing_knowledge=existing_context,
+                domain_template=domain_template,
             )
 
-            current_items = session.scalars(
-                select(KnowledgeItem).where(
-                    KnowledgeItem.snapshot_id == project.current_snapshot_id
-                )
-            ).all()
+            current_items = (
+                session.scalars(
+                    select(KnowledgeItem).where(
+                        KnowledgeItem.snapshot_id == project.current_snapshot_id
+                    )
+                ).all()
+                if project.current_snapshot_id
+                else []
+            )
             existing_by_title = {item.title.casefold(): item for item in current_items}
             candidate_items: list[dict] = []
             title_to_id: dict[str, str] = {}
@@ -558,9 +583,10 @@ def review_view(session: Session, run_id: str) -> dict:
     run = session.get(CompileRun, run_id)
     if not run:
         raise LookupError("處理任務不存在")
+    superseded = run.run_id in superseded_run_ids(session, [run])
     candidate = run.candidate or {"knowledgeItems": [], "relations": []}
     return {
-        **compile_run_view(run),
+        **compile_run_view(run, superseded=superseded),
         "knowledgeItems": candidate.get("knowledgeItems", []),
         "relations": candidate.get("relations", []),
         "summary": {
@@ -586,8 +612,8 @@ def accept_run(session: Session, run_id: str) -> dict:
     if run.status != "awaiting_review" or not run.candidate:
         raise ValueError("當前處理結果尚不能發佈")
     project = session.get(Project, run.project_id)
-    if not project or not project.current_snapshot_id:
-        raise ValueError("當前知識版本不存在")
+    if not project:
+        raise ValueError("所屬知識工作區不存在")
     previous_id = project.current_snapshot_id
     now = datetime.now(UTC)
     snapshot_id = f"KS-{now.strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:8].upper()}"
@@ -596,7 +622,7 @@ def accept_run(session: Session, run_id: str) -> dict:
         project_id=project.project_id,
         version=now.strftime("%Y.%m.%d.%H%M"),
         status="accepted",
-        compiled_by={"provider": "DeepSeek", "modelId": run.model_id},
+        compiled_by={"provider": "AI", "modelId": run.model_id},
         model_id=run.model_id,
         accepted_at=now,
     )
@@ -606,9 +632,13 @@ def accept_run(session: Session, run_id: str) -> dict:
     _append_event(session, run, "publishing", "正在發佈新的知識版本")
     session.flush()
 
-    current_items = session.scalars(
-        select(KnowledgeItem).where(KnowledgeItem.snapshot_id == previous_id)
-    ).all()
+    current_items = (
+        session.scalars(
+            select(KnowledgeItem).where(KnowledgeItem.snapshot_id == previous_id)
+        ).all()
+        if previous_id
+        else []
+    )
     candidate_by_id = {
         item["knowledgeId"]: item for item in run.candidate.get("knowledgeItems", [])
     }
@@ -633,9 +663,13 @@ def accept_run(session: Session, run_id: str) -> dict:
         merged_items.append(_knowledge_from_candidate(snapshot_id, candidate, now))
     session.add_all(merged_items)
 
-    current_relations = session.scalars(
-        select(Relation).where(Relation.snapshot_id == previous_id)
-    ).all()
+    current_relations = (
+        session.scalars(
+            select(Relation).where(Relation.snapshot_id == previous_id)
+        ).all()
+        if previous_id
+        else []
+    )
     relation_signatures: set[tuple[str, str, str]] = set()
     merged_relations: list[Relation] = []
     for relation in current_relations:
@@ -680,9 +714,13 @@ def accept_run(session: Session, run_id: str) -> dict:
         )
     session.add_all(merged_relations)
 
-    previous_questions = session.scalars(
-        select(SuggestedQuestion).where(SuggestedQuestion.snapshot_id == previous_id).limit(4)
-    ).all()
+    previous_questions = (
+        session.scalars(
+            select(SuggestedQuestion).where(SuggestedQuestion.snapshot_id == previous_id).limit(4)
+        ).all()
+        if previous_id
+        else []
+    )
     for index, question in enumerate(previous_questions, start=1):
         related = [item for item in question.related_knowledge_ids if item in valid_ids]
         session.add(
@@ -694,9 +732,20 @@ def accept_run(session: Session, run_id: str) -> dict:
                 generated_at=now,
             )
         )
-    new_titles = [item["title"] for item in run.candidate.get("knowledgeItems", [])]
-    if new_titles:
-        first = run.candidate["knowledgeItems"][0]
+    candidate_items_list = run.candidate.get("knowledgeItems", [])
+    if not previous_questions:
+        for idx, item in enumerate(candidate_items_list[:4], start=1):
+            session.add(
+                SuggestedQuestion(
+                    question_id=f"SQ-{snapshot_id}-INIT-{idx}",
+                    snapshot_id=snapshot_id,
+                    text=f"{item['title']}的核心重點是什麼？",
+                    related_knowledge_ids=[item["knowledgeId"]],
+                    generated_at=now,
+                )
+            )
+    elif candidate_items_list:
+        first = candidate_items_list[0]
         session.add(
             SuggestedQuestion(
                 question_id=f"SQ-{snapshot_id}-NEW",
@@ -739,7 +788,9 @@ def accept_run(session: Session, run_id: str) -> dict:
     knowledge_counts: Counter[str] = Counter(
         source_id for item in merged_items for source_id in (item.source_ids or [])
     )
-    for source in session.scalars(select(Source)).all():
+    for source in session.scalars(
+        select(Source).where(Source.project_id == project.project_id)
+    ).all():
         source.knowledge_count = knowledge_counts[source.source_id]
     session.flush()
     rebuild_search_index(session, snapshot_id, commit=False)
@@ -772,6 +823,8 @@ def retry_run(session: Session, run_id: str) -> dict:
         raise LookupError("處理任務不存在")
     if previous.status not in {"failed", "interrupted"}:
         raise ValueError("只有失敗或中斷的任務可以重新處理")
+    if previous.run_id in superseded_run_ids(session, [previous]):
+        raise ValueError("這批資料版本已由後續任務處理完成，無須重複執行")
     run = CompileRun(
         run_id=f"RUN-{uuid.uuid4().hex.upper()}",
         project_id=previous.project_id,

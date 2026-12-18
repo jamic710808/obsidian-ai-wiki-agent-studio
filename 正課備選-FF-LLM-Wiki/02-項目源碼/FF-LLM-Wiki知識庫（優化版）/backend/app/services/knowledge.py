@@ -25,18 +25,18 @@ from app.db.models import (
     SourceVersion,
     SuggestedQuestion,
 )
+from app.services.domains import (
+    RETAIL_DOMAINS,
+    default_domain,
+    get_domain_by_id,
+    get_domains,
+    list_domain_templates,
+    resolve_template_id,
+)
 from app.services.seed import PROJECT_ID
+from app.services.workspaces import list_workspaces
 
-DOMAIN_META = [
-    {"id": "project", "name": "項目與角色", "en": "PROJECT", "color": "#0891b2"},
-    {"id": "catalog", "name": "商品與庫存", "en": "CATALOG", "color": "#d97706"},
-    {"id": "order", "name": "訂單與支付", "en": "ORDER", "color": "#d946ef"},
-    {"id": "fulfillment", "name": "履約與售後", "en": "FULFILLMENT", "color": "#65a30d"},
-    {"id": "service", "name": "客戶服務", "en": "SERVICE", "color": "#3b82f6"},
-    {"id": "knowledge", "name": "知識與模型", "en": "KNOWLEDGE", "color": "#ea580c"},
-    {"id": "system", "name": "系統與介面", "en": "SYSTEM", "color": "#0d9488"},
-    {"id": "quality", "name": "品質、安全與營運", "en": "QUALITY", "color": "#f43f5e"},
-]
+DOMAIN_META = RETAIL_DOMAINS
 DOMAIN_BY_ID = {item["id"]: {**item, "index": index} for index, item in enumerate(DOMAIN_META)}
 
 
@@ -49,19 +49,35 @@ def iso(value: datetime | None) -> str | None:
 
 
 def current_project(session: Session) -> Project:
-    project = session.get(Project, PROJECT_ID)
+    preference = session.get(AppPreference, "default")
+    project: Project | None = None
+    if preference and preference.active_project_id:
+        project = session.get(Project, preference.active_project_id)
+    if not project:
+        project = session.get(Project, PROJECT_ID)
+    if not project:
+        project = session.scalar(
+            select(Project).order_by(Project.initialized_at.asc()).limit(1)
+        )
     if not project:
         raise LookupError("知識項目尚未初始化")
+    if preference and preference.active_project_id != project.project_id:
+        preference.active_project_id = project.project_id
+        session.commit()
     return project
 
 
-def current_snapshot(session: Session) -> Snapshot:
+def current_snapshot_optional(session: Session) -> Snapshot | None:
     project = current_project(session)
     if not project.current_snapshot_id:
-        raise LookupError("當前沒有已發佈的知識版本")
-    snapshot = session.get(Snapshot, project.current_snapshot_id)
+        return None
+    return session.get(Snapshot, project.current_snapshot_id)
+
+
+def current_snapshot(session: Session) -> Snapshot:
+    snapshot = current_snapshot_optional(session)
     if not snapshot:
-        raise LookupError("當前知識版本不存在")
+        raise LookupError("當前沒有已發佈的知識版本")
     return snapshot
 
 
@@ -81,7 +97,36 @@ def snapshot_summary(snapshot: Snapshot | None) -> dict | None:
     }
 
 
-def compile_run_view(run: CompileRun) -> dict:
+def superseded_run_ids(session: Session, runs: list[CompileRun]) -> set[str]:
+    """判定哪些失敗或中斷任務的原件版本已全部由後續完成的任務涵蓋。"""
+    candidates = [run for run in runs if run.status in {"failed", "interrupted"}]
+    if not candidates:
+        return set()
+    project_ids = {run.project_id for run in candidates}
+    completed_runs = session.scalars(
+        select(CompileRun).where(
+            CompileRun.project_id.in_(project_ids),
+            CompileRun.status == "completed",
+        )
+    ).all()
+    superseded: set[str] = set()
+    for run in candidates:
+        target_versions = set(run.source_version_ids or [])
+        if not target_versions:
+            continue
+        for newer in completed_runs:
+            if newer.project_id != run.project_id or newer.run_id == run.run_id:
+                continue
+            if newer.created_at < run.created_at:
+                continue
+            if target_versions.issubset(set(newer.source_version_ids or [])):
+                superseded.add(run.run_id)
+                break
+    return superseded
+
+
+def compile_run_view(run: CompileRun, *, superseded: bool = False) -> dict:
+    can_retry = run.status in {"failed", "interrupted"} and not superseded
     return {
         "runId": run.run_id,
         "status": run.status,
@@ -91,8 +136,10 @@ def compile_run_view(run: CompileRun) -> dict:
         "issues": run.issues or [],
         "modelId": run.model_id,
         "publishedSnapshotId": run.published_snapshot_id,
+        "superseded": superseded,
+        "canRetry": can_retry,
         "error": (
-            {"code": run.error_code, "message": run.error_message, "retryable": True}
+            {"code": run.error_code, "message": run.error_message, "retryable": can_retry}
             if run.error_code
             else None
         ),
@@ -110,24 +157,48 @@ def bootstrap_view(session: Session) -> dict:
     profile = session.get(ModelProfile, preference.default_model_profile_id) if preference else None
     active_runs = session.scalars(
         select(CompileRun)
-        .where(CompileRun.status.in_(["queued", "running", "awaiting_review", "publishing"]))
+        .where(
+            CompileRun.project_id == project.project_id,
+            CompileRun.status.in_(["queued", "running", "awaiting_review", "publishing"]),
+        )
         .order_by(CompileRun.created_at.desc())
     ).all()
     recent = session.scalars(
-        select(Conversation).order_by(Conversation.updated_at.desc()).limit(12)
+        select(Conversation)
+        .where(Conversation.project_id == project.project_id)
+        .order_by(Conversation.updated_at.desc())
+        .limit(12)
     ).all()
-    source_count = session.scalar(select(func.count()).select_from(Source)) or 0
-    version_count = session.scalar(select(func.count()).select_from(SourceVersion)) or 0
+    source_count = (
+        session.scalar(
+            select(func.count()).select_from(Source).where(Source.project_id == project.project_id)
+        )
+        or 0
+    )
+    version_count = (
+        session.scalar(
+            select(func.count())
+            .select_from(SourceVersion)
+            .join(Source, SourceVersion.source_id == Source.source_id)
+            .where(Source.project_id == project.project_id)
+        )
+        or 0
+    )
     return {
         "productName": "FF - LLM Wiki知識庫",
         "attribution": "@2026 賦範空間 獨家自研",
         "project": {
             "projectId": project.project_id,
             "name": project.name,
+            "description": project.description or "",
+            "domainTemplate": resolve_template_id(project.domain_template),
+            "isBuiltin": project.project_id == PROJECT_ID,
             "sourceCount": source_count,
             "sourceVersionCount": version_count,
             "seededVersion": project.seeded_version,
         },
+        "workspaces": list_workspaces(session),
+        "domainTemplates": list_domain_templates(),
         "snapshot": snapshot_summary(snapshot),
         "appearance": appearance_view(preference),
         "model": model_profile_view(profile),
@@ -160,7 +231,8 @@ def list_sources(
     page: int = 1,
     page_size: int = 30,
 ) -> dict:
-    conditions = []
+    project = current_project(session)
+    conditions = [Source.project_id == project.project_id]
     if query:
         term = f"%{query.strip()}%"
         conditions.append(or_(Source.title.like(term), Source.filename.like(term)))
@@ -244,7 +316,18 @@ def list_knowledge(
     page: int = 1,
     page_size: int = 36,
 ) -> dict:
-    snapshot = current_snapshot(session)
+    project = current_project(session)
+    domains = get_domains(project.domain_template)
+    snapshot = current_snapshot_optional(session)
+    if not snapshot:
+        return {
+            "snapshotId": None,
+            "items": [],
+            "domains": domains,
+            "page": page,
+            "pageSize": page_size,
+            "total": 0,
+        }
     conditions = [KnowledgeItem.snapshot_id == snapshot.snapshot_id]
     if query:
         term = f"%{query.strip()}%"
@@ -264,7 +347,7 @@ def list_knowledge(
     return {
         "snapshotId": snapshot.snapshot_id,
         "items": [knowledge_summary(item) for item in items],
-        "domains": DOMAIN_META,
+        "domains": domains,
         "page": page,
         "pageSize": page_size,
         "total": total,
@@ -430,7 +513,27 @@ def relation_view(
 
 
 def graph_projection(session: Session) -> dict:
-    snapshot = current_snapshot(session)
+    project = current_project(session)
+    domains = get_domains(project.domain_template)
+    domain_by_id = get_domain_by_id(project.domain_template)
+    fallback_domain = domain_by_id[default_domain(project.domain_template)]
+    snapshot = current_snapshot_optional(session)
+    if not snapshot:
+        return {
+            "snapshotId": None,
+            "domains": domains,
+            "nodes": [],
+            "edges": [],
+            "hierarchy": {
+                "name": "知識圖譜",
+                "children": [
+                    {"id": domain["id"], "name": domain["name"], "children": []}
+                    for domain in domains
+                ],
+            },
+            "layoutSeed": 0,
+            "counts": {"nodes": 0, "edges": 0},
+        }
     items = session.scalars(
         select(KnowledgeItem).where(KnowledgeItem.snapshot_id == snapshot.snapshot_id)
     ).all()
@@ -443,7 +546,7 @@ def graph_projection(session: Session) -> dict:
         degree[relation.target_knowledge_id] += 1
     nodes = []
     for index, item in enumerate(items):
-        meta = DOMAIN_BY_ID.get(item.domain, DOMAIN_BY_ID["quality"])
+        meta = domain_by_id.get(item.domain, fallback_domain)
         nodes.append(
             {
                 "id": item.knowledge_id,
@@ -480,14 +583,14 @@ def graph_projection(session: Session) -> dict:
     layout_seed = int(hashlib.sha256(snapshot.snapshot_id.encode()).hexdigest()[:8], 16)
     return {
         "snapshotId": snapshot.snapshot_id,
-        "domains": [{**item, "index": index} for index, item in enumerate(DOMAIN_META)],
+        "domains": domains,
         "nodes": nodes,
         "edges": edges,
         "hierarchy": {
             "name": "知識圖譜",
             "children": [
                 {"id": domain["id"], "name": domain["name"], "children": grouped[domain["id"]]}
-                for domain in DOMAIN_META
+                for domain in domains
             ],
         },
         "layoutSeed": layout_seed,
@@ -496,7 +599,9 @@ def graph_projection(session: Session) -> dict:
 
 
 def suggested_questions(session: Session) -> dict:
-    snapshot = current_snapshot(session)
+    snapshot = current_snapshot_optional(session)
+    if not snapshot:
+        return {"snapshotId": None, "items": []}
     items = session.scalars(
         select(SuggestedQuestion)
         .where(SuggestedQuestion.snapshot_id == snapshot.snapshot_id)

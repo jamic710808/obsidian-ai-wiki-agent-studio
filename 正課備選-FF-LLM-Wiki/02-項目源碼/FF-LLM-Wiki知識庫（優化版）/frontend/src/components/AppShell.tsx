@@ -17,6 +17,7 @@ import { useEffect } from "react";
 import { api } from "../api/client";
 import { useUIStore } from "../state/ui";
 import { ErrorState, LoadingState } from "./AsyncState";
+import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 
 const navItems = [
   { to: "/", label: "知識問答", icon: MessageSquareText, end: true },
@@ -72,11 +73,13 @@ export function AppShell() {
             {!collapsed ? (
               <motion.div initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: "auto" }} exit={{ opacity: 0, width: 0 }}>
                 <strong>FF - LLM Wiki知識庫</strong>
-                <span>{data.project.name}</span>
+                <span>本機優先知識工作台</span>
               </motion.div>
             ) : null}
           </AnimatePresence>
         </div>
+
+        <WorkspaceSwitcher data={data} collapsed={collapsed} />
 
         <button
           className="new-conversation"

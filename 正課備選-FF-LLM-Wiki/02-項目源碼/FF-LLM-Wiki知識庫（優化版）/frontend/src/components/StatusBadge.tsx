@@ -10,6 +10,7 @@ const labels: Record<string, string> = {
   publishing: "正在發佈",
   awaiting_review: "等待確認",
   completed: "已完成",
+  superseded: "已由後續完成",
   failed: "未完成",
   interrupted: "已中斷",
   accepted: "已確認",

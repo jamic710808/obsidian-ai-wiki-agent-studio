@@ -289,7 +289,7 @@ export function SourcesPage() {
         {activeRun.isLoading ? <LoadingState label="正在讀取任務狀態" /> : null}
         {currentRun ? (
           <div className="run-detail">
-            <div className="run-detail__summary"><StatusBadge status={currentRun.status} /><span>{formatDateTime(currentRun.updatedAt)}</span></div>
+            <div className="run-detail__summary"><StatusBadge status={currentRun.superseded ? "superseded" : currentRun.status} /><span>{formatDateTime(currentRun.updatedAt)}</span></div>
             <CompileTimeline run={currentRun} />
             <div className="run-count-grid">
               <Count label="已讀取資料" value={currentRun.counts.sourcesRead ?? 0} />
@@ -315,7 +315,13 @@ export function SourcesPage() {
                 ) : null}
               </section>
             ) : null}
-            {["failed", "interrupted"].includes(currentRun.status) ? <button className="button button--primary button--full" type="button" disabled={retryMutation.isPending} onClick={() => retryMutation.mutate(currentRun.runId)}><RefreshCw size={16} />重新處理</button> : null}
+            {currentRun.superseded ? (
+              <div className="inline-notice inline-notice--warning">
+                <CheckCircle2 size={17} />
+                <div><strong>此失敗紀錄已由後續任務完成</strong><span>同一批資料版本已在較新的編譯任務中發佈，無須再次重新處理。</span></div>
+              </div>
+            ) : null}
+            {currentRun.canRetry !== false && !currentRun.superseded && ["failed", "interrupted"].includes(currentRun.status) ? <button className="button button--primary button--full" type="button" disabled={retryMutation.isPending} onClick={() => retryMutation.mutate(currentRun.runId)}><RefreshCw size={16} />重新處理</button> : null}
           </div>
         ) : null}
       </SidePanel>
@@ -342,7 +348,8 @@ function resolveRunStageIndex(run: CompileRun): number {
 function RunCard({ run, onOpen, onRetry }: { run: CompileRun; onOpen: () => void; onRetry: () => void }) {
   const progressIndex = resolveRunStageIndex(run);
   const progress = Math.min(100, Math.round((progressIndex / (stageOrder.length - 1)) * 100));
-  return <article className="run-card"><div className="run-card__icon">{activeStatuses.has(run.status) ? <LoaderCircle className={run.status !== "awaiting_review" ? "spin" : ""} size={20} /> : run.status === "completed" ? <CheckCircle2 size={20} /> : <AlertTriangle size={20} />}</div><div className="run-card__main"><header><div><strong>{stageLabel[run.stage] ?? "知識生成任務"}</strong><span>{run.sourceVersionIds.length} 個資料版本 · {formatDateTime(run.createdAt)}</span></div><StatusBadge status={run.status} /></header><div className="run-progress"><i style={{ width: `${run.status === "failed" ? Math.max(progress, 12) : progress}%` }} /></div><div className="run-card__stats"><span>{run.counts.evidenceFragments ?? 0} 個證據片段</span><span>{(run.counts.knowledgeAdded ?? 0) + (run.counts.knowledgeUpdated ?? 0)} 條知識變更</span><span>{run.counts.relationsValid ?? 0} 條關係</span></div></div><div className="run-card__actions">{["failed", "interrupted"].includes(run.status) ? <button className="button button--ghost" onClick={(event) => { event.stopPropagation(); onRetry(); }} type="button"><RefreshCw size={14} />重新處理</button> : null}<button className="button button--secondary" onClick={onOpen} type="button">檢視詳情 <ChevronRight size={14} /></button></div></article>;
+  const showRetry = run.canRetry !== false && !run.superseded && ["failed", "interrupted"].includes(run.status);
+  return <article className="run-card"><div className="run-card__icon">{activeStatuses.has(run.status) ? <LoaderCircle className={run.status !== "awaiting_review" ? "spin" : ""} size={20} /> : run.status === "completed" || run.superseded ? <CheckCircle2 size={20} /> : <AlertTriangle size={20} />}</div><div className="run-card__main"><header><div><strong>{run.superseded ? "歷史紀錄（已由後續完成）" : stageLabel[run.stage] ?? "知識生成任務"}</strong><span>{run.sourceVersionIds.length} 個資料版本 · {formatDateTime(run.createdAt)}</span></div><StatusBadge status={run.superseded ? "superseded" : run.status} /></header><div className="run-progress"><i style={{ width: `${run.status === "failed" ? Math.max(progress, 12) : progress}%` }} /></div><div className="run-card__stats"><span>{run.counts.evidenceFragments ?? 0} 個證據片段</span><span>{(run.counts.knowledgeAdded ?? 0) + (run.counts.knowledgeUpdated ?? 0)} 條知識變更</span><span>{run.counts.relationsValid ?? 0} 條關係</span></div></div><div className="run-card__actions">{showRetry ? <button className="button button--ghost" onClick={(event) => { event.stopPropagation(); onRetry(); }} type="button"><RefreshCw size={14} />重新處理</button> : null}<button className="button button--secondary" onClick={onOpen} type="button">檢視詳情 <ChevronRight size={14} /></button></div></article>;
 }
 
 function CompileTimeline({ run }: { run: CompileRun }) {
@@ -393,7 +400,28 @@ function ImportResult({ result }: { result: Awaited<ReturnType<typeof api.import
   return <div className="import-result"><strong>匯入結果</strong>{result.items.map((item) => <div key={item.filename}><StatusBadge status={item.status === "imported" ? "ready" : item.status === "duplicate" ? "accepted" : "failed"} label={item.status === "imported" ? "已接收" : item.status === "duplicate" ? "內容已存在" : "未匯入"} /><span><b>{item.filename}</b><small>{item.message}</small></span></div>)}</div>;
 }
 
-function domainName(domain: string) { return ({ project: "專案與角色", catalog: "商品與庫存", order: "訂單與支付", fulfillment: "履約與售後", service: "客戶服務", knowledge: "知識與模型", system: "系統與介面", quality: "品質、安全與營運" } as Record<string, string>)[domain] ?? domain; }
+function domainName(domain: string) {
+  return (
+    {
+      project: "專案與角色",
+      catalog: "商品與庫存",
+      order: "訂單與支付",
+      fulfillment: "履約與售後",
+      service: "客戶服務",
+      knowledge: "知識與模型",
+      system: "系統與介面",
+      quality: "品質、安全與營運",
+      concept: "核心概念",
+      process: "流程與 SOP",
+      architecture: "系統架構",
+      guide: "實戰指南",
+      case: "案例與復盤",
+      research: "研究與觀點",
+      tooling: "工具與資源",
+      other: "其他與參考",
+    } as Record<string, string>
+  )[domain] ?? domain;
+}
 function formatBytes(bytes: number) { if (!bytes) return "0 B"; const units = ["B", "KB", "MB", "GB"]; const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1); return `${(bytes / 1024 ** index).toFixed(index ? 1 : 0)} ${units[index]}`; }
 function formatDate(value: string) { return new Intl.DateTimeFormat("zh-TW", { month: "2-digit", day: "2-digit", year: "numeric" }).format(new Date(value)); }
 function formatDateTime(value: string) { return new Intl.DateTimeFormat("zh-TW", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(value)); }

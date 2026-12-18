@@ -192,7 +192,8 @@ export function ChatPage() {
   );
   const showPendingQuestion = Boolean(pendingQuestion) && !pendingQuestionHasBeenPersisted;
   const isBusy = askMutation.isPending || Boolean(streamStage);
-  const canAsk = bootstrap.data?.model.status === "available" && !isBusy;
+  const hasKnowledge = Boolean(bootstrap.data?.snapshot);
+  const canAsk = bootstrap.data?.model.status === "available" && hasKnowledge && !isBusy;
   const isEmpty = !conversationId || (!conversation.isLoading && messages.length === 0 && !pendingQuestion);
   const citations = streamResult?.citations ?? [];
 
@@ -259,6 +260,14 @@ export function ChatPage() {
           ) : null}
         </header> : null}
 
+        {bootstrap.data && !bootstrap.data.snapshot ? (
+          <div className="inline-notice inline-notice--warning">
+            <FileText size={17} />
+            <div><strong>「{bootstrap.data.project.name}」尚無已發佈知識</strong><span>請先匯入原始檔案並確認編譯結果，即可在此進行帶引用的知識問答。</span></div>
+            <Link to="/sources">前往資料管理 <ChevronRight size={14} /></Link>
+          </div>
+        ) : null}
+
         {bootstrap.data && bootstrap.data.model.status !== "available" ? (
           <div className="inline-notice inline-notice--warning">
             <Settings size={17} />
@@ -286,6 +295,11 @@ export function ChatPage() {
                   </button>
                 ))}
               </div>
+              {bootstrap.data && !bootstrap.data.snapshot ? (
+                <Link className="button button--primary" to="/sources">
+                  匯入第一份資料 <ArrowRight size={15} />
+                </Link>
+              ) : null}
             </motion.div>
           ) : null}
 
@@ -383,10 +397,10 @@ export function ChatPage() {
                   submit();
                 }
               }}
-              placeholder="詢問當前知識中的規則、流程、關係或依據…"
+              placeholder={hasKnowledge ? "詢問當前知識中的規則、流程、關係或依據…" : "請先於「資料管理」匯入並確認資料後再提問…"}
               rows={1}
               maxLength={4000}
-              disabled={isBusy}
+              disabled={isBusy || !hasKnowledge}
             />
             <button className="composer__send" type="button" onClick={() => submit()} disabled={!draft.trim() || !canAsk} aria-label="傳送問題">
               <Send size={18} />
