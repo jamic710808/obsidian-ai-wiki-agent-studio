@@ -13,6 +13,7 @@ import type {
   GraphProjection,
   KnowledgeDetail,
   KnowledgeSummary,
+  McpInfo,
   ModelProfile,
   OAuthLoginSession,
   RelationDetail,
@@ -80,6 +81,17 @@ export const api = {
       {
         method: "DELETE",
         body: JSON.stringify({ confirmName }),
+      },
+    ),
+  obsidianExportUrl: (projectId: string, includeRaw = true) =>
+    `${API_PREFIX}/workspaces/${encodeURIComponent(projectId)}/export/obsidian.zip?includeRaw=${includeRaw ? "true" : "false"}`,
+  mcpInfo: () => request<McpInfo>("/mcp/info"),
+  mcpCall: (method: string, params: Record<string, unknown> = {}, id: number | string = Date.now()) =>
+    request<{ jsonrpc: string; id: number | string | null; result?: Record<string, unknown>; error?: { code: number; message: string } }>(
+      "/mcp",
+      {
+        method: "POST",
+        body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
       },
     ),
   sources: (params = "pageSize=100") =>

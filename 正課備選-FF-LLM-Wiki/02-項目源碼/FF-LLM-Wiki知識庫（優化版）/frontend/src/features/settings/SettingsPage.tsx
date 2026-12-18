@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Check,
   CheckCircle2,
   Cloud,
   Copy,
+  Download,
   ExternalLink,
   Eye,
   EyeOff,
@@ -13,6 +15,8 @@ import {
   LogOut,
   Moon,
   Palette,
+  Play,
+  PlugZap,
   Save,
   Server,
   ShieldCheck,
@@ -50,8 +54,52 @@ export function SettingsPage() {
   const resetWorkspaceViewState = useUIStore((state) => state.resetWorkspaceViewState);
 
   const bootstrap = useQuery({ queryKey: ["bootstrap"], queryFn: api.bootstrap });
+  const mcpInfo = useQuery({ queryKey: ["mcp-info"], queryFn: api.mcpInfo });
   const ai = useQuery({ queryKey: ["ai-settings"], queryFn: api.aiSettings });
   const appearance = useQuery({ queryKey: ["appearance-settings"], queryFn: api.appearance });
+
+  const [mcpTab, setMcpTab] = useState<"claudeCode" | "cursor" | "antigravity" | "streamableHttp">("claudeCode");
+  const [mcpCopied, setMcpCopied] = useState(false);
+  const [mcpTestState, setMcpTestState] = useState<{
+    ok: boolean;
+    latencyMs: number;
+    toolCount: number;
+    workspaces: string[];
+    error?: string;
+  } | null>(null);
+
+  const testMcpConnection = useMutation({
+    mutationFn: async () => {
+      const started = performance.now();
+      const [toolsRes, wsRes] = await Promise.all([
+        api.mcpCall("tools/list", {}, 101),
+        api.mcpCall("tools/call", { name: "list_workspaces", arguments: {} }, 102),
+      ]);
+      const latencyMs = Math.max(1, Math.round(performance.now() - started));
+      const tools = Array.isArray(toolsRes.result?.tools) ? toolsRes.result.tools : [];
+      const content = Array.isArray(wsRes.result?.content)
+        ? (wsRes.result.content as Array<{ text?: string }>)
+        : [];
+      const parsedWs = content[0]?.text
+        ? (JSON.parse(content[0].text) as { items?: Array<{ name: string }> })
+        : { items: [] };
+      return {
+        ok: true,
+        latencyMs,
+        toolCount: tools.length,
+        workspaces: (parsedWs.items ?? []).map((item) => item.name),
+      };
+    },
+    onSuccess: (result) => setMcpTestState(result),
+    onError: (err) =>
+      setMcpTestState({
+        ok: false,
+        latencyMs: 0,
+        toolCount: 0,
+        workspaces: [],
+        error: err instanceof Error ? err.message : "MCP 測試失敗",
+      }),
+  });
 
   const activateWorkspace = useMutation({
     mutationFn: (projectId: string) => api.activateWorkspace(projectId),
@@ -920,9 +968,127 @@ export function SettingsPage() {
                     切換
                   </button>
                 ) : null}
+                {ws.knowledgeCount > 0 ? (
+                  <a
+                    className="button button--ghost"
+                    href={api.obsidianExportUrl(ws.projectId, true)}
+                    download
+                    title="匯出為 Obsidian Vault (.zip)"
+                  >
+                    <Download size={14} /> 匯出 Vault
+                  </a>
+                ) : null}
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="settings-section">
+          <header className="settings-section__header--split">
+            <div className="settings-section__icon"><PlugZap size={19} /></div>
+            <div className="settings-section__copy">
+              <h2>Agent 接取（MCP Server）</h2>
+              <p>讓 Claude Code、Cursor、Antigravity 等外部 AI Agent 唯讀查詢本機多工作區知識、字元級原文證據與圖譜鄰居。</p>
+            </div>
+            <button
+              className="button button--secondary settings-ws-manage-btn"
+              type="button"
+              disabled={testMcpConnection.isPending}
+              onClick={() => testMcpConnection.mutate()}
+            >
+              {testMcpConnection.isPending ? <LoaderCircle className="spin" size={14} /> : <Play size={14} />}
+              即時測試 MCP 連線
+            </button>
+          </header>
+          {mcpInfo.isLoading ? <LoadingState label="正在讀取 MCP 接取設定" /> : null}
+          {mcpInfo.data ? (
+            <div className="mcp-panel">
+              <div className="mcp-summary-strip">
+                <span className="ws-badge ws-badge--active">唯讀安全模式</span>
+                <span>協定 {mcpInfo.data.protocolVersion}</span>
+                <span>·</span>
+                <span>{mcpInfo.data.tools.length} 項唯讀工具</span>
+                <span>·</span>
+                <span>HTTP 端點：<code>{mcpInfo.data.httpUrl}</code></span>
+              </div>
+
+              {mcpTestState ? (
+                <div className={`mcp-test-result${mcpTestState.ok ? " is-ok" : " is-err"}`}>
+                  {mcpTestState.ok ? (
+                    <>
+                      <CheckCircle2 size={16} />
+                      <div>
+                        <strong>MCP 服務正常回應（{mcpTestState.latencyMs} ms）</strong>
+                        <span>
+                          已驗證 {mcpTestState.toolCount} 項工具，共可查詢 {mcpTestState.workspaces.length} 個工作區：
+                          {mcpTestState.workspaces.join("、")}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div>
+                      <strong>MCP 連線測試失敗</strong>
+                      <span>{mcpTestState.error}</span>
+                    </div>
+                  )}
+                </div>
+              ) : null}
+
+              <div className="mcp-config-box">
+                <div className="mcp-config-box__bar">
+                  <div className="mcp-tabs" role="tablist" aria-label="MCP 客戶端設定格式">
+                    {(
+                      [
+                        ["claudeCode", "Claude Code（Stdio）"],
+                        ["cursor", "Cursor（Stdio）"],
+                        ["antigravity", "Antigravity（Stdio）"],
+                        ["streamableHttp", "Streamable HTTP"],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        aria-selected={mcpTab === key}
+                        className={mcpTab === key ? "is-active" : ""}
+                        onClick={() => {
+                          setMcpTab(key);
+                          setMcpCopied(false);
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className="button button--secondary"
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(mcpInfo.data.configs[mcpTab]);
+                      setMcpCopied(true);
+                      window.setTimeout(() => setMcpCopied(false), 1800);
+                    }}
+                  >
+                    {mcpCopied ? <Check size={14} /> : <Copy size={14} />}
+                    {mcpCopied ? "已複製設定" : "一鍵複製設定"}
+                  </button>
+                </div>
+                <pre className="mcp-code-block"><code>{mcpInfo.data.configs[mcpTab]}</code></pre>
+                <small className="mcp-config-hint">
+                  Stdio 模式會直接讀取本機 SQLite 知識庫（無須先開啟瀏覽器頁面），且嚴格唯讀不暴露任何 API 金鑰。
+                </small>
+              </div>
+
+              <div className="mcp-tools-grid">
+                {mcpInfo.data.tools.map((tool) => (
+                  <div key={tool.name} className="mcp-tool-card">
+                    <code>{tool.name}</code>
+                    <span>{tool.description}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </section>
 
         <section className="settings-section">

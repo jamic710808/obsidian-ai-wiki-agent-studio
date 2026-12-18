@@ -3,9 +3,10 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import AsyncIterator
+from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, File, Header, Query, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, Depends, File, Header, Query, Request, Response, UploadFile
+from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -26,7 +27,8 @@ from app.contracts.schemas import (
 )
 from app.db.models import Answer, AnswerEvent, CompileEvent, CompileRun
 from app.db.session import get_db, session_factory
-from app.services import compilation, knowledge, qa, settings, workspaces
+from app.mcp import protocol as mcp_protocol
+from app.services import compilation, knowledge, obsidian_export, qa, settings, workspaces
 
 router = APIRouter()
 
@@ -93,6 +95,59 @@ def delete_workspace(
         project_id,
         confirm_name=payload.confirmName,
     )
+
+
+@router.get("/workspaces/{project_id}/export/obsidian.zip")
+def export_workspace_obsidian(
+    project_id: str,
+    include_raw: bool = Query(default=True, alias="includeRaw"),
+    session: Session = Depends(get_db),
+) -> Response:
+    filename, zip_bytes = obsidian_export.export_workspace_obsidian_zip(
+        session,
+        project_id,
+        include_raw=include_raw,
+    )
+    encoded = quote(filename)
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f"attachment; filename=\"obsidian-vault.zip\"; filename*=UTF-8''{encoded}",
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.get("/mcp/info")
+def get_mcp_info(
+    request: Request,
+    session: Session = Depends(get_db),
+) -> dict:
+    base_url = str(request.base_url).rstrip("/")
+    return mcp_protocol.mcp_info_payload(session, base_url=base_url)
+
+
+@router.post("/mcp")
+async def mcp_http_endpoint(
+    request: Request,
+    session: Session = Depends(get_db),
+) -> Response:
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": "無法解析 JSON 請求"},
+            },
+        )
+    result = mcp_protocol.handle_jsonrpc(session, payload)
+    if result is None:
+        return Response(status_code=202)
+    return JSONResponse(content=result)
 
 
 @router.get("/sources")

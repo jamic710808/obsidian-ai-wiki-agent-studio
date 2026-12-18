@@ -5,6 +5,7 @@ import {
   Check,
   ChevronRight,
   Copy,
+  Download,
   FileText,
   GitFork,
   Link2,
@@ -35,6 +36,7 @@ export function KnowledgePage() {
   const params = new URLSearchParams({ pageSize: "100" });
   if (search.trim()) params.set("query", search.trim());
   if (domain) params.set("domain", domain);
+  const bootstrap = useQuery({ queryKey: ["bootstrap"], queryFn: api.bootstrap });
   const list = useQuery({ queryKey: ["knowledge", search, domain], queryFn: () => api.knowledge(params.toString()) });
   const effectiveId = knowledgeId ?? localSelectedId ?? list.data?.items[0]?.knowledgeId ?? null;
   const detail = useQuery({
@@ -84,7 +86,20 @@ export function KnowledgePage() {
       <aside className="knowledge-index">
         <header>
           <div><span className="eyebrow">知識頁面</span><h1>知識目錄</h1></div>
-          <span>{list.data?.total ?? 0}</span>
+          <div className="knowledge-index__header-actions">
+            {bootstrap.data?.project.projectId && !isWorkspaceEmpty ? (
+              <a
+                className="icon-button"
+                href={api.obsidianExportUrl(bootstrap.data.project.projectId, true)}
+                download
+                title="匯出目前工作區為 Obsidian Vault (.zip)"
+                aria-label="匯出 Obsidian Vault"
+              >
+                <Download size={15} />
+              </a>
+            ) : null}
+            <span>{list.data?.total ?? 0}</span>
+          </div>
         </header>
         <label className="search-field"><Search size={15} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜尋知識標題或內容" /></label>
         <div className="filter-pills">

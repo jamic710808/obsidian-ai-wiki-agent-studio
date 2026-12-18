@@ -48,7 +48,12 @@ def iso(value: datetime | None) -> str | None:
     return value.isoformat()
 
 
-def current_project(session: Session) -> Project:
+def current_project(session: Session, project_id: str | None = None) -> Project:
+    if project_id:
+        explicit = session.get(Project, project_id)
+        if not explicit:
+            raise LookupError("知識工作區不存在")
+        return explicit
     preference = session.get(AppPreference, "default")
     project: Project | None = None
     if preference and preference.active_project_id:
@@ -67,15 +72,17 @@ def current_project(session: Session) -> Project:
     return project
 
 
-def current_snapshot_optional(session: Session) -> Snapshot | None:
-    project = current_project(session)
+def current_snapshot_optional(
+    session: Session, project_id: str | None = None
+) -> Snapshot | None:
+    project = current_project(session, project_id=project_id)
     if not project.current_snapshot_id:
         return None
     return session.get(Snapshot, project.current_snapshot_id)
 
 
-def current_snapshot(session: Session) -> Snapshot:
-    snapshot = current_snapshot_optional(session)
+def current_snapshot(session: Session, project_id: str | None = None) -> Snapshot:
+    snapshot = current_snapshot_optional(session, project_id=project_id)
     if not snapshot:
         raise LookupError("當前沒有已發佈的知識版本")
     return snapshot
@@ -230,8 +237,9 @@ def list_sources(
     status: str | None = None,
     page: int = 1,
     page_size: int = 30,
+    project_id: str | None = None,
 ) -> dict:
-    project = current_project(session)
+    project = current_project(session, project_id=project_id)
     conditions = [Source.project_id == project.project_id]
     if query:
         term = f"%{query.strip()}%"
@@ -315,10 +323,11 @@ def list_knowledge(
     knowledge_type: str | None = None,
     page: int = 1,
     page_size: int = 36,
+    project_id: str | None = None,
 ) -> dict:
-    project = current_project(session)
+    project = current_project(session, project_id=project_id)
     domains = get_domains(project.domain_template)
-    snapshot = current_snapshot_optional(session)
+    snapshot = current_snapshot_optional(session, project_id=project.project_id)
     if not snapshot:
         return {
             "snapshotId": None,
@@ -369,8 +378,10 @@ def knowledge_summary(item: KnowledgeItem) -> dict:
     }
 
 
-def knowledge_detail(session: Session, knowledge_id: str) -> dict:
-    snapshot = current_snapshot(session)
+def knowledge_detail(
+    session: Session, knowledge_id: str, *, project_id: str | None = None
+) -> dict:
+    snapshot = current_snapshot(session, project_id=project_id)
     item = session.scalar(
         select(KnowledgeItem).where(
             KnowledgeItem.snapshot_id == snapshot.snapshot_id,
@@ -512,12 +523,12 @@ def relation_view(
     }
 
 
-def graph_projection(session: Session) -> dict:
-    project = current_project(session)
+def graph_projection(session: Session, *, project_id: str | None = None) -> dict:
+    project = current_project(session, project_id=project_id)
     domains = get_domains(project.domain_template)
     domain_by_id = get_domain_by_id(project.domain_template)
     fallback_domain = domain_by_id[default_domain(project.domain_template)]
-    snapshot = current_snapshot_optional(session)
+    snapshot = current_snapshot_optional(session, project_id=project.project_id)
     if not snapshot:
         return {
             "snapshotId": None,

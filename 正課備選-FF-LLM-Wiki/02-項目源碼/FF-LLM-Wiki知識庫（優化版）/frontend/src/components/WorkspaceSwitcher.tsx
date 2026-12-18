@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
   ChevronsUpDown,
+  Download,
   FolderKanban,
   Layers,
   Pencil,
@@ -45,6 +46,7 @@ export function WorkspaceSwitcher({
   const [editDescription, setEditDescription] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [confirmName, setConfirmName] = useState("");
+  const [includeRawExport, setIncludeRawExport] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -405,6 +407,14 @@ export function WorkspaceSwitcher({
             </form>
           ) : (
             <div className="ws-list">
+              <label className="ws-export-option">
+                <input
+                  type="checkbox"
+                  checked={includeRawExport}
+                  onChange={(event) => setIncludeRawExport(event.target.checked)}
+                />
+                <span>匯出 Obsidian Vault 時同時打包 <code>raw/</code> 不可變原件（供雙向連結回溯原文）</span>
+              </label>
               {workspaces.map((ws) => {
                 const isEditing = editingId === ws.projectId;
                 const isDeleting = deletingId === ws.projectId;
@@ -508,6 +518,15 @@ export function WorkspaceSwitcher({
                           >
                             <Pencil size={13} /> 編輯
                           </button>
+                          {ws.knowledgeCount > 0 ? (
+                            <a
+                              className="button button--secondary"
+                              href={api.obsidianExportUrl(ws.projectId, includeRawExport)}
+                              download
+                            >
+                              <Download size={13} /> 匯出 Obsidian
+                            </a>
+                          ) : null}
                           {!ws.isBuiltin ? (
                             <button
                               type="button"

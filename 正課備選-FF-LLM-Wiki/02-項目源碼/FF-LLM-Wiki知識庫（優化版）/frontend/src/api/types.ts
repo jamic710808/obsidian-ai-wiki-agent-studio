@@ -360,3 +360,29 @@ export interface RelationDetail {
   evidence: Evidence[];
 }
 
+export interface McpToolSummary {
+  name: string;
+  description: string;
+}
+
+export interface McpInfo {
+  serverName: string;
+  serverVersion: string;
+  protocolVersion: string;
+  readOnly: boolean;
+  httpUrl: string;
+  stdio: {
+    command: string;
+    args: string[];
+    cwd: string;
+  };
+  workspaceCount: number;
+  tools: McpToolSummary[];
+  configs: {
+    claudeCode: string;
+    cursor: string;
+    antigravity: string;
+    streamableHttp: string;
+  };
+}
+
