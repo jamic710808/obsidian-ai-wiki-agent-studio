@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "新樓層有了，門口也升級了。現在不只 Markdown 和 PDF，連 Word、CSV 表格，甚至公開網頁網址，都能穿過安檢門自動轉成乾淨的 Markdown。要是有人調皮想塞進本機或內網網址，SSRF 防護也會微笑把門擋好。",
+  "responseId": "resp_EwioeAhl1elduT4BkPUVa",
+  "durationSeconds": 21.314,
+  "audioSha256": "a3fdd310c90612a0cf6b0ae1fdf4c5ef9bd80865b89d42eb50e5cc5c87ccda7c"
+}

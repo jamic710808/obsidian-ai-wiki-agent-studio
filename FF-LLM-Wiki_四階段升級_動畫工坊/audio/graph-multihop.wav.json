@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "書越收越多，找答案也不能只翻字面關鍵字。現在小艾先穩穩守住最直接命中的結果，不讓精準度退化，再順著關聯細線多追一到兩步。就算答案藏在沒寫到那個詞的另一頁，也能連帶找出來，還不會把無關的書亂拉進來。",
+  "responseId": "resp_Ewiol9Qe8PY5k6QHVco2l",
+  "durationSeconds": 21.707,
+  "audioSha256": "9dfabcea22d20e34f4ad48e7c4281ec24e5e4db5d8318e6f62a62ddea10a5f19"
+}

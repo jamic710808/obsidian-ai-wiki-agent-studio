@@ -1,0 +1,46 @@
+{
+  "mode": "preview",
+  "timelineSha256": "574c4632e3d44e8ee9be855d1cbeb84620f72db597ec3ca09a4e73adb82aae88",
+  "browser": "159.0.8154.108",
+  "totalFrames": 6334,
+  "durationSeconds": 211.13333333333333,
+  "determinism": [
+    {
+      "frame": 0,
+      "sha256": "868e0b0ea37e3c00d4af7b1daa2b70100fa4db34387a3672b57998391f5d2b85",
+      "repeatSha256": "868e0b0ea37e3c00d4af7b1daa2b70100fa4db34387a3672b57998391f5d2b85",
+      "match": true
+    },
+    {
+      "frame": 1203,
+      "sha256": "8927518545f9904eca36b58339b2e2e9365306ccc67a2bfa63e62aae83417db2",
+      "repeatSha256": "8927518545f9904eca36b58339b2e2e9365306ccc67a2bfa63e62aae83417db2",
+      "match": true
+    },
+    {
+      "frame": 2977,
+      "sha256": "bd3775555eb79956842a7e6ebdd8a5364ea53f7fefb58a3e49ffe9d9591d945b",
+      "repeatSha256": "bd3775555eb79956842a7e6ebdd8a5364ea53f7fefb58a3e49ffe9d9591d945b",
+      "match": true
+    },
+    {
+      "frame": 5003,
+      "sha256": "cb5cceaf6d7f7bc80b5c98ae5c36f6f9649d9cdd58e8310909bbd0e3fab56ba9",
+      "repeatSha256": "cb5cceaf6d7f7bc80b5c98ae5c36f6f9649d9cdd58e8310909bbd0e3fab56ba9",
+      "match": true
+    },
+    {
+      "frame": 6333,
+      "sha256": "c971a41a2a7715f1e8848d16ce48cd95ab5f8d3e8b583ea82d171384123b43b6",
+      "repeatSha256": "c971a41a2a7715f1e8848d16ce48cd95ab5f8d3e8b583ea82d171384123b43b6",
+      "match": true
+    }
+  ],
+  "browserErrors": [],
+  "sourceSha256": {
+    "index.html": "3072e4c03b96131f9b2420803461a01cd64af4f603f58f45a5ca1b28fefefa8c",
+    "scenes.js": "05cff1a1febc1eeb07abc4606d5d0874cc4b19903482dab4ba0452d247798692",
+    "runtime.js": "f3f6eb42f4baef8825addaa1958a8b951e7f3e2791508d3bd463a5016ad63a27",
+    "timeline.json": "574c4632e3d44e8ee9be855d1cbeb84620f72db597ec3ca09a4e73adb82aae88"
+  }
+}

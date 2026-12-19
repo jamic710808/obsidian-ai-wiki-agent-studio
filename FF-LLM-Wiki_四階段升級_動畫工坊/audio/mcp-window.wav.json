@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "更有意思的是，現在連你在外面寫程式用的 AI 搭檔，都能直接敲門來查書房了。透過內建的唯讀 MCP 窗口，七項標準工具支援跨樓層調閱證據。歡迎隨便問、隨時查，但只開玻璃窗不給紅筆，外部代理絕不會把你的知識庫改亂。",
+  "responseId": "resp_EwiosRrfj3yP3kqr7W6Ir",
+  "durationSeconds": 20.753,
+  "audioSha256": "02ccd9d6c780566a31afe745eb5a1d113302f9645d1f4d377b768b26aecc4e9d"
+}

@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "再加上雙進程隔離與加密保險箱穩穩守著模型金鑰，這座書房終於從堆滿紙箱的小房間，進化成會自檢、能聯外、也不怕走失的知識中樞。把知識裝進有秩序的書房，讓每一次提問，都更有累積。",
+  "responseId": "resp_EwipLPD5BqikIGIRyfDVo",
+  "durationSeconds": 20.43,
+  "audioSha256": "954c36f8bddaaaffd90e8caf3a064a6007e7bfc19f9965f2449dfd1fee1dae96"
+}

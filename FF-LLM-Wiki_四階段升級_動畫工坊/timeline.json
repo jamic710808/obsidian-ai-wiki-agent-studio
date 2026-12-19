@@ -1,0 +1,688 @@
+{
+  "schema": "code-animation/v1",
+  "locked": true,
+  "filmSha256": "753edc3295c7bba0c9bc632498ad6b80d0bf587b182d6af6307c847c674cf3fd",
+  "assetSha256": {
+    "audio/overcrowded-study.wav": "f101ed515fe1c6b04cf73a885f0b8991ab805bfd0f7cb04695e4a909486681ce",
+    "audio/multi-workspaces.wav": "f74d1cf90ca809337a1f7c20dc89444459f30df76d6ad75229fff45d49d37734",
+    "audio/ingestion-gate.wav": "a3fdd310c90612a0cf6b0ae1fdf4c5ef9bd80865b89d42eb50e5cc5c87ccda7c",
+    "audio/graph-multihop.wav": "9dfabcea22d20e34f4ad48e7c4281ec24e5e4db5d8318e6f62a62ddea10a5f19",
+    "audio/mcp-window.wav": "02ccd9d6c780566a31afe745eb5a1d113302f9645d1f4d377b768b26aecc4e9d",
+    "audio/obsidian-export.wav": "2f0bb6fc10e413c58621adfb52b76c06705ed92797285f62f6b656cb8e6744f5",
+    "audio/query-to-wiki.wav": "bd9995de024553786dde34da424586cd7f38997b16cc98df7c7206939bebafcf",
+    "audio/lint-and-rollback.wav": "0b45dd47473d1bc1ae0efc3271504d7e39b371ffd1a46ed0be944e336bac6760",
+    "audio/evergreen-closing.wav": "954c36f8bddaaaffd90e8caf3a064a6007e7bfc19f9965f2449dfd1fee1dae96",
+    "audio/bgm-warm.wav": "261d8f1305c6a0f3c0f59656e7928fe18d0a85b71d067609ceacf79c9653a7b2",
+    "audio/sfx-pop.wav": "e188bde06e16fa3a4773e5ef837990900cb5f7e7000a1de099ff272cd41d8eb3",
+    "audio/sfx-stamp.wav": "3c2739fe96ab0166d9eacf82954a9ba314e1af54902dc17b82f8d3acf447fbc3",
+    "audio/sfx-lock.wav": "77ef7a4f393908f626211a1d75ee4f5746c30539c6b5c91be807b7039c01cb2f",
+    "audio/sfx-chime.wav": "317ea3b37abd27a389e227bb244e3e5231f5e37c0cda38054005a7988a2aa32c"
+  },
+  "title": "阿哲與小艾的書房擴建記：從單間小倉庫到會自檢的知識中樞",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "totalFrames": 6334,
+  "durationSeconds": 211.13333333333333,
+  "seed": 20261219,
+  "scenes": [
+    {
+      "id": "overcrowded-study",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "desk-duo"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "boxes-overflow",
+          "effect": "sketch-reveal"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "單間書房被塞爆了",
+      "visualSeconds": 13,
+      "leadSeconds": 0.35,
+      "tailSeconds": 0.65,
+      "narration": "還記得阿哲和小艾的那座小書房嗎？自從它好用起來之後，問題也很快跟著來了。零售規章、一百八十五頁大模型題庫、還有近百份技術筆記全擠進同一間房——連已經編譯完成的舊失敗紀錄，都差點讓人手滑再點一次重跑。",
+      "voice": "audio/overcrowded-study.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 0,
+      "durationFrames": 723,
+      "endFrame": 723,
+      "voiceStartFrame": 11,
+      "voiceFrames": 692
+    },
+    {
+      "id": "multi-workspaces",
+      "visual": {
+        "subject": {
+          "id": "three-floor-study",
+          "type": "cutaway-house"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "expand-floors",
+          "effect": "blueprint-draw"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 1：蓋起三層獨立樓層",
+      "visualSeconds": 13.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "所以第一步，他們乾脆幫書房蓋起三層獨立樓層。零售規則、大模型題庫、面棧技術庫各住一層，互不串味，也各自套用對的分類模板。內置樓層貼上保護封條，被取代的舊任務也自動上鎖，再也不會做白工。",
+      "voice": "audio/multi-workspaces.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 723,
+      "durationFrames": 708,
+      "endFrame": 1431,
+      "voiceStartFrame": 732,
+      "voiceFrames": 679
+    },
+    {
+      "id": "ingestion-gate",
+      "visual": {
+        "subject": {
+          "id": "duo-azhe-xiaoai",
+          "type": "gate-scene"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "ssrf-guard",
+          "effect": "bounce-guard"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 3：多格式安檢門與防釣魚守衛",
+      "visualSeconds": 13.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "新樓層有了，門口也升級了。現在不只 Markdown 和 PDF，連 Word、CSV 表格，甚至公開網頁網址，都能穿過安檢門自動轉成乾淨的 Markdown。要是有人調皮想塞進本機或內網網址，SSRF 防護也會微笑把門擋好。",
+      "voice": "audio/ingestion-gate.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 1431,
+      "durationFrames": 669,
+      "endFrame": 2100,
+      "voiceStartFrame": 1440,
+      "voiceFrames": 640
+    },
+    {
+      "id": "graph-multihop",
+      "visual": {
+        "subject": {
+          "id": "star-graph-study",
+          "type": "night-graph"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "hop-trace",
+          "effect": "line-glow"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 3：Graph-FTS5 多跳尋線",
+      "visualSeconds": 14,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "書越收越多，找答案也不能只翻字面關鍵字。現在小艾先穩穩守住最直接命中的結果，不讓精準度退化，再順著關聯細線多追一到兩步。就算答案藏在沒寫到那個詞的另一頁，也能連帶找出來，還不會把無關的書亂拉進來。",
+      "voice": "audio/graph-multihop.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 2100,
+      "durationFrames": 681,
+      "endFrame": 2781,
+      "voiceStartFrame": 2109,
+      "voiceFrames": 652
+    },
+    {
+      "id": "mcp-window",
+      "visual": {
+        "subject": {
+          "id": "trio-window",
+          "type": "side-window"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "readonly-serve",
+          "effect": "glass-guard"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 2：外部訪客 MCP 唯讀窗",
+      "visualSeconds": 13.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "更有意思的是，現在連你在外面寫程式用的 AI 搭檔，都能直接敲門來查書房了。透過內建的唯讀 MCP 窗口，七項標準工具支援跨樓層調閱證據。歡迎隨便問、隨時查，但只開玻璃窗不給紅筆，外部代理絕不會把你的知識庫改亂。",
+      "voice": "audio/mcp-window.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 2781,
+      "durationFrames": 652,
+      "endFrame": 3433,
+      "voiceStartFrame": 2790,
+      "voiceFrames": 623
+    },
+    {
+      "id": "obsidian-export",
+      "visual": {
+        "subject": {
+          "id": "vault-suitcase",
+          "type": "packing-scene"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "fold-zip",
+          "effect": "stamp-link"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 2：一鍵打包零斷鏈書箱",
+      "visualSeconds": 13,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "想把知識帶回本機 Obsidian 編輯，也完全沒有圍牆。只要按一下匯出，整座書房連同家規、索引、日誌和原始檔案，就會俐落打包成標準 Vault 壓縮檔。實測兩百二十七個檔案、上千條雙向連結，打開來一條都沒斷。",
+      "voice": "audio/obsidian-export.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 3433,
+      "durationFrames": 666,
+      "endFrame": 4099,
+      "voiceStartFrame": 3442,
+      "voiceFrames": 637
+    },
+    {
+      "id": "query-to-wiki",
+      "visual": {
+        "subject": {
+          "id": "binder-machine",
+          "type": "desk-binder"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "distill-bind",
+          "effect": "bounce-bind"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 3：把好答案裝訂成書頁",
+      "visualSeconds": 13.5,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "平常問出的好答案，也不用再聊完就沉沒。但小艾的裝訂機很講規矩：沒有引用出處的猜測一律擋在門外；只有經過核對、附帶真實證據的回答，才能一鍵裝訂成新書頁，順手繼承證據和圖譜關係，讓知識庫越問越豐富。",
+      "voice": "audio/query-to-wiki.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 4099,
+      "durationFrames": 707,
+      "endFrame": 4806,
+      "voiceStartFrame": 4108,
+      "voiceFrames": 678
+    },
+    {
+      "id": "lint-and-rollback",
+      "visual": {
+        "subject": {
+          "id": "inspector-timemachine",
+          "type": "dual-panel"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "lint-sweep-rollback",
+          "effect": "lever-switch"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "階段 3：秒級巡館員與快照時光機",
+      "visualSeconds": 16,
+      "leadSeconds": 0.3,
+      "tailSeconds": 0.65,
+      "narration": "書房長大了，最怕慢慢老化。所以小艾多了巡館員本領：六類健康檢查零費用一秒掃完，孤島、斷鏈或過期原件通通現形；至於要花額度的 AI 矛盾掃描，則留給你手動決定要不要開。萬一改壞了也不慌，快照時光機把差異列得清清楚楚，隨時無損回到上一版。",
+      "voice": "audio/lint-and-rollback.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 4806,
+      "durationFrames": 863,
+      "endFrame": 5669,
+      "voiceStartFrame": 4815,
+      "voiceFrames": 834
+    },
+    {
+      "id": "evergreen-closing",
+      "visual": {
+        "subject": {
+          "id": "trio-finale",
+          "type": "sunny-panorama"
+        },
+        "style": "ink-paper",
+        "motion": {
+          "action": "toast-finale",
+          "effect": "warm-fade"
+        },
+        "renderer": "canvas2d"
+      },
+      "title": "越合作越懂你的長青書房",
+      "visualSeconds": 13,
+      "leadSeconds": 0.35,
+      "tailSeconds": 1.35,
+      "narration": "再加上雙進程隔離與加密保險箱穩穩守著模型金鑰，這座書房終於從堆滿紙箱的小房間，進化成會自檢、能聯外、也不怕走失的知識中樞。把知識裝進有秩序的書房，讓每一次提問，都更有累積。",
+      "voice": "audio/evergreen-closing.wav",
+      "externalVoiceVerified": true,
+      "startFrame": 5669,
+      "durationFrames": 665,
+      "endFrame": 6334,
+      "voiceStartFrame": 5680,
+      "voiceFrames": 613
+    }
+  ],
+  "captions": [
+    {
+      "text": "還記得阿哲和小艾的那座小書房嗎？",
+      "startFrame": 11,
+      "endFrame": 123
+    },
+    {
+      "text": "自從它好用起來之後，",
+      "startFrame": 123,
+      "endFrame": 193
+    },
+    {
+      "text": "問題也很快跟著來了。",
+      "startFrame": 193,
+      "endFrame": 263
+    },
+    {
+      "text": "零售規章、一百八十五頁大模型題庫、還有近百份",
+      "startFrame": 263,
+      "endFrame": 416
+    },
+    {
+      "text": "技術筆記全擠進同一間房——連已經編譯完成的舊",
+      "startFrame": 416,
+      "endFrame": 570
+    },
+    {
+      "text": "失敗紀錄，",
+      "startFrame": 570,
+      "endFrame": 605
+    },
+    {
+      "text": "都差點讓人手滑再點一次重跑。",
+      "startFrame": 605,
+      "endFrame": 703
+    },
+    {
+      "text": "所以第一步，",
+      "startFrame": 732,
+      "endFrame": 776
+    },
+    {
+      "text": "他們乾脆幫書房蓋起三層獨立樓層。",
+      "startFrame": 776,
+      "endFrame": 894
+    },
+    {
+      "text": "零售規則、大模型題庫、面棧技術庫各住一層，",
+      "startFrame": 894,
+      "endFrame": 1049
+    },
+    {
+      "text": "互不串味，",
+      "startFrame": 1049,
+      "endFrame": 1086
+    },
+    {
+      "text": "也各自套用對的分類模板。",
+      "startFrame": 1086,
+      "endFrame": 1175
+    },
+    {
+      "text": "內置樓層貼上保護封條，",
+      "startFrame": 1175,
+      "endFrame": 1256
+    },
+    {
+      "text": "被取代的舊任務也自動上鎖，",
+      "startFrame": 1256,
+      "endFrame": 1352
+    },
+    {
+      "text": "再也不會做白工。",
+      "startFrame": 1352,
+      "endFrame": 1411
+    },
+    {
+      "text": "新樓層有了，",
+      "startFrame": 1440,
+      "endFrame": 1474
+    },
+    {
+      "text": "門口也升級了。",
+      "startFrame": 1474,
+      "endFrame": 1514
+    },
+    {
+      "text": "現在不只 Markdown 和 PDF，",
+      "startFrame": 1514,
+      "endFrame": 1627
+    },
+    {
+      "text": "連 Word、CSV 表格，",
+      "startFrame": 1627,
+      "endFrame": 1706
+    },
+    {
+      "text": "甚至公開網頁網址，",
+      "startFrame": 1706,
+      "endFrame": 1757
+    },
+    {
+      "text": "都能穿過安檢門自動轉成乾淨的 Markdow",
+      "startFrame": 1757,
+      "endFrame": 1882
+    },
+    {
+      "text": "n。",
+      "startFrame": 1882,
+      "endFrame": 1893
+    },
+    {
+      "text": "要是有人調皮想塞進本機或內網網址，",
+      "startFrame": 1893,
+      "endFrame": 1989
+    },
+    {
+      "text": "SSRF 防護也會微笑把門擋好。",
+      "startFrame": 1989,
+      "endFrame": 2080
+    },
+    {
+      "text": "書越收越多，",
+      "startFrame": 2109,
+      "endFrame": 2149
+    },
+    {
+      "text": "找答案也不能只翻字面關鍵字。",
+      "startFrame": 2149,
+      "endFrame": 2242
+    },
+    {
+      "text": "現在小艾先穩穩守住最直接命中的結果，",
+      "startFrame": 2242,
+      "endFrame": 2362
+    },
+    {
+      "text": "不讓精準度退化，",
+      "startFrame": 2362,
+      "endFrame": 2415
+    },
+    {
+      "text": "再順著關聯細線多追一到兩步。",
+      "startFrame": 2415,
+      "endFrame": 2508
+    },
+    {
+      "text": "就算答案藏在沒寫到那個詞的另一頁，",
+      "startFrame": 2508,
+      "endFrame": 2621
+    },
+    {
+      "text": "也能連帶找出來，",
+      "startFrame": 2621,
+      "endFrame": 2675
+    },
+    {
+      "text": "還不會把無關的書亂拉進來。",
+      "startFrame": 2675,
+      "endFrame": 2761
+    },
+    {
+      "text": "更有意思的是，",
+      "startFrame": 2790,
+      "endFrame": 2831
+    },
+    {
+      "text": "現在連你在外面寫程式用的 AI 搭檔，",
+      "startFrame": 2831,
+      "endFrame": 2943
+    },
+    {
+      "text": "都能直接敲門來查書房了。",
+      "startFrame": 2943,
+      "endFrame": 3013
+    },
+    {
+      "text": "透過內建的唯讀 MCP 窗口，",
+      "startFrame": 3013,
+      "endFrame": 3102
+    },
+    {
+      "text": "七項標準工具支援跨樓層調閱證據。",
+      "startFrame": 3102,
+      "endFrame": 3196
+    },
+    {
+      "text": "歡迎隨便問、隨時查，",
+      "startFrame": 3196,
+      "endFrame": 3254
+    },
+    {
+      "text": "但只開玻璃窗不給紅筆，",
+      "startFrame": 3254,
+      "endFrame": 3319
+    },
+    {
+      "text": "外部代理絕不會把你的知識庫改亂。",
+      "startFrame": 3319,
+      "endFrame": 3413
+    },
+    {
+      "text": "想把知識帶回本機 Obsidian 編輯，",
+      "startFrame": 3442,
+      "endFrame": 3569
+    },
+    {
+      "text": "也完全沒有圍牆。",
+      "startFrame": 3569,
+      "endFrame": 3618
+    },
+    {
+      "text": "只要按一下匯出，",
+      "startFrame": 3618,
+      "endFrame": 3666
+    },
+    {
+      "text": "整座書房連同家規、索引、日誌和原始檔案，",
+      "startFrame": 3666,
+      "endFrame": 3788
+    },
+    {
+      "text": "就會俐落打包成標準 Vault 壓縮檔。",
+      "startFrame": 3788,
+      "endFrame": 3909
+    },
+    {
+      "text": "實測兩百二十七個檔案、上千條雙向連結，",
+      "startFrame": 3909,
+      "endFrame": 4024
+    },
+    {
+      "text": "打開來一條都沒斷。",
+      "startFrame": 4024,
+      "endFrame": 4079
+    },
+    {
+      "text": "平常問出的好答案，",
+      "startFrame": 4108,
+      "endFrame": 4171
+    },
+    {
+      "text": "也不用再聊完就沉沒。",
+      "startFrame": 4171,
+      "endFrame": 4241
+    },
+    {
+      "text": "但小艾的裝訂機很講規矩：沒有引用出處的猜測一",
+      "startFrame": 4241,
+      "endFrame": 4395
+    },
+    {
+      "text": "律擋在門外；",
+      "startFrame": 4395,
+      "endFrame": 4437
+    },
+    {
+      "text": "只有經過核對、附帶真實證據的回答，",
+      "startFrame": 4437,
+      "endFrame": 4555
+    },
+    {
+      "text": "才能一鍵裝訂成新書頁，",
+      "startFrame": 4555,
+      "endFrame": 4632
+    },
+    {
+      "text": "順手繼承證據和圖譜關係，",
+      "startFrame": 4632,
+      "endFrame": 4716
+    },
+    {
+      "text": "讓知識庫越問越豐富。",
+      "startFrame": 4716,
+      "endFrame": 4786
+    },
+    {
+      "text": "書房長大了，",
+      "startFrame": 4815,
+      "endFrame": 4858
+    },
+    {
+      "text": "最怕慢慢老化。",
+      "startFrame": 4858,
+      "endFrame": 4908
+    },
+    {
+      "text": "所以小艾多了巡館員本領：六類健康檢查零費用一",
+      "startFrame": 4908,
+      "endFrame": 5064
+    },
+    {
+      "text": "秒掃完，",
+      "startFrame": 5064,
+      "endFrame": 5093
+    },
+    {
+      "text": "孤島、斷鏈或過期原件通通現形；",
+      "startFrame": 5093,
+      "endFrame": 5200
+    },
+    {
+      "text": "至於要花額度的 AI 矛盾掃描，",
+      "startFrame": 5200,
+      "endFrame": 5314
+    },
+    {
+      "text": "則留給你手動決定要不要開。",
+      "startFrame": 5314,
+      "endFrame": 5407
+    },
+    {
+      "text": "萬一改壞了也不慌，",
+      "startFrame": 5407,
+      "endFrame": 5471
+    },
+    {
+      "text": "快照時光機把差異列得清清楚楚，",
+      "startFrame": 5471,
+      "endFrame": 5578
+    },
+    {
+      "text": "隨時無損回到上一版。",
+      "startFrame": 5578,
+      "endFrame": 5649
+    },
+    {
+      "text": "再加上雙進程隔離與加密保險箱穩穩守著模型金鑰",
+      "startFrame": 5680,
+      "endFrame": 5837
+    },
+    {
+      "text": "，",
+      "startFrame": 5837,
+      "endFrame": 5844
+    },
+    {
+      "text": "這座書房終於從堆滿紙箱的小房間，",
+      "startFrame": 5844,
+      "endFrame": 5958
+    },
+    {
+      "text": "進化成會自檢、能聯外、也不怕走失的知識中樞。",
+      "startFrame": 5958,
+      "endFrame": 6115
+    },
+    {
+      "text": "把知識裝進有秩序的書房，",
+      "startFrame": 6115,
+      "endFrame": 6200
+    },
+    {
+      "text": "讓每一次提問，",
+      "startFrame": 6200,
+      "endFrame": 6250
+    },
+    {
+      "text": "都更有累積。",
+      "startFrame": 6250,
+      "endFrame": 6293
+    }
+  ],
+  "captionTiming": "character-weighted-approximation",
+  "audioTracks": [
+    {
+      "file": "audio/bgm-warm.wav",
+      "startSeconds": 0.0,
+      "gain": 0.19
+    },
+    {
+      "file": "audio/sfx-pop.wav",
+      "startSeconds": 6.748,
+      "gain": 0.24
+    },
+    {
+      "file": "audio/sfx-stamp.wav",
+      "startSeconds": 38.732,
+      "gain": 0.26
+    },
+    {
+      "file": "audio/sfx-lock.wav",
+      "startSeconds": 61.972,
+      "gain": 0.25
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 81.804,
+      "gain": 0.23
+    },
+    {
+      "file": "audio/sfx-pop.wav",
+      "startSeconds": 98.785,
+      "gain": 0.24
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 129.529,
+      "gain": 0.25
+    },
+    {
+      "file": "audio/sfx-stamp.wav",
+      "startSeconds": 149.595,
+      "gain": 0.26
+    },
+    {
+      "file": "audio/sfx-lock.wav",
+      "startSeconds": 180.912,
+      "gain": 0.24
+    },
+    {
+      "file": "audio/sfx-chime.wav",
+      "startSeconds": 202.71,
+      "gain": 0.28
+    }
+  ]
+}

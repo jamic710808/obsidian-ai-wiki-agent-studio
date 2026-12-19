@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "還記得阿哲和小艾的那座小書房嗎？自從它好用起來之後，問題也很快跟著來了。零售規章、一百八十五頁大模型題庫、還有近百份技術筆記全擠進同一間房——連已經編譯完成的舊失敗紀錄，都差點讓人手滑再點一次重跑。",
+  "responseId": "resp_EwioPnWI65xgW2koEfZEE",
+  "durationSeconds": 23.041,
+  "audioSha256": "f101ed515fe1c6b04cf73a885f0b8991ab805bfd0f7cb04695e4a909486681ce"
+}

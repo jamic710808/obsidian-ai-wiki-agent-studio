@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "想把知識帶回本機 Obsidian 編輯，也完全沒有圍牆。只要按一下匯出，整座書房連同家規、索引、日誌和原始檔案，就會俐落打包成標準 Vault 壓縮檔。實測兩百二十七個檔案、上千條雙向連結，打開來一條都沒斷。",
+  "responseId": "resp_EwiozNfOWJMEcAywgLanp",
+  "durationSeconds": 21.202,
+  "audioSha256": "2f0bb6fc10e413c58621adfb52b76c06705ed92797285f62f6b656cb8e6744f5"
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "durationSeconds": 211.13333333333333,
+  "totalFrames": 6334,
+  "decodeErrors": [],
+  "samplePeakDbfs": -4.1,
+  "finalSha256": "3b99343dfa734860911ce90e62e1347b33c249f884197cbfdfab0aa6547bcd43",
+  "timelineSha256": "574c4632e3d44e8ee9be855d1cbeb84620f72db597ec3ca09a4e73adb82aae88",
+  "visualReview": "pending-human-or-agent-image-inspection",
+  "userAcceptance": "pending"
+}

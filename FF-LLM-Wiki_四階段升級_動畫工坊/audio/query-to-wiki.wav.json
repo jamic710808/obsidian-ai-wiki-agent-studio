@@ -1,0 +1,9 @@
+{
+  "engine": "openai-gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "text": "平常問出的好答案，也不用再聊完就沉沒。但小艾的裝訂機很講規矩：沒有引用出處的猜測一律擋在門外；只有經過核對、附帶真實證據的回答，才能一鍵裝訂成新書頁，順手繼承證據和圖譜關係，讓知識庫越問越豐富。",
+  "responseId": "resp_Ewip6FudTyOrkFGMbsff0",
+  "durationSeconds": 22.59,
+  "audioSha256": "bd9995de024553786dde34da424586cd7f38997b16cc98df7c7206939bebafcf"
+}

@@ -1,0 +1,70 @@
+{
+  "model": "gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "clips": [
+    {
+      "id": "overcrowded-study",
+      "responseId": "resp_EwioPnWI65xgW2koEfZEE",
+      "durationSeconds": 23.041,
+      "file": "audio/overcrowded-study.wav",
+      "audioSha256": "f101ed515fe1c6b04cf73a885f0b8991ab805bfd0f7cb04695e4a909486681ce"
+    },
+    {
+      "id": "multi-workspaces",
+      "responseId": "resp_EwioXj0LYAqwa2iGkgSY9",
+      "durationSeconds": 22.61,
+      "file": "audio/multi-workspaces.wav",
+      "audioSha256": "f74d1cf90ca809337a1f7c20dc89444459f30df76d6ad75229fff45d49d37734"
+    },
+    {
+      "id": "ingestion-gate",
+      "responseId": "resp_EwioeAhl1elduT4BkPUVa",
+      "durationSeconds": 21.314,
+      "file": "audio/ingestion-gate.wav",
+      "audioSha256": "a3fdd310c90612a0cf6b0ae1fdf4c5ef9bd80865b89d42eb50e5cc5c87ccda7c"
+    },
+    {
+      "id": "graph-multihop",
+      "responseId": "resp_Ewiol9Qe8PY5k6QHVco2l",
+      "durationSeconds": 21.707,
+      "file": "audio/graph-multihop.wav",
+      "audioSha256": "9dfabcea22d20e34f4ad48e7c4281ec24e5e4db5d8318e6f62a62ddea10a5f19"
+    },
+    {
+      "id": "mcp-window",
+      "responseId": "resp_EwiosRrfj3yP3kqr7W6Ir",
+      "durationSeconds": 20.753,
+      "file": "audio/mcp-window.wav",
+      "audioSha256": "02ccd9d6c780566a31afe745eb5a1d113302f9645d1f4d377b768b26aecc4e9d"
+    },
+    {
+      "id": "obsidian-export",
+      "responseId": "resp_EwiozNfOWJMEcAywgLanp",
+      "durationSeconds": 21.202,
+      "file": "audio/obsidian-export.wav",
+      "audioSha256": "2f0bb6fc10e413c58621adfb52b76c06705ed92797285f62f6b656cb8e6744f5"
+    },
+    {
+      "id": "query-to-wiki",
+      "responseId": "resp_Ewip6FudTyOrkFGMbsff0",
+      "durationSeconds": 22.59,
+      "file": "audio/query-to-wiki.wav",
+      "audioSha256": "bd9995de024553786dde34da424586cd7f38997b16cc98df7c7206939bebafcf"
+    },
+    {
+      "id": "lint-and-rollback",
+      "responseId": "resp_EwipDPBIuPLuZkCd744JP",
+      "durationSeconds": 27.775,
+      "file": "audio/lint-and-rollback.wav",
+      "audioSha256": "0b45dd47473d1bc1ae0efc3271504d7e39b371ffd1a46ed0be944e336bac6760"
+    },
+    {
+      "id": "evergreen-closing",
+      "responseId": "resp_EwipLPD5BqikIGIRyfDVo",
+      "durationSeconds": 20.43,
+      "file": "audio/evergreen-closing.wav",
+      "audioSha256": "954c36f8bddaaaffd90e8caf3a064a6007e7bfc19f9965f2449dfd1fee1dae96"
+    }
+  ]
+}
