@@ -1,0 +1,154 @@
+{
+  "model": "gpt-realtime-2.1",
+  "voice": "marin",
+  "language": "zh-TW",
+  "edition": "plan_b_13scenes_complete",
+  "totalDuration": 59.507,
+  "tempoFactor": 1.12,
+  "bgmTrack": "Mixkit - Digital Clouds (Royalty-Free, digital_clouds_175.mp3)",
+  "beats": [
+    {
+      "id": "S01",
+      "text": "文件越存越多，知識庫也該全面進化。",
+      "responseId": "resp_EwgdfzP01Ey0awFq8xjM8",
+      "voiceFile": "assets/voice/paced/S01.wav",
+      "speechStart": 0.08,
+      "speechDuration": 3.69,
+      "start": 0.0,
+      "end": 3.97,
+      "duration": 3.97
+    },
+    {
+      "id": "S02",
+      "text": "先切分多工作區，各領域隔離零干擾。",
+      "responseId": "resp_EwgdighA6eciMG9avtQxh",
+      "voiceFile": "assets/voice/paced/S02.wav",
+      "speechStart": 4.09,
+      "speechDuration": 4.318,
+      "start": 3.97,
+      "end": 8.608,
+      "duration": 4.638
+    },
+    {
+      "id": "S03",
+      "text": "支援文件表格與網址，安全擷取唯讀封存。",
+      "responseId": "resp_EwgdlxfJ27OqWkmdPQ6ZB",
+      "voiceFile": "assets/voice/paced/S03.wav",
+      "speechStart": 8.728,
+      "speechDuration": 3.978,
+      "start": 8.608,
+      "end": 12.906,
+      "duration": 4.298
+    },
+    {
+      "id": "S04",
+      "text": "自動切分證據校驗，輕量審核發佈快照。",
+      "responseId": "resp_EwgdoHKPZ36JVLcEOr9fV",
+      "voiceFile": "assets/voice/paced/S04.wav",
+      "speechStart": 13.026,
+      "speechDuration": 4.4,
+      "start": 12.906,
+      "end": 17.626,
+      "duration": 4.72
+    },
+    {
+      "id": "S05",
+      "text": "百份原件編譯成網，每頁直連原始依據。",
+      "responseId": "resp_EwgdrDoA6cHMmK7s0dxd4",
+      "voiceFile": "assets/voice/paced/S05.wav",
+      "speechStart": 17.746,
+      "speechDuration": 3.989,
+      "start": 17.626,
+      "end": 21.935,
+      "duration": 4.309
+    },
+    {
+      "id": "S06",
+      "text": "問答附編號核對原文，好答案一鍵沉澱寫回。",
+      "responseId": "resp_EwgduVeuNfgND14pgD4JQ",
+      "voiceFile": "assets/voice/paced/S06.wav",
+      "speechStart": 22.055,
+      "speechDuration": 4.932,
+      "start": 21.935,
+      "end": 27.187,
+      "duration": 5.252
+    },
+    {
+      "id": "S07",
+      "text": "三維圖譜多跳檢索，連帶挖出跨頁關聯。",
+      "responseId": "resp_EwgdxzcK77id4bJzJQNy2",
+      "voiceFile": "assets/voice/paced/S07.wav",
+      "speechStart": 27.307,
+      "speechDuration": 3.594,
+      "start": 27.187,
+      "end": 31.101,
+      "duration": 3.914
+    },
+    {
+      "id": "S08",
+      "text": "內建唯讀 MCP，讓外部代理直查知識庫。",
+      "responseId": "resp_Ewge0EfKktpWk2hk8TJSG",
+      "voiceFile": "assets/voice/paced/S08.wav",
+      "speechStart": 31.221,
+      "speechDuration": 4.141,
+      "start": 31.101,
+      "end": 35.562,
+      "duration": 4.461
+    },
+    {
+      "id": "S09",
+      "text": "一鍵打包 Obsidian，上千雙向連結零斷鏈。",
+      "responseId": "resp_Ewge3LIrmk1XBWzuB8jKr",
+      "voiceFile": "assets/voice/paced/S09.wav",
+      "speechStart": 35.682,
+      "speechDuration": 4.235,
+      "start": 35.562,
+      "end": 40.117,
+      "duration": 4.555
+    },
+    {
+      "id": "S10",
+      "text": "六類規則秒級體檢，主動揪出孤島與漂移。",
+      "responseId": "resp_Ewge6pDa3CBtiwT9H821Q",
+      "voiceFile": "assets/voice/paced/S10.wav",
+      "speechStart": 40.237,
+      "speechDuration": 4.806,
+      "start": 40.117,
+      "end": 45.243,
+      "duration": 5.126
+    },
+    {
+      "id": "S11",
+      "text": "版本差異一目了然，隨時無損回滾快照。",
+      "responseId": "resp_Ewge9dAWTMUBnvgc5uUpK",
+      "voiceFile": "assets/voice/paced/S11.wav",
+      "speechStart": 45.363,
+      "speechDuration": 4.186,
+      "start": 45.243,
+      "end": 49.749,
+      "duration": 4.506
+    },
+    {
+      "id": "S11B",
+      "text": "雙進程加密守護金鑰，支援十五家模型供應商。",
+      "responseId": "resp_EwhWAd5BE9JI0R87L0vaO",
+      "voiceFile": "assets/voice/paced/S11B.wav",
+      "speechStart": 49.869,
+      "speechDuration": 4.505,
+      "start": 49.749,
+      "end": 54.574,
+      "duration": 4.825
+    },
+    {
+      "id": "S12",
+      "text": "本機一鍵啟動，打造你的長青知識大腦。",
+      "responseId": "resp_EwgeCpuzvPJv16aQWg29B",
+      "voiceFile": "assets/voice/paced/S12.wav",
+      "speechStart": 54.694,
+      "speechDuration": 3.963,
+      "start": 54.574,
+      "end": 59.507,
+      "duration": 4.933
+    }
+  ]
+}

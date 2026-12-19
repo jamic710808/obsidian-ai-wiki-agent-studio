@@ -1,0 +1,78 @@
+{
+  "tag": "v1",
+  "videoPath": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\FF-LLM-Wiki_四階段升級介紹影片_v1.mp4",
+  "durationSeconds": 54.682,
+  "sizeBytes": 35500487,
+  "integratedLUFS": -14.3,
+  "loudnessRangeLU": 2.4,
+  "truePeakDBFS": -1.0,
+  "freezeCount": 0,
+  "totalFreezeSeconds": 0,
+  "freezeEvents": [],
+  "contactSheets": [
+    "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_contact_sheet_1.jpg",
+    "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_contact_sheet_2.jpg"
+  ],
+  "keyFrames": [
+    {
+      "name": "01_s01_hero",
+      "t": 0.6,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_01_s01_hero.jpg"
+    },
+    {
+      "name": "02_s02_workspaces",
+      "t": 5.47,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_02_s02_workspaces.jpg"
+    },
+    {
+      "name": "03_s03_url_ingest",
+      "t": 10.108,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_03_s03_url_ingest.jpg"
+    },
+    {
+      "name": "04_s04_review",
+      "t": 14.406,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_04_s04_review.jpg"
+    },
+    {
+      "name": "05_s05_mianstack",
+      "t": 19.126,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_05_s05_mianstack.jpg"
+    },
+    {
+      "name": "06_s06_distill",
+      "t": 23.435,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_06_s06_distill.jpg"
+    },
+    {
+      "name": "07_s07_graph_multihop",
+      "t": 28.787,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_07_s07_graph_multihop.jpg"
+    },
+    {
+      "name": "08_s08_mcp",
+      "t": 32.601,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_08_s08_mcp.jpg"
+    },
+    {
+      "name": "09_s09_obsidian",
+      "t": 37.062,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_09_s09_obsidian.jpg"
+    },
+    {
+      "name": "10_s10_lint",
+      "t": 41.617,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_10_s10_lint.jpg"
+    },
+    {
+      "name": "11_s11_snapshot_diff",
+      "t": 46.743,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_11_s11_snapshot_diff.jpg"
+    },
+    {
+      "name": "12_s12_cta",
+      "t": 51.549,
+      "path": "E:\\課件資料\\【加餐】Obsidian AI知識庫搭建與Agent上下文複用\\FF-LLM-Wiki_四階段升級介紹影片\\renders\\gauntlet\\v1_frame_12_s12_cta.jpg"
+    }
+  ]
+}
